@@ -1,0 +1,326 @@
+/* ==========================================================================
+   EqrLog — comportamento compartilhado pelas 3 paginas do site
+   (eqrlog-landing.html, contato.html, carreiras.html). Todo bloco abaixo
+   faz "guard" checando se os elementos existem antes de agir — assim o
+   mesmo arquivo funciona em qualquer uma das paginas sem erro no console,
+   mesmo que a pagina nao tenha aquele elemento especifico.
+   ========================================================================== */
+(function(){
+  var REDUCE_MOTION = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var FINE_POINTER = window.matchMedia && window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+  var CONTACT_EMAIL = 'giovanniaa052@gmail.com';
+
+  // --------------------------------------------------------------------
+  // Efeito "decrypt" (text scramble) no headline do hero — so existe na home
+  // --------------------------------------------------------------------
+  var SCRAMBLE_CHARS = '!<>-_\\/[]{}=+*^?#0101';
+
+  function TextScramble(el){
+    this.el = el;
+    this.frame = 0;
+    this.frameRequest = null;
+    this.queue = [];
+    this.resolve = null;
+  }
+  TextScramble.prototype.setText = function(newText){
+    var oldText = this.el.textContent;
+    var length = Math.max(oldText.length, newText.length);
+    var self = this;
+    var promise = new Promise(function(res){ self.resolve = res; });
+    this.queue = [];
+    for(var i = 0; i < length; i++){
+      var from = oldText[i] || '';
+      var to = newText[i] || '';
+      var start = Math.floor(Math.random() * 18);
+      var end = start + Math.floor(Math.random() * 18) + 8;
+      this.queue.push({ from: from, to: to, start: start, end: end, char: null });
+    }
+    cancelAnimationFrame(this.frameRequest);
+    this.frame = 0;
+    this.update();
+    return promise;
+  };
+  TextScramble.prototype.update = function(){
+    var output = '';
+    var complete = 0;
+    for(var i = 0; i < this.queue.length; i++){
+      var item = this.queue[i];
+      if(this.frame >= item.end){
+        complete++;
+        output += item.to;
+      } else if(this.frame >= item.start){
+        if(!item.char || Math.random() < 0.3){
+          item.char = SCRAMBLE_CHARS[Math.floor(Math.random() * SCRAMBLE_CHARS.length)];
+        }
+        output += '<span class="dchar">' + item.char + '</span>';
+      } else {
+        output += item.from;
+      }
+    }
+    this.el.innerHTML = output;
+    if(complete === this.queue.length){
+      this.resolve();
+    } else {
+      this.frameRequest = requestAnimationFrame(this.update.bind(this));
+      this.frame++;
+    }
+  };
+
+  (function runDecrypt(){
+    var ids = ['dtxt1', 'dtxt2', 'dtxt3'];
+    var anyFound = ids.some(function(id){ return !!document.getElementById(id); });
+    if(!anyFound || REDUCE_MOTION) return;
+    ids.forEach(function(id, idx){
+      var el = document.getElementById(id);
+      if(!el) return;
+      var finalText = el.textContent;
+      el.textContent = '';
+      var fx = new TextScramble(el);
+      setTimeout(function(){ fx.setText(finalText); }, idx * 260);
+    });
+  })();
+
+  // --------------------------------------------------------------------
+  // Scroll reveal via IntersectionObserver (.reveal, .fstep)
+  // --------------------------------------------------------------------
+  var revealEls = document.querySelectorAll('.reveal, .fstep');
+  if(revealEls.length){
+    if('IntersectionObserver' in window){
+      var obs = new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){
+          if(entry.isIntersecting){
+            entry.target.classList.add('in-view');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.15 });
+      revealEls.forEach(function(el){ obs.observe(el); });
+    } else {
+      revealEls.forEach(function(el){ el.classList.add('in-view'); });
+    }
+  }
+
+  // --------------------------------------------------------------------
+  // Contadores animados ([data-count])
+  // --------------------------------------------------------------------
+  var counters = document.querySelectorAll('[data-count]');
+  if(counters.length){
+    var animated = new WeakSet();
+    var animateCount = function(el){
+      if(animated.has(el)) return;
+      animated.add(el);
+      var target = parseFloat(el.getAttribute('data-count'));
+      var duration = 1300;
+      var start = null;
+      function step(ts){
+        if(!start) start = ts;
+        var progress = Math.min((ts - start) / duration, 1);
+        var eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = Math.floor(eased * target);
+        if(progress < 1) requestAnimationFrame(step);
+        else el.textContent = target;
+      }
+      requestAnimationFrame(step);
+    };
+    if('IntersectionObserver' in window){
+      var counterObs = new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){
+          if(entry.isIntersecting){
+            animateCount(entry.target);
+            counterObs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.4 });
+      counters.forEach(function(el){ counterObs.observe(el); });
+    } else {
+      counters.forEach(animateCount);
+    }
+  }
+
+  // --------------------------------------------------------------------
+  // Hub de contato/carreiras: abas + pre-selecao via hash da URL
+  // (ex: contato.html#painel-duvidas abre direto na aba de duvidas)
+  // --------------------------------------------------------------------
+  var contactTabs = document.querySelectorAll('.contact-tab');
+  var contactPanels = document.querySelectorAll('.contact-panel');
+
+  function activateContactPanel(panelId){
+    if(!panelId) return;
+    var exists = Array.prototype.some.call(contactPanels, function(p){ return p.id === panelId; });
+    if(!exists) return;
+    contactTabs.forEach(function(t){ t.classList.toggle('active', t.getAttribute('data-panel') === panelId); });
+    contactPanels.forEach(function(p){ p.classList.toggle('active', p.id === panelId); });
+  }
+
+  contactTabs.forEach(function(tab){
+    tab.addEventListener('click', function(){
+      activateContactPanel(tab.getAttribute('data-panel'));
+      history.replaceState(null, '', '#' + tab.getAttribute('data-panel'));
+    });
+  });
+
+  if(window.location.hash) activateContactPanel(window.location.hash.slice(1));
+  // Cobre cliques em links "#painel-x" apontando pra um painel já na mesma pagina
+  // (o navegador so muda a URL, nao dispara nenhum evento de carregamento).
+  window.addEventListener('hashchange', function(){ activateContactPanel(window.location.hash.slice(1)); });
+
+  // --------------------------------------------------------------------
+  // Envio dos formularios via mailto (sem backend): monta assunto/corpo
+  // a partir dos campos preenchidos, usando o texto do <label> de cada um.
+  // --------------------------------------------------------------------
+  function buildMailBody(form){
+    var lines = [];
+    form.querySelectorAll('input[name], select[name], textarea[name]').forEach(function(field){
+      var label = form.querySelector('label[for="' + field.id + '"]');
+      var text = (label ? label.textContent : field.name).trim();
+      var value = field.value.trim();
+      if(value) lines.push(text + ': ' + value);
+    });
+    return lines.join('\n');
+  }
+
+  contactPanels.forEach(function(form){
+    form.addEventListener('submit', function(event){
+      event.preventDefault();
+      if(!form.checkValidity()){ form.reportValidity(); return; }
+
+      var subject = form.getAttribute('data-subject') || 'EqrLog — Contato pelo site';
+      var body = buildMailBody(form);
+      var mailtoUrl = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      window.location.href = mailtoUrl;
+
+      var toast = form.querySelector('.form-toast');
+      if(toast){
+        toast.classList.add('visible');
+        clearTimeout(toast._hideTimer);
+        toast._hideTimer = setTimeout(function(){ toast.classList.remove('visible'); }, 7000);
+      }
+    });
+  });
+
+  // --------------------------------------------------------------------
+  // Scrollspy: destaca na nav a secao visivel (so atua se existirem
+  // links com data-nav apontando pra ids presentes na pagina atual)
+  // --------------------------------------------------------------------
+  var navLinks = document.querySelectorAll('.nav-links a[data-nav]');
+  var spySections = [];
+  navLinks.forEach(function(link){
+    var el = document.getElementById(link.getAttribute('data-nav'));
+    if(el) spySections.push(el);
+  });
+  if(spySections.length && 'IntersectionObserver' in window){
+    var spyObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(!entry.isIntersecting) return;
+        var id = entry.target.id;
+        navLinks.forEach(function(link){ link.classList.toggle('active', link.getAttribute('data-nav') === id); });
+      });
+    }, { rootMargin: '-40% 0px -55% 0px', threshold: 0 });
+    spySections.forEach(function(el){ spyObs.observe(el); });
+  }
+
+  // --------------------------------------------------------------------
+  // Terminal com efeito de "digitação" — usado na secao Empresa. So roda
+  // quando a secao entra na tela (mesma logica de scroll-reveal).
+  // --------------------------------------------------------------------
+  function typeTerminal(container){
+    var lines = container.querySelectorAll('.terminal-line');
+    var idx = 0;
+    function typeLine(){
+      if(idx >= lines.length) return;
+      var line = lines[idx];
+      var isCmd = line.hasAttribute('data-cmd');
+      var text = line.getAttribute(isCmd ? 'data-cmd' : 'data-out') || '';
+      var promptHtml = isCmd
+        ? '<span class="prompt">$</span> '
+        : '<span class="prompt" style="color:var(--muted)">&gt;</span> ';
+      line.innerHTML = promptHtml + '<span class="out"></span><span class="terminal-cursor"></span>';
+      var outEl = line.querySelector('.out');
+      var cursorEl = line.querySelector('.terminal-cursor');
+      var charIdx = 0;
+      var speed = isCmd ? 42 : 10;
+      (function step(){
+        if(charIdx <= text.length){
+          outEl.textContent = text.slice(0, charIdx);
+          charIdx++;
+          setTimeout(step, speed);
+        } else {
+          if(cursorEl) cursorEl.remove();
+          idx++;
+          setTimeout(typeLine, isCmd ? 240 : 380);
+        }
+      })();
+    }
+    typeLine();
+  }
+
+  var terminals = document.querySelectorAll('.terminal-body[data-typewriter]');
+  if(terminals.length){
+    if(REDUCE_MOTION || !('IntersectionObserver' in window)){
+      terminals.forEach(function(el){
+        el.querySelectorAll('.terminal-line').forEach(function(line){
+          var isCmd = line.hasAttribute('data-cmd');
+          var text = line.getAttribute(isCmd ? 'data-cmd' : 'data-out') || '';
+          line.innerHTML = (isCmd ? '<span class="prompt">$</span> ' : '<span class="prompt" style="color:var(--muted)">&gt;</span> ') + '<span class="out">' + text + '</span>';
+        });
+      });
+    } else {
+      var termObs = new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){
+          if(entry.isIntersecting){
+            typeTerminal(entry.target);
+            termObs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.4 });
+      terminals.forEach(function(el){ termObs.observe(el); });
+    }
+  }
+
+  // --------------------------------------------------------------------
+  // Cursor glow: um brilho suave que segue o mouse pela pagina inteira.
+  // Desativado em touch/reduced-motion (via CSS + este guard em JS).
+  // --------------------------------------------------------------------
+  if(FINE_POINTER && !REDUCE_MOTION){
+    var glow = document.createElement('div');
+    glow.className = 'cursor-glow';
+    document.body.appendChild(glow);
+    document.addEventListener('mousemove', function(e){
+      glow.style.transform = 'translate(' + e.clientX + 'px,' + e.clientY + 'px) translate(-50%,-50%)';
+      glow.classList.add('active');
+    }, { passive: true });
+    document.addEventListener('mouseleave', function(){ glow.classList.remove('active'); });
+  }
+
+  // --------------------------------------------------------------------
+  // Parallax sutil no fundo do hero conforme a pagina rola
+  // --------------------------------------------------------------------
+  var heroBg = document.querySelector('.hero-bg');
+  if(heroBg && !REDUCE_MOTION){
+    var parallaxTicking = false;
+    function updateParallax(){
+      var y = window.scrollY || window.pageYOffset;
+      var shift = Math.min(y * 0.15, 60);
+      heroBg.style.transform = 'translateY(' + shift + 'px)';
+      parallaxTicking = false;
+    }
+    window.addEventListener('scroll', function(){
+      if(!parallaxTicking){ requestAnimationFrame(updateParallax); parallaxTicking = true; }
+    }, { passive: true });
+  }
+
+  // --------------------------------------------------------------------
+  // Botoes "magneticos": deslocam levemente em direcao ao cursor no hover
+  // --------------------------------------------------------------------
+  if(FINE_POINTER && !REDUCE_MOTION){
+    document.querySelectorAll('.magnetic').forEach(function(el){
+      el.addEventListener('mousemove', function(e){
+        var rect = el.getBoundingClientRect();
+        var relX = e.clientX - rect.left - rect.width / 2;
+        var relY = e.clientY - rect.top - rect.height / 2;
+        el.style.transform = 'translate(' + (relX * 0.25) + 'px,' + (relY * 0.35) + 'px)';
+      });
+      el.addEventListener('mouseleave', function(){ el.style.transform = ''; });
+    });
+  }
+})();

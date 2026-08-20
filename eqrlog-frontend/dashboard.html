@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Painel — EqrLog</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+<div class="app-shell">
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a href="dashboard.html" class="logo">
+        <div class="logo-mark">EQ</div>
+        <span>Eqr<span style="color:var(--cyan)">Log</span></span>
+      </a>
+      <div class="user-chip">
+        <span class="user-name" id="user-name">—</span>
+        <span class="role-badge" id="user-role">—</span>
+        <button class="btn btn-secondary btn-sm" id="logout-btn">Sair</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <div class="eyebrow"><span class="dot"></span> Painel de despesas</div>
+      <h1>Gestão de despesas</h1>
+      <p class="page-sub">Crie, acompanhe e (para administradores/gestores) aprove despesas da operação.</p>
+
+      <!-- Resumo -->
+      <div class="grid grid-stats" id="summary-cards">
+        <div class="card stat-card"><div class="stat-label">Total geral</div><div class="stat-value cyan skeleton">&nbsp;</div></div>
+        <div class="card stat-card"><div class="stat-label">Pendentes</div><div class="stat-value orange skeleton">&nbsp;</div></div>
+        <div class="card stat-card"><div class="stat-label">Aprovadas</div><div class="stat-value cyan skeleton">&nbsp;</div></div>
+        <div class="card stat-card"><div class="stat-label">Pagas</div><div class="stat-value green skeleton">&nbsp;</div></div>
+      </div>
+
+      <!-- Nova despesa -->
+      <div class="card mt-24">
+        <div class="flex-between" style="cursor:pointer;" id="new-expense-toggle">
+          <h2>Nova despesa</h2>
+          <span class="muted mono" id="new-expense-caret">▾</span>
+        </div>
+        <form id="expense-form" class="mt-16">
+          <div class="field-row">
+            <div class="field">
+              <label for="expense-description">Descrição</label>
+              <input type="text" id="expense-description" name="description" required minlength="3" maxlength="300" placeholder="Ex: Abastecimento — rota SP/RJ">
+            </div>
+            <div class="field">
+              <label for="expense-amount">Valor (R$)</label>
+              <input type="number" id="expense-amount" name="amount" required min="0.01" step="0.01" placeholder="0,00">
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="expense-category">Categoria</label>
+              <select id="expense-category" name="category" required></select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="expense-notes">Observações (opcional)</label>
+            <textarea id="expense-notes" name="notes" maxlength="1000" placeholder="Detalhes adicionais…"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" id="expense-submit">
+            <span class="btn-label">Registrar despesa</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- Filtros -->
+      <div class="card mt-24">
+        <h2>Despesas</h2>
+        <div class="field-row mt-16">
+          <div class="field">
+            <label for="filter-status">Status</label>
+            <select id="filter-status"><option value="">Todos</option></select>
+          </div>
+          <div class="field">
+            <label for="filter-category">Categoria</label>
+            <select id="filter-category"><option value="">Todas</option></select>
+          </div>
+          <div class="field" style="align-self:end;">
+            <button class="btn btn-secondary" id="filter-reset">Limpar filtros</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Descrição</th>
+                <th>Categoria</th>
+                <th>Valor</th>
+                <th>Status</th>
+                <th>Criada em</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="expenses-tbody">
+              <tr><td colspan="6"><div class="skeleton" style="height:20px;"></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div id="expenses-empty" class="empty-state" style="display:none;">Nenhuma despesa encontrada com os filtros atuais.</div>
+
+        <div class="flex-between mt-16">
+          <span class="muted mono" id="pagination-info" style="font-size:.78rem;"></span>
+          <div class="flex gap-8">
+            <button class="btn btn-secondary btn-sm" id="page-prev">← Anterior</button>
+            <button class="btn btn-secondary btn-sm" id="page-next">Próxima →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/dashboard.js"></script>
+</body>
+</html>

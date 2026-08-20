@@ -1,0 +1,37 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: eqrlog-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: eqrlog
+      POSTGRES_PASSWORD: eqrlog
+      POSTGRES_DB: eqrlog
+    ports:
+      - "5432:5432"
+    volumes:
+      - eqrlog_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U eqrlog -d eqrlog"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: eqrlog-api
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: "postgresql://eqrlog:eqrlog@postgres:5432/eqrlog?schema=public"
+    ports:
+      - "3000:3000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  eqrlog_pg_data:

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carreiras — EqrLog</title>
+<meta name="description" content="Ajude a construir a EqrLog desde o início. Áreas em que buscamos gente e como se candidatar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <nav>
+      <a href="eqrlog-landing.html" class="logo">
+        <div class="logo-mark">EQ</div>
+        EqrLog
+      </a>
+      <div class="nav-links">
+        <a href="eqrlog-landing.html#produto">Produto</a>
+        <a href="eqrlog-landing.html#empresa">Empresa</a>
+        <a href="eqrlog-landing.html#mercado">Mercado</a>
+        <a href="eqrlog-landing.html#estagio">Estágio</a>
+      </div>
+      <div class="nav-actions">
+        <a href="contato.html" class="btn btn-ghost btn-sm">Contato</a>
+        <a href="eqrlog-landing.html" class="btn btn-ghost btn-sm magnetic">← Voltar ao site</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<section class="page-header">
+  <div class="wrap reveal">
+    <span class="stage-badge"><span class="pulse"></span> Time fundador — primeiras contratações</span>
+    <h1>Ajude a construir o EqrLog desde a primeira linha</h1>
+    <p class="lead">Hoje o produto tem um fundador técnico e nenhum funcionário. Se você quer entrar numa fase em que ainda dá pra moldar o produto, a cultura e a arquitetura — em vez de herdar tudo pronto — é essa a hora.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap reveal">
+    <div class="eyebrow"><span class="dot"></span> Por que agora</div>
+    <h2>Entrar cedo é diferente de entrar depois</h2>
+    <div class="grid3 reveal-stagger">
+      <div class="card c-cyan">
+        <div class="ic">🏗️</div>
+        <h3>Você molda a arquitetura</h3>
+        <p>O backend já segue Clean Architecture, mas a maior parte do produto — frota, viagens, notificações, integrações fiscais — ainda não existe. Você não herda decisões, você toma parte delas.</p>
+      </div>
+      <div class="card c-purple">
+        <div class="ic">🤝</div>
+        <h3>Conversa direta com o fundador</h3>
+        <p>Sem camadas de gestão, sem processo de squad de 8 pessoas pra aprovar uma ideia. Decisão e execução ficam próximas.</p>
+      </div>
+      <div class="card c-green">
+        <div class="ic">📈</div>
+        <h3>Impacto mensurável</h3>
+        <p>Numa equipe de 1 pessoa virando 2, 3, 4 — o que você constrói é uma fatia grande do produto inteiro, não uma feature isolada num backlog gigante.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap reveal">
+    <div class="eyebrow"><span class="dot"></span> Onde buscamos gente</div>
+    <h2>Áreas de interesse pra essa fase</h2>
+    <p class="section-sub">Não são vagas formais com salário fechado — são conversas iniciais pra entender fit mútuo antes de qualquer coisa virar proposta.</p>
+    <div class="grid2 reveal-stagger">
+      <div class="card">
+        <div class="ic">💻</div>
+        <h3>Tecnologia / Engenharia</h3>
+        <p>Backend (Node.js/TypeScript), frontend, ou DevOps — pra tirar o produto do estágio de protótipo e colocar em produção com um cliente real.</p>
+      </div>
+      <div class="card">
+        <div class="ic">📊</div>
+        <h3>Comercial / Operações</h3>
+        <p>Gente que sabe conversar com transportadoras, entender a dor operacional de perto e ajudar a fechar o primeiro piloto.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:12px;">
+  <div class="wrap reveal">
+    <div class="eyebrow"><span class="dot"></span> Candidatura</div>
+    <h2>Conte um pouco sobre você</h2>
+    <p class="section-sub">A mensagem sai formatada, pronta pra revisar e enviar direto pro nosso e-mail.</p>
+
+    <div class="contact-hub">
+      <div class="contact-panels">
+        <form class="contact-panel active" id="painel-carreiras" data-subject="EqrLog — Candidatura espontânea" novalidate>
+          <div class="field-row">
+            <div class="field">
+              <label for="c-nome">Nome</label>
+              <input type="text" id="c-nome" name="nome" required placeholder="Seu nome">
+            </div>
+            <div class="field">
+              <label for="c-email">E-mail</label>
+              <input type="email" id="c-email" name="email" required placeholder="voce@email.com">
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="c-area">Área de interesse</label>
+              <select id="c-area" name="area">
+                <option value="Tecnologia / Engenharia">Tecnologia / Engenharia</option>
+                <option value="Comercial / Operações">Comercial / Operações</option>
+                <option value="Outra área">Outra área</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="c-link">LinkedIn / portfólio (opcional)</label>
+              <input type="text" id="c-link" name="link" placeholder="linkedin.com/in/voce">
+            </div>
+          </div>
+          <div class="field">
+            <label for="c-msg">Por que você quer fazer parte do EqrLog agora?</label>
+            <textarea id="c-msg" name="mensagem" required placeholder="Conte sobre sua experiência e por que essa fase (protótipo, sem time ainda) te interessa."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary magnetic">Enviar candidatura →</button>
+          <div class="form-toast">Abrindo seu app de e-mail com a candidatura pronta — é só revisar e enviar.</div>
+        </form>
+      </div>
+      <p class="contact-hint">Prefere direto? Escreva para <a href="mailto:giovanniaa052@gmail.com">giovanniaa052@gmail.com</a> · Quer falar sobre parceria/investimento? <a href="contato.html">veja contato →</a></p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo"><div class="logo-mark">EQ</div>EqrLog</div>
+        <p>Plataforma de gestão e rastreamento de cargas para transportadoras. Documento de apresentação — dados de produto sujeitos a evolução.</p>
+        <div class="footer-social">
+          <a href="mailto:giovanniaa052@gmail.com" title="E-mail">✉</a>
+          <a href="contato.html" title="Contato">💬</a>
+          <a href="eqrlog-landing.html#produto" title="Produto">◆</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Produto</h4>
+        <ul>
+          <li><a href="eqrlog-landing.html#produto">Dashboard de operação</a></li>
+          <li><a href="eqrlog-landing.html#como-funciona">Como funciona</a></li>
+          <li><a href="eqrlog-landing.html#estagio">Roadmap</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Empresa</h4>
+        <ul>
+          <li><a href="eqrlog-landing.html#empresa">Quem constrói</a></li>
+          <li><a href="eqrlog-landing.html#valores">Valores</a></li>
+          <li><a href="eqrlog-landing.html#mercado">Mercado</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contato</h4>
+        <ul>
+          <li><a href="mailto:giovanniaa052@gmail.com">giovanniaa052@gmail.com</a></li>
+          <li><a href="contato.html">Falar sobre investimento</a></li>
+          <li><a href="contato.html#painel-duvidas">Tirar uma dúvida</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 EqrLog. Todos os direitos reservados.</p>
+      <div class="legal">
+        <p style="margin:0;">Documento de apresentação para fins de captação — não constitui oferta de investimento.</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/site.js"></script>
+</body>
+</html>

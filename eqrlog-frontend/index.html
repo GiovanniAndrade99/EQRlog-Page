@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EqrLog</title>
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<div class="auth-shell">
+  <div class="mono muted"><span class="spinner"></span> Carregando…</div>
+</div>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/api.js"></script>
+<script>
+  // Ponto de entrada do app: decide para onde mandar o usuário com base
+  // em haver (ou não) uma sessão válida (refresh token no cookie httpOnly).
+  window.EqrLogApi.restoreSession()
+    .then((user) => { window.location.replace(user ? "dashboard.html" : "login.html"); })
+    .catch(() => { window.location.replace("login.html"); });
+</script>
+</body>
+</html>

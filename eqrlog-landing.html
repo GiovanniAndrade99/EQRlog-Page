@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EqrLog — Logística de cargas em tempo real</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <nav>
+      <div class="logo">
+        <div class="logo-mark">EQ</div>
+        EqrLog
+      </div>
+      <div class="nav-links">
+        <a href="#produto" data-nav="produto">Produto</a>
+        <a href="#como-funciona" data-nav="como-funciona">Como funciona</a>
+        <a href="#empresa" data-nav="empresa">Empresa</a>
+        <a href="#mercado" data-nav="mercado">Mercado</a>
+        <a href="#estagio" data-nav="estagio">Estágio</a>
+      </div>
+      <div class="nav-actions">
+        <a href="carreiras.html" class="btn btn-ghost btn-sm">Carreiras</a>
+        <a href="contato.html" class="btn btn-primary magnetic">Falar com o fundador</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="route-layer">
+    <svg class="route-svg" viewBox="0 0 1160 420" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="routeGrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#00f5ff"/>
+          <stop offset="50%" stop-color="#a855f7"/>
+          <stop offset="100%" stop-color="#39ff14"/>
+        </linearGradient>
+      </defs>
+
+      <path id="routePath" class="route-line"
+        d="M -20,330 C 160,330 220,120 420,150 S 720,340 860,190 S 1080,60 1180,90"
+        fill="none" stroke="url(#routeGrad)" stroke-width="2" stroke-dasharray="6 10" opacity="0.5"/>
+
+      <!-- pin de origem -->
+      <circle cx="-20" cy="330" r="3.5" fill="#00f5ff"/>
+      <circle cx="-20" cy="330" r="3.5" fill="none" stroke="#00f5ff" stroke-width="1.5">
+        <animate attributeName="r" values="3.5;20" dur="2.6s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.7;0" dur="2.6s" repeatCount="indefinite"/>
+      </circle>
+
+      <!-- pin de destino -->
+      <circle cx="1180" cy="90" r="3.5" fill="#39ff14"/>
+      <circle cx="1180" cy="90" r="3.5" fill="none" stroke="#39ff14" stroke-width="1.5">
+        <animate attributeName="r" values="3.5;20" dur="2.6s" begin="1.3s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.7;0" dur="2.6s" begin="1.3s" repeatCount="indefinite"/>
+      </circle>
+
+      <!-- rastro luminoso atras do caminhao -->
+      <circle r="5" fill="#00f5ff" opacity="0.7">
+        <animateMotion dur="9s" repeatCount="indefinite">
+          <mpath href="#routePath"/>
+        </animateMotion>
+        <animate attributeName="r" values="5;1;5" dur="9s" repeatCount="indefinite"/>
+      </circle>
+
+      <!-- caminhao percorrendo a rota -->
+      <g>
+        <text x="0" y="0" font-size="24" text-anchor="middle" dominant-baseline="central">🚚</text>
+        <animateMotion dur="9s" repeatCount="indefinite" rotate="0">
+          <mpath href="#routePath"/>
+        </animateMotion>
+      </g>
+    </svg>
+  </div>
+  <div class="scanline"></div>
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow"><span class="dot"></span> Apresentação para parceiros &amp; investidores</div>
+        <h1><span class="decrypt" id="dtxt1">Visibilidade total sobre </span><span class="glitch pulse-glow neon-cyan decrypt" data-text="cada carga" id="dtxt2">cada carga</span><span class="decrypt" id="dtxt3">, do pátio à confirmação de entrega.</span></h1>
+        <p class="lead">EqrLog é uma plataforma de gestão e rastreamento de cargas para transportadoras: dashboard de operação, app do motorista e confirmação digital de recebimento — com alertas automáticos de atraso via SLA.</p>
+        <div class="hero-ctas">
+          <a href="contato.html" class="btn btn-primary magnetic">Quero investir</a>
+          <a href="contato.html" class="btn btn-ghost magnetic">Quero ser parceiro</a>
+        </div>
+        <div class="hero-stats">
+          <div><div class="num"><span data-count="3">0</span></div><div class="lbl">Perfis de acesso</div></div>
+          <div><div class="num">15min / 1h</div><div class="lbl">Janelas de alerta SLA</div></div>
+          <div><div class="num">USD <span data-count="47">0</span>B+</div><div class="lbl">Mercado BR 2026</div></div>
+        </div>
+      </div>
+
+      <div class="mock">
+        <div class="mock-bar"><span></span><span></span><span></span><div class="t">eqrlog.app / dashboard</div></div>
+        <div class="mock-body">
+          <div class="mock-row">
+            <div class="mstat"><div class="k">Viagens ativas</div><div class="v neon-cyan"><span data-count="18">0</span></div></div>
+            <div class="mstat g"><div class="k">Entregues hoje</div><div class="v neon-green"><span data-count="42">0</span></div></div>
+            <div class="mstat p"><div class="k">Frota disponível</div><div class="v neon-purple"><span data-count="7">0</span></div></div>
+          </div>
+          <div class="mlist">
+            <div class="mline"><span>Carga #4821 · SP → Guarulhos</span><span class="badge b-cyan">EM ROTA</span></div>
+            <div class="mline"><span>Carga #4819 · Atraso 12min</span><span class="badge b-yellow">WARNING</span></div>
+            <div class="mline"><span>Carga #4815 · Atraso 1h20</span><span class="badge b-orange">CRITICAL</span></div>
+            <div class="mline"><span>Carga #4810 · Confirmada</span><span class="badge b-green">OK</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="trust">
+  <div class="wrap">
+    <p>Construído para transportadoras · Rastreamento via Google Maps Routes API · Auth JWT com papéis ADMIN / DRIVER / RECEIVER</p>
+  </div>
+</div>
+
+<section id="problema">
+  <div class="wrap reveal">
+    <div class="eyebrow"><span class="dot"></span> O problema</div>
+    <h2>Transportadoras ainda operam no escuro</h2>
+    <p class="section-sub">Planilhas, grupos de WhatsApp e ligações para saber onde está a carga. Isso custa tempo, dinheiro e relacionamento com o cliente.</p>
+    <div class="problem-list">
+      <div class="prow"><span class="x">✕</span> Sem visibilidade em tempo real de onde está cada caminhão e qual o ETA real.</div>
+      <div class="prow"><span class="x">✕</span> Atrasos só são percebidos depois que o cliente reclama — sem alerta automático.</div>
+      <div class="prow"><span class="x">✕</span> Nota fiscal, checklist de saída e comprovante de entrega ainda em papel ou PDF solto.</div>
+      <div class="prow"><span class="x">✕</span> Nenhum controle cruzado entre capacidade do caminhão e peso da carga antes de despachar.</div>
+    </div>
+  </div>
+</section>
+
+<section id="produto">
+  <div class="wrap reveal">
+    <div class="eyebrow"><span class="dot"></span> A solução</div>
+    <h2>Uma plataforma, três perfis, um fluxo só</h2>
+    <p class="section-sub">EqrLog conecta o time administrativo, o motorista em rota e o destinatário da carga numa única operação digital.</p>
+    <div class="grid3 reveal-stagger">
+      <div class="card c-cyan">
+        <div class="ic">📊</div>
+        <h3>Dashboard de operação</h3>
+        <p>Viagens, cargas, frota, motoristas e relatórios num só painel, com alertas automáticos de atraso (WARNING 15min / CRITICAL 1h).</p>
+      </div>
+      <div class="card c-purple">
+        <div class="ic">🚚</div>
+        <h3>App do motorista</h3>
+        <p>Checklist de saída, ponto de partida com cálculo de ETA e custo via Google Maps, e registro de ocorrências em rota — mobile-first.</p>
+      </div>
+      <div class="card c-green">
+        <div class="ic">✅</div>
+        <h3>Confirmação de entrega</h3>
+        <p>Destinatário confirma o recebimento com código único, encerrando a viagem com rastro completo, do carregamento à assinatura.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="galeria">
+  <div class="wrap reveal">
+    <div class="eyebrow"><span class="dot"></span> Operação real</div>
+    <h2>A estrada, a frota, o pátio</h2>
+    <p class="section-sub">EqrLog é construído pra quem vive a rotina de estrada e prazo — não só pra quem olha o dashboard.</p>
+    <div class="gallery-grid reveal-stagger">
+      <figure class="gphoto gphoto-tall">
+        <img src="https://images.unsplash.com/photo-1627408840712-d008e21dfdd5?auto=format&fit=crop&w=900&q=70" alt="Caminhão em rodovia à noite" loading="lazy">
+        <figcaption>Rodovia · turno da noite</figcaption>
+      </figure>
+      <figure class="gphoto">
+        <img src="https://images.unsplash.com/photo-1602607771743-9f829d8419e9?auto=format&fit=crop&w=900&q=70" alt="Caminhão na neblina com farol aceso" loading="lazy">
+        <figcaption>Visibilidade é tudo</figcaption>
+      </figure>
+      <figure class="gphoto">
+        <img src="https://images.unsplash.com/photo-1703194531119-e8b98a555cb6?auto=format&fit=crop&w=900&q=70" alt="Vista aérea de pátio logístico com caminhões" loading="lazy">
+        <figcaption>Escala de operação</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="como-funciona">
+  <div class="wrap reveal">
+    <div class="eyebrow"><span class="dot"></span> Como funciona</div>
+    <h2>Do cadastro da carga à confirmação, em 7 passos</h2>
+    <p class="section-sub">O mesmo fluxo que já está implementado e em teste no produto.</p>
+    <div class="flow">
+      <div class="fstep" data-n="1"><h4>Admin cadastra a carga</h4><p>Nota fiscal, peso, origem e atribuição de motorista/caminhão.</p></div>
+      <div class="fstep" data-n="2"><h4>Validação automática de capacidade</h4><p>O sistema confere se o caminhão suporta o peso da carga antes de liberar.</p></div>
+      <div class="fstep" data-n="3"><h4>Motorista faz o checklist de saída</h4><p>Lacre da carga, documentos em mãos, NF impressa, caminhão inspecionado.</p></div>
+      <div class="fstep" data-n="4"><h4>Bate ponto e a rota é calculada</h4><p>Google Maps Routes API estima ETA, distância e custo (incluindo pedágio).</p></div>
+      <div class="fstep" data-n="5"><h4>Admin acompanha em tempo real</h4><p>Dashboard com alertas de atraso em dois níveis de severidade.</p></div>
+      <div class="fstep" data-n="6"><h4>Ocorrências registradas em rota</h4><p>Acidente, pneu furado, fiscalização, pane ou outros — direto pelo app.</p></div>
+      <div class="fstep" data-n="7"><h4>Destinatário confirma o recebimento</h4><p>Código único encerra a viagem com histórico completo auditável.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="perfis">
+  <div class="wrap reveal">
+    <div class="eyebrow"><span class="dot"></span> Para quem é</div>
+    <h2>Três perfis, um sistema só</h2>
+    <div class="grid3 reveal-stagger">
+      <div class="role-card">
+        <span class="role-tag b-cyan">ADMIN</span>
+        <h3>Time da transportadora</h3>
+        <p style="color:var(--muted); font-size:0.9rem;">Gestão de viagens, cargas, frota, motoristas, SLA e relatórios operacionais.</p>
+      </div>
+      <div class="role-card">
+        <span class="role-tag b-green">DRIVER</span>
+        <h3>Motorista</h3>
+        <p style="color:var(--muted); font-size:0.9rem;">Tela da viagem, checklist de saída, ponto e registro de ocorrências — pensada para uso no celular.</p>
+      </div>
+      <div class="role-card">
+        <span class="role-tag" style="color:var(--purple); border:1px solid rgba(168,85,247,.35); background:rgba(168,85,247,.08);">RECEIVER</span>
+        <h3>Destinatário</h3>
+        <p style="color:var(--muted); font-size:0.9rem;">Confirma o recebimento da carga com código único, sem depender de papel.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ticker-section" id="numeros">
+  <div class="wrap ticker-head reveal">
+    <div class="eyebrow"><span class="dot"></span> Números</div>
+    <h2>O que já existe, em números — não em promessa</h2>
+    <p class="section-sub" style="margin-bottom:0;">Sem métrica de uso inflada: o produto ainda não tem cliente em operação. O que já está pronto é a engenharia por trás dele.</p>
+  </div>
+  <div class="ticker-track-wrap">
+    <div class="ticker-track">
+      <span class="ticker-chip"><span class="tv">03</span><span class="tl">Perfis de acesso — ADMIN / DRIVER / RECEIVER</span></span>
+      <span class="ticker-chip"><span class="tv">07</span><span class="tl">Passos no fluxo operacional já implementado</span></span>
+      <span class="ticker-chip"><span class="tv">15min / 1h</span><span class="tl">Janelas de alerta SLA — warning / crítico</span></span>
+      <span class="ticker-chip"><span class="tv">100%</span><span class="tl">Clean Architecture no backend</span></span>
+      <span class="ticker-chip"><span class="tv">0</span><span class="tl">Senhas em texto puro no banco — bcrypt sempre</span></span>
+      <span class="ticker-chip"><span class="tv">JWT + RBAC</span><span class="tl">Autenticação por papel em cada rota</span></span>
+      <span class="ticker-chip"><span class="tv">US$ 47,1B</span><span class="tl">Mercado de frete rodoviário no Brasil em 2026</span></span>
+      <!-- grupo duplicado para o loop do marquee ficar contínuo -->
+      <span class="ticker-chip"><span class="tv">03</span><span class="tl">Perfis de acesso — ADMIN / DRIVER / RECEIVER</span></span>
+      <span class="ticker-chip"><span class="tv">07</span><span class="tl">Passos no fluxo operacional já implementado</span></span>
+      <span class="ticker-chip"><span class="tv">15min / 1h</span><span class="tl">Janelas de alerta SLA — warning / crítico</span></span>
+      <span class="ticker-chip"><span class="tv">100%</span><span class="tl">Clean Architecture no backend</span></span>
+      <span class="ticker-chip"><span class="tv">0</span><span class="tl">Senhas em texto puro no banco — bcrypt sempre</span></span>
+      <span class="ticker-chip"><span class="tv">JWT + RBAC</span><span class="tl">Autenticação por papel em cada rota</span></span>
+      <span class="ticker-chip"><span class="tv">US$ 47,1B</span><span class="tl">Mercado de frete rodoviário no Brasil em 2026</span></span>
+    </div>
+  </div>
+</section>
+
+<div class="proof-zone">
+<section id="mercado">
+  <div class="wrap reveal">
+    <div class="eyebrow"><span class="dot"></span> Oportunidade de mercado</div>
+    <h2>Um setor grande, fragmentado e ainda pouco digitalizado</h2>
+    <p class="section-sub">O transporte rodoviário move a maior parte da carga do Brasil — e ainda roda, em boa parte, em planilha e WhatsApp.</p>
+    <div class="market-box">
+      <div>
+        <div class="num">US$ 45,1B → 47,1B</div>
+        <div class="lbl">Mercado de transporte rodoviário de cargas no Brasil, 2025 → 2026</div>
+      </div>
+      <div>
+        <div class="num">+<span data-count="7">0</span>%</div>
+        <div class="lbl">Crescimento do setor em 2025 (CNT)</div>
+      </div>
+      <div>
+        <div class="num">4,58% a.a.</div>
+        <div class="lbl">CAGR projetado até 2031 (US$ 58,9B)</div>
+      </div>
+    </div>
+    <div class="source">Fontes: <a href="https://www.mordorintelligence.com/industry-reports/brazil-road-freight-transport-market" target="_blank">Mordor Intelligence — Brazil Road Freight Transport Market</a> · Confederação Nacional do Transporte (CNT)</div>
+  </div>
+</section>
+
+<section id="estagio">
+  <div class="wrap reveal">
+    <div class="eyebrow"><span class="dot"></span> Onde estamos</div>
+    <span class="stage-badge"><span class="pulse"></span> PROTÓTIPO FUNCIONAL — PRÉ-OPERAÇÃO</span>
+    <h2>O core já está construído. Agora é validar em campo.</h2>
+    <p class="section-sub">EqrLog já tem a arquitetura principal implementada e testada. Este é o momento de trazer sócios e o primeiro cliente-piloto para validar em operação real.</p>
+    <div class="grid2">
+      <div class="card">
+        <h3 style="margin-bottom:14px;">✅ Já construído</h3>
+        <ul class="checklist">
+          <li><span class="c">●</span> Dashboard admin (viagens, cargas, frota, motoristas, relatórios, SLA)</li>
+          <li><span class="c">●</span> App mobile-first do motorista com checklist e ocorrências</li>
+          <li><span class="c">●</span> Fluxo de confirmação do destinatário com código único</li>
+          <li><span class="c">●</span> Cálculo de rota, ETA e custo via Google Maps Routes API</li>
+          <li><span class="c">●</span> Autenticação por papéis (JWT) e upload de notas fiscais</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3 style="margin-bottom:14px;">🎯 Próximos passos</h3>
+        <ul class="checklist next">
+          <li><span class="c">○</span> Piloto com transportadora parceira em operação real</li>
+          <li><span class="c">○</span> Notificações push/WhatsApp para clientes finais</li>
+          <li><span class="c">○</span> Relatórios avançados e integração fiscal (NF-e)</li>
+          <li><span class="c">○</span> Estrutura comercial e captação para escalar o time</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="empresa">
+  <div class="wrap reveal">
+    <div class="about-grid">
+      <div class="about-copy">
+        <div class="eyebrow"><span class="dot"></span> Quem constrói isso</div>
+        <h2>Um fundador técnico, construindo do zero</h2>
+        <p>EqrLog nasceu de um problema visto de perto: transportadoras administrando entregas de alto valor por planilha e grupo de WhatsApp, sem saber onde está a carga até o cliente ligar reclamando.</p>
+        <p>O produto está sendo construído por um único fundador técnico — da arquitetura do backend até a landing page que você está lendo agora. É uma escolha deliberada: validar que o core técnico é sólido antes de escalar time.</p>
+        <p>Chegou a hora de trazer sócios de operação, um cliente-piloto e, com o tempo, um time pra tirar o produto da fase de protótipo.</p>
+      </div>
+      <div class="terminal">
+        <div class="mock-bar"><span></span><span></span><span></span><div class="t">founder@eqrlog:~$</div></div>
+        <div class="terminal-body" data-typewriter>
+          <div class="terminal-line" data-cmd="whoami"></div>
+          <div class="terminal-line" data-out="EqrLog — gestão e rastreamento de cargas para transportadoras"></div>
+          <div class="terminal-line" data-cmd="cat time.txt"></div>
+          <div class="terminal-line" data-out="1 fundador técnico, construindo sozinho desde o início"></div>
+          <div class="terminal-line" data-out="Arquitetura, autenticação e observabilidade já implementadas"></div>
+          <div class="terminal-line" data-cmd="echo $STAGE"></div>
+          <div class="terminal-line" data-out="PROTÓTIPO FUNCIONAL — PRÉ-OPERAÇÃO"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="valores">
+  <div class="wrap reveal">
+    <div class="eyebrow"><span class="dot"></span> Como a gente pensa</div>
+    <h2>Princípios que já estão no código, não só no slide</h2>
+    <p class="section-sub">Não são valores de parede — são decisões que já estão implementadas no produto.</p>
+    <div class="values-list reveal-stagger">
+      <div class="value-row">
+        <div class="vnum">01</div>
+        <div><h3>Rastreabilidade não é um recurso, é um princípio</h3><p>Toda ação no sistema carrega um identificador único de ponta a ponta. Se algo dá errado, a gente sabe exatamente onde — não adivinha.</p></div>
+      </div>
+      <div class="value-row">
+        <div class="vnum">02</div>
+        <div><h3>Segurança desde o primeiro commit</h3><p>Autenticação, criptografia de senha e controle de acesso por papel não ficam pra "depois que crescer". Estão no core desde a primeira linha de código.</p></div>
+      </div>
+      <div class="value-row">
+        <div class="vnum">03</div>
+        <div><h3>Construído pra quem vive a estrada</h3><p>O produto é desenhado pensando em quem dirige o caminhão e em quem recebe a carga — não só em quem olha o dashboard no escritório.</p></div>
+      </div>
+      <div class="value-row">
+        <div class="vnum">04</div>
+        <div><h3>Transparência com quem constrói junto</h3><p>Sócio ou investidor não recebe métrica maquiada. Se o produto está em fase de protótipo sem cliente ainda, é isso que mostramos — sem inflar números.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="parceiros">
+  <div class="wrap reveal">
+    <div class="eyebrow"><span class="dot"></span> Parceiros</div>
+    <h2>Ainda não temos parceiros anunciados — por isso o momento é agora</h2>
+    <p class="section-sub">Não vamos inventar logos que não existem. O produto está pronto pra validação; o que falta são as pessoas e empresas certas pra construir essa próxima fase junto.</p>
+    <div class="partners-grid reveal-stagger">
+      <div class="partner-slot">
+        <div class="plus">+</div>
+        <div class="pl">Parceiro fundador · 01</div>
+        <p style="color:var(--muted); font-size:0.82rem;">Transportadora pra validar em operação real</p>
+      </div>
+      <div class="partner-slot">
+        <div class="plus">+</div>
+        <div class="pl">Parceiro fundador · 02</div>
+        <p style="color:var(--muted); font-size:0.82rem;">Investidor pra construir a tese desde o início</p>
+      </div>
+      <div class="partner-slot cta">
+        <div class="plus">→</div>
+        <div class="pl">Essa vaga é sua</div>
+        <a href="contato.html" class="btn btn-primary btn-sm magnetic">Seja o parceiro fundador</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contato">
+  <div class="wrap reveal">
+    <div class="cta-box">
+      <div class="eyebrow" style="justify-content:center;"><span class="dot"></span> Vamos conversar</div>
+      <h2>Sócios, investidores e gente que quer construir isso com a gente</h2>
+      <p class="section-sub">Duas portas de entrada — escolha a sua e a conversa já começa formatada pro nosso e-mail.</p>
+      <div class="cta-row">
+        <a href="contato.html" class="btn btn-primary magnetic">Falar com a gente →</a>
+        <a href="carreiras.html" class="btn btn-ghost magnetic">Trabalhar conosco →</a>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo"><div class="logo-mark">EQ</div>EqrLog</div>
+        <p>Plataforma de gestão e rastreamento de cargas para transportadoras. Documento de apresentação — dados de produto sujeitos a evolução.</p>
+        <div class="footer-social">
+          <a href="mailto:giovanniaa052@gmail.com" title="E-mail">✉</a>
+          <a href="contato.html" title="Falar com o fundador">💬</a>
+          <a href="#produto" title="Produto">◆</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Produto</h4>
+        <ul>
+          <li><a href="#produto">Dashboard de operação</a></li>
+          <li><a href="#produto">App do motorista</a></li>
+          <li><a href="#como-funciona">Como funciona</a></li>
+          <li><a href="#estagio">Roadmap</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Empresa</h4>
+        <ul>
+          <li><a href="#empresa">Quem constrói</a></li>
+          <li><a href="#valores">Valores</a></li>
+          <li><a href="#mercado">Mercado</a></li>
+          <li><a href="#estagio">Estágio atual</a></li>
+          <li><a href="carreiras.html">Trabalhe conosco</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contato</h4>
+        <ul>
+          <li><a href="mailto:giovanniaa052@gmail.com">giovanniaa052@gmail.com</a></li>
+          <li><a href="contato.html#painel-parceria">Falar sobre investimento</a></li>
+          <li><a href="contato.html#painel-duvidas">Tirar uma dúvida</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 EqrLog. Todos os direitos reservados.</p>
+      <div class="legal">
+        <p style="margin:0;">Documento de apresentação para fins de captação — não constitui oferta de investimento.</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/site.js"></script>
+
+</body>
+</html>

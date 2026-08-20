@@ -1,0 +1,25 @@
+# Dependências e build (qualquer subpasta)
+node_modules/
+dist/
+build/
+coverage/
+
+# Variáveis de ambiente — nunca commitar segredos
+.env
+.env.local
+.env.*.local
+
+# Banco de dados local (Prisma dev)
+prisma/dev.db
+*.db
+
+# Logs
+*.log
+npm-debug.log*
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

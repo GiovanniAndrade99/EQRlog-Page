@@ -1,0 +1,100 @@
+// ==============================================================================
+// EqrLog — schema do banco de dados (PostgreSQL via Prisma)
+// ==============================================================================
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN // acesso total, aprova/rejeita/paga despesas, gerencia usuarios
+  MANAGER // aprova/rejeita/paga despesas da equipe
+  USER // cria e acompanha as proprias despesas
+}
+
+enum ExpenseCategory {
+  FUEL // combustivel
+  TOLL // pedagio
+  MAINTENANCE // manutencao
+  DRIVER_REIMBURSEMENT // reembolso de motorista
+  INSURANCE // seguro
+  SALARY // salario
+  ADMINISTRATIVE // administrativo
+  OTHER
+}
+
+enum ExpenseStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  PAID
+}
+
+model User {
+  id           String    @id @default(uuid())
+  name         String
+  email        String    @unique
+  passwordHash String
+  role         Role      @default(USER)
+  isActive     Boolean   @default(true)
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  // controle de forca bruta / bloqueio de conta
+  failedLoginAttempts Int       @default(0)
+  lockedUntil         DateTime?
+  lastLoginAt         DateTime?
+
+  refreshTokens    RefreshToken[]
+  expensesCreated  Expense[]      @relation("ExpenseRequester")
+  expensesApproved Expense[]      @relation("ExpenseApprover")
+
+  @@index([role])
+  @@map("users")
+}
+
+model RefreshToken {
+  id        String    @id @default(uuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tokenHash String    @unique // SHA-256 do refresh token — o token bruto nunca e persistido
+  expiresAt DateTime
+  revokedAt DateTime?
+  // se um token revogado for reapresentado, indica reuso -> incidente de seguranca
+  replacedByTokenHash String?
+  createdByIp         String?
+  userAgent           String?
+  createdAt           DateTime @default(now())
+
+  @@index([userId])
+  @@map("refresh_tokens")
+}
+
+model Expense {
+  id          String          @id @default(uuid())
+  description String
+  amountCents Int // valores sempre em centavos (evita ponto flutuante)
+  category    ExpenseCategory
+  status      ExpenseStatus   @default(PENDING)
+  notes       String?
+
+  requesterId String
+  requester   User   @relation("ExpenseRequester", fields: [requesterId], references: [id])
+
+  approverId String?
+  approver   User?   @relation("ExpenseApprover", fields: [approverId], references: [id])
+
+  paidAt    DateTime?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  @@index([status])
+  @@index([category])
+  @@index([requesterId])
+  @@map("expenses")
+}

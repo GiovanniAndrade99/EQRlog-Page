@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contato — EqrLog</title>
+<meta name="description" content="Fale com o fundador da EqrLog sobre parceria, investimento ou tire suas dúvidas sobre o produto.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <nav>
+      <a href="eqrlog-landing.html" class="logo">
+        <div class="logo-mark">EQ</div>
+        EqrLog
+      </a>
+      <div class="nav-links">
+        <a href="eqrlog-landing.html#produto">Produto</a>
+        <a href="eqrlog-landing.html#empresa">Empresa</a>
+        <a href="eqrlog-landing.html#mercado">Mercado</a>
+        <a href="eqrlog-landing.html#estagio">Estágio</a>
+      </div>
+      <div class="nav-actions">
+        <a href="carreiras.html" class="btn btn-ghost btn-sm">Carreiras</a>
+        <a href="eqrlog-landing.html" class="btn btn-ghost btn-sm magnetic">← Voltar ao site</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<section class="page-header">
+  <div class="wrap reveal">
+    <div class="eyebrow"><span class="dot"></span> Fale com a gente</div>
+    <h1>Sócios, investidores e gente com dúvidas — a conversa começa aqui</h1>
+    <p class="lead">Escolha abaixo o motivo do seu contato. A mensagem já sai formatada, pronta pra revisar e enviar pro nosso e-mail — sem formulário indo pra lugar nenhum sem você conferir antes.</p>
+  </div>
+</section>
+
+<section style="padding-top:12px;">
+  <div class="wrap reveal">
+    <div class="contact-hub">
+      <div class="contact-tabs" role="tablist">
+        <button type="button" class="contact-tab active" data-panel="painel-parceria">🤝 Parceria &amp; investimento</button>
+        <button type="button" class="contact-tab" data-panel="painel-duvidas">❓ Tirar dúvidas</button>
+      </div>
+
+      <div class="contact-panels">
+        <!-- ---- Parceria / investimento ---- -->
+        <form class="contact-panel active" id="painel-parceria" data-subject="EqrLog — Interesse em parceria/investimento" novalidate>
+          <div class="field-row">
+            <div class="field">
+              <label for="p-nome">Nome</label>
+              <input type="text" id="p-nome" name="nome" required placeholder="Seu nome">
+            </div>
+            <div class="field">
+              <label for="p-email">E-mail</label>
+              <input type="email" id="p-email" name="email" required placeholder="voce@empresa.com">
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="p-empresa">Empresa / fundo (opcional)</label>
+              <input type="text" id="p-empresa" name="empresa" placeholder="Nome da organização">
+            </div>
+            <div class="field">
+              <label for="p-perfil">Seu perfil</label>
+              <select id="p-perfil" name="perfil">
+                <option value="Investidor">Investidor</option>
+                <option value="Transportadora interessada em piloto">Transportadora interessada em piloto</option>
+                <option value="Outro tipo de parceria">Outro tipo de parceria</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="p-msg">Mensagem</label>
+            <textarea id="p-msg" name="mensagem" required placeholder="Conte um pouco sobre o interesse — tese, operação, prazo, o que for relevante."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary magnetic">Enviar para o fundador →</button>
+          <div class="form-toast">Abrindo seu app de e-mail com a mensagem pronta — é só revisar e enviar.</div>
+        </form>
+
+        <!-- ---- Duvidas ---- -->
+        <form class="contact-panel" id="painel-duvidas" data-subject="EqrLog — Dúvida sobre o produto" novalidate>
+          <div class="field-row">
+            <div class="field">
+              <label for="d-nome">Nome</label>
+              <input type="text" id="d-nome" name="nome" required placeholder="Seu nome">
+            </div>
+            <div class="field">
+              <label for="d-email">E-mail</label>
+              <input type="email" id="d-email" name="email" required placeholder="voce@empresa.com">
+            </div>
+          </div>
+          <div class="field">
+            <label for="d-msg">Sua dúvida</label>
+            <textarea id="d-msg" name="mensagem" required placeholder="Pergunte o que quiser sobre o produto, o estágio atual ou como funciona."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary magnetic">Enviar pergunta →</button>
+          <div class="form-toast">Abrindo seu app de e-mail com a mensagem pronta — é só revisar e enviar.</div>
+        </form>
+      </div>
+
+      <p class="contact-hint">Prefere direto? Escreva para <a href="mailto:giovanniaa052@gmail.com">giovanniaa052@gmail.com</a> · Procurando vaga? <a href="carreiras.html">veja carreiras →</a></p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo"><div class="logo-mark">EQ</div>EqrLog</div>
+        <p>Plataforma de gestão e rastreamento de cargas para transportadoras. Documento de apresentação — dados de produto sujeitos a evolução.</p>
+        <div class="footer-social">
+          <a href="mailto:giovanniaa052@gmail.com" title="E-mail">✉</a>
+          <a href="carreiras.html" title="Carreiras">💼</a>
+          <a href="eqrlog-landing.html#produto" title="Produto">◆</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Produto</h4>
+        <ul>
+          <li><a href="eqrlog-landing.html#produto">Dashboard de operação</a></li>
+          <li><a href="eqrlog-landing.html#como-funciona">Como funciona</a></li>
+          <li><a href="eqrlog-landing.html#estagio">Roadmap</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Empresa</h4>
+        <ul>
+          <li><a href="eqrlog-landing.html#empresa">Quem constrói</a></li>
+          <li><a href="eqrlog-landing.html#valores">Valores</a></li>
+          <li><a href="eqrlog-landing.html#mercado">Mercado</a></li>
+          <li><a href="carreiras.html">Trabalhe conosco</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contato</h4>
+        <ul>
+          <li><a href="mailto:giovanniaa052@gmail.com">giovanniaa052@gmail.com</a></li>
+          <li><a href="#painel-parceria">Falar sobre investimento</a></li>
+          <li><a href="#painel-duvidas">Tirar uma dúvida</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 EqrLog. Todos os direitos reservados.</p>
+      <div class="legal">
+        <p style="margin:0;">Documento de apresentação para fins de captação — não constitui oferta de investimento.</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/site.js"></script>
+</body>
+</html>
