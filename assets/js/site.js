@@ -81,17 +81,16 @@
   })();
 
   // --------------------------------------------------------------------
-  // Scroll reveal via IntersectionObserver (.reveal, .fstep)
+  // Scroll reveal via IntersectionObserver (.reveal, .step-card) — bidirecional:
+  // entra na tela = aparece, sai da tela (pra cima OU pra baixo) = some de
+  // novo, e reaparece quando o usuario rolar ate ali outra vez.
   // --------------------------------------------------------------------
-  var revealEls = document.querySelectorAll('.reveal, .fstep');
+  var revealEls = document.querySelectorAll('.reveal, .step-card');
   if(revealEls.length){
     if('IntersectionObserver' in window){
       var obs = new IntersectionObserver(function(entries){
         entries.forEach(function(entry){
-          if(entry.isIntersecting){
-            entry.target.classList.add('in-view');
-            obs.unobserve(entry.target);
-          }
+          entry.target.classList.toggle('in-view', entry.isIntersecting);
         });
       }, { threshold: 0.15 });
       revealEls.forEach(function(el){ obs.observe(el); });
@@ -278,21 +277,6 @@
   }
 
   // --------------------------------------------------------------------
-  // Cursor glow: um brilho suave que segue o mouse pela pagina inteira.
-  // Desativado em touch/reduced-motion (via CSS + este guard em JS).
-  // --------------------------------------------------------------------
-  if(FINE_POINTER && !REDUCE_MOTION){
-    var glow = document.createElement('div');
-    glow.className = 'cursor-glow';
-    document.body.appendChild(glow);
-    document.addEventListener('mousemove', function(e){
-      glow.style.transform = 'translate(' + e.clientX + 'px,' + e.clientY + 'px) translate(-50%,-50%)';
-      glow.classList.add('active');
-    }, { passive: true });
-    document.addEventListener('mouseleave', function(){ glow.classList.remove('active'); });
-  }
-
-  // --------------------------------------------------------------------
   // Parallax sutil no fundo do hero conforme a pagina rola
   // --------------------------------------------------------------------
   var heroBg = document.querySelector('.hero-bg');
@@ -300,14 +284,15 @@
     var parallaxTicking = false;
     function updateParallax(){
       var y = window.scrollY || window.pageYOffset;
-      var shift = Math.min(y * 0.15, 60);
-      heroBg.style.transform = 'translateY(' + shift + 'px)';
+      heroBg.style.transform = 'translateY(' + Math.min(y * 0.15, 60) + 'px)';
       parallaxTicking = false;
     }
     window.addEventListener('scroll', function(){
       if(!parallaxTicking){ requestAnimationFrame(updateParallax); parallaxTicking = true; }
     }, { passive: true });
   }
+  /* .story-zone-img usa background-attachment:fixed (puro CSS) pro parallax
+     por tras de Problema/Produto/Galeria/Como funciona/Perfis — sem JS. */
 
   // --------------------------------------------------------------------
   // Botoes "magneticos": deslocam levemente em direcao ao cursor no hover

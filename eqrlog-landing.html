@@ -4,9 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>EqrLog — Logística de cargas em tempo real</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f1c2a'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23c3a15b' text-anchor='middle'%3EE%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body>
@@ -15,8 +16,9 @@
   <div class="wrap">
     <nav>
       <div class="logo">
-        <div class="logo-mark">EQ</div>
-        EqrLog
+        <img src="assets/img/logo-eqr-see-trust.webp" alt="EQR see.trust" class="logo-img">
+        <span class="logo-divider" aria-hidden="true"></span>
+        <span class="logo-sub">Log</span>
       </div>
       <div class="nav-links">
         <a href="#produto" data-nav="produto">Produto</a>
@@ -39,32 +41,32 @@
     <svg class="route-svg" viewBox="0 0 1160 420" preserveAspectRatio="none" aria-hidden="true">
       <defs>
         <linearGradient id="routeGrad" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stop-color="#00f5ff"/>
-          <stop offset="50%" stop-color="#a855f7"/>
-          <stop offset="100%" stop-color="#39ff14"/>
+          <stop offset="0%" stop-color="#17304a"/>
+          <stop offset="50%" stop-color="#c3a15b"/>
+          <stop offset="100%" stop-color="#e7d6ad"/>
         </linearGradient>
       </defs>
 
       <path id="routePath" class="route-line"
         d="M -20,330 C 160,330 220,120 420,150 S 720,340 860,190 S 1080,60 1180,90"
-        fill="none" stroke="url(#routeGrad)" stroke-width="2" stroke-dasharray="6 10" opacity="0.5"/>
+        fill="none" stroke="url(#routeGrad)" stroke-width="2" stroke-dasharray="6 10" opacity="0.6"/>
 
       <!-- pin de origem -->
-      <circle cx="-20" cy="330" r="3.5" fill="#00f5ff"/>
-      <circle cx="-20" cy="330" r="3.5" fill="none" stroke="#00f5ff" stroke-width="1.5">
+      <circle cx="-20" cy="330" r="3.5" fill="#c3a15b"/>
+      <circle cx="-20" cy="330" r="3.5" fill="none" stroke="#c3a15b" stroke-width="1.5">
         <animate attributeName="r" values="3.5;20" dur="2.6s" repeatCount="indefinite"/>
         <animate attributeName="opacity" values="0.7;0" dur="2.6s" repeatCount="indefinite"/>
       </circle>
 
       <!-- pin de destino -->
-      <circle cx="1180" cy="90" r="3.5" fill="#39ff14"/>
-      <circle cx="1180" cy="90" r="3.5" fill="none" stroke="#39ff14" stroke-width="1.5">
+      <circle cx="1180" cy="90" r="3.5" fill="#e7d6ad"/>
+      <circle cx="1180" cy="90" r="3.5" fill="none" stroke="#e7d6ad" stroke-width="1.5">
         <animate attributeName="r" values="3.5;20" dur="2.6s" begin="1.3s" repeatCount="indefinite"/>
         <animate attributeName="opacity" values="0.7;0" dur="2.6s" begin="1.3s" repeatCount="indefinite"/>
       </circle>
 
       <!-- rastro luminoso atras do caminhao -->
-      <circle r="5" fill="#00f5ff" opacity="0.7">
+      <circle r="5" fill="#c3a15b" opacity="0.7">
         <animateMotion dur="9s" repeatCount="indefinite">
           <mpath href="#routePath"/>
         </animateMotion>
@@ -80,12 +82,11 @@
       </g>
     </svg>
   </div>
-  <div class="scanline"></div>
   <div class="wrap">
     <div class="hero-grid">
       <div>
         <div class="eyebrow"><span class="dot"></span> Apresentação para parceiros &amp; investidores</div>
-        <h1><span class="decrypt" id="dtxt1">Visibilidade total sobre </span><span class="glitch pulse-glow neon-cyan decrypt" data-text="cada carga" id="dtxt2">cada carga</span><span class="decrypt" id="dtxt3">, do pátio à confirmação de entrega.</span></h1>
+        <h1><span class="decrypt" id="dtxt1">Visibilidade total sobre </span><span class="neon-cyan decrypt" data-text="cada carga" id="dtxt2">cada carga</span><span class="decrypt" id="dtxt3">, do pátio à confirmação de entrega.</span></h1>
         <p class="lead">EqrLog é uma plataforma de gestão e rastreamento de cargas para transportadoras: dashboard de operação, app do motorista e confirmação digital de recebimento — com alertas automáticos de atraso via SLA.</p>
         <div class="hero-ctas">
           <a href="contato.html" class="btn btn-primary magnetic">Quero investir</a>
@@ -122,6 +123,12 @@
   <div class="wrap">
     <p>Construído para transportadoras · Rastreamento via Google Maps Routes API · Auth JWT com papéis ADMIN / DRIVER / RECEIVER</p>
   </div>
+</div>
+
+<div class="story-zone">
+<div class="story-zone-bg" aria-hidden="true">
+  <div class="story-zone-img"></div>
+  <div class="story-zone-duo"></div>
 </div>
 
 <section id="problema">
@@ -188,16 +195,16 @@
 <section id="como-funciona">
   <div class="wrap reveal">
     <div class="eyebrow"><span class="dot"></span> Como funciona</div>
-    <h2>Do cadastro da carga à confirmação, em 7 passos</h2>
+    <h2 class="display-eqr">Do cadastro da carga à confirmação, <span class="accent-strong">em 7 passos</span></h2>
     <p class="section-sub">O mesmo fluxo que já está implementado e em teste no produto.</p>
-    <div class="flow">
-      <div class="fstep" data-n="1"><h4>Admin cadastra a carga</h4><p>Nota fiscal, peso, origem e atribuição de motorista/caminhão.</p></div>
-      <div class="fstep" data-n="2"><h4>Validação automática de capacidade</h4><p>O sistema confere se o caminhão suporta o peso da carga antes de liberar.</p></div>
-      <div class="fstep" data-n="3"><h4>Motorista faz o checklist de saída</h4><p>Lacre da carga, documentos em mãos, NF impressa, caminhão inspecionado.</p></div>
-      <div class="fstep" data-n="4"><h4>Bate ponto e a rota é calculada</h4><p>Google Maps Routes API estima ETA, distância e custo (incluindo pedágio).</p></div>
-      <div class="fstep" data-n="5"><h4>Admin acompanha em tempo real</h4><p>Dashboard com alertas de atraso em dois níveis de severidade.</p></div>
-      <div class="fstep" data-n="6"><h4>Ocorrências registradas em rota</h4><p>Acidente, pneu furado, fiscalização, pane ou outros — direto pelo app.</p></div>
-      <div class="fstep" data-n="7"><h4>Destinatário confirma o recebimento</h4><p>Código único encerra a viagem com histórico completo auditável.</p></div>
+    <div class="steps-grid">
+      <div class="step-card step-card-wide"><div class="sn">01</div><h4>Admin cadastra a carga</h4><p>Nota fiscal, peso, origem e atribuição de motorista/caminhão.</p></div>
+      <div class="step-card"><div class="sn">02</div><h4>Validação automática de capacidade</h4><p>O sistema confere se o caminhão suporta o peso da carga antes de liberar.</p></div>
+      <div class="step-card"><div class="sn">03</div><h4>Motorista faz o checklist de saída</h4><p>Lacre da carga, documentos em mãos, NF impressa, caminhão inspecionado.</p></div>
+      <div class="step-card step-card-wide"><div class="sn">04</div><h4>Bate ponto e a rota é calculada</h4><p>Google Maps Routes API estima ETA, distância e custo (incluindo pedágio).</p></div>
+      <div class="step-card step-card-wide"><div class="sn">05</div><h4>Admin acompanha em tempo real</h4><p>Dashboard com alertas de atraso em dois níveis de severidade.</p></div>
+      <div class="step-card"><div class="sn">06</div><h4>Ocorrências registradas em rota</h4><p>Acidente, pneu furado, fiscalização, pane ou outros — direto pelo app.</p></div>
+      <div class="step-card step-card-full"><div class="sn">07</div><div><h4>Destinatário confirma o recebimento</h4><p>Código único encerra a viagem com histórico completo auditável.</p></div></div>
     </div>
   </div>
 </section>
@@ -218,13 +225,15 @@
         <p style="color:var(--muted); font-size:0.9rem;">Tela da viagem, checklist de saída, ponto e registro de ocorrências — pensada para uso no celular.</p>
       </div>
       <div class="role-card">
-        <span class="role-tag" style="color:var(--purple); border:1px solid rgba(168,85,247,.35); background:rgba(168,85,247,.08);">RECEIVER</span>
+        <span class="role-tag b-navy">RECEIVER</span>
         <h3>Destinatário</h3>
         <p style="color:var(--muted); font-size:0.9rem;">Confirma o recebimento da carga com código único, sem depender de papel.</p>
       </div>
     </div>
   </div>
 </section>
+
+</div>
 
 <section class="ticker-section" id="numeros">
   <div class="wrap ticker-head reveal">
@@ -403,7 +412,11 @@
   <div class="wrap">
     <div class="footer-top">
       <div class="footer-brand">
-        <div class="logo"><div class="logo-mark">EQ</div>EqrLog</div>
+        <div class="logo">
+          <img src="assets/img/logo-eqr-see-trust.webp" alt="EQR see.trust" class="logo-img">
+          <span class="logo-divider" aria-hidden="true"></span>
+          <span class="logo-sub">Log</span>
+        </div>
         <p>Plataforma de gestão e rastreamento de cargas para transportadoras. Documento de apresentação — dados de produto sujeitos a evolução.</p>
         <div class="footer-social">
           <a href="mailto:giovanniaa052@gmail.com" title="E-mail">✉</a>
