@@ -401,19 +401,63 @@ nav{display:flex; align-items:center; justify-content:space-between; padding:14p
 .reveal-stagger.in-view .gphoto:nth-child(3){ transition-delay:.25s; }
 .reveal-stagger.in-view .value-row:nth-child(4){ transition-delay:.35s; }
 
-/* PARCEIROS (vagas abertas, sem inventar logos) */
+/* SOCIOS & INVESTIDORES — painel escuro full-bleed, quebra o ritmo claro da
+   pagina pra sinalizar "isto e a parte serie da conversa". Mesma formula de
+   gradiente (--navy-gold) ja usada em Como Funciona e Escolha seu Caminho,
+   sem inventar nenhuma prova social nova — so reapresenta fatos ja reais
+   do resto da pagina com mais forca visual. */
+.investor-panel{
+  position:relative; overflow:hidden; padding:88px 0; color:#dbe3ea;
+  background:
+    radial-gradient(1100px 480px at 12% -10%, rgba(195,161,91,.22), transparent 62%),
+    radial-gradient(900px 520px at 100% 110%, rgba(23,48,74,.55), transparent 60%),
+    var(--navy-gold);
+}
+.investor-panel::before{
+  content:''; position:absolute; inset:0; z-index:0; pointer-events:none; opacity:.05;
+  background-image:
+    repeating-linear-gradient(115deg, #fff 0 1px, transparent 1px 64px),
+    repeating-linear-gradient(25deg, #fff 0 1px, transparent 1px 64px);
+}
+.investor-panel > .wrap{ position:relative; z-index:1; }
+.investor-panel .eyebrow{ color:var(--gold-soft); }
+.investor-panel .eyebrow .dot{ background:var(--gold-soft); box-shadow:0 0 6px rgba(231,214,173,.6); }
+.investor-panel h2{ color:#f3ede0; max-width:820px; }
+.investor-panel h2 .accent-strong{ color:var(--gold-soft); }
+.investor-panel .section-sub{ color:#a9bacb; max-width:640px; }
+
+.investor-thesis{ display:flex; flex-wrap:wrap; gap:14px; margin:36px 0 44px; }
+.thesis-chip{
+  display:flex; align-items:center; gap:12px; padding:14px 18px; border-radius:12px;
+  background:rgba(255,255,255,.05); border:1px solid rgba(231,214,173,.22);
+  transition:transform .25s ease, border-color .25s ease, background .25s ease;
+}
+.thesis-chip:hover{ transform:translateY(-2px); border-color:rgba(231,214,173,.5); background:rgba(255,255,255,.09); }
+.thesis-chip svg{ width:22px; height:22px; color:var(--gold-soft); flex-shrink:0; }
+.thesis-chip .tc-v{ font-family:'Space Mono',monospace; font-size:1.05rem; color:#f3ede0; font-variant-numeric:tabular-nums; }
+.thesis-chip .tc-l{ font-size:0.76rem; color:#93a6b5; margin-top:2px; }
+
 .partners-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
 .partner-slot{
-  border:1px dashed var(--line); border-radius:14px; padding:32px 20px; text-align:center;
-  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; min-height:170px;
-  transition:border-color .25s ease, background .25s ease, transform .25s ease;
+  border:1.5px dashed rgba(231,214,173,.32); border-radius:14px; padding:32px 22px; text-align:center;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; min-height:190px;
+  background:rgba(255,255,255,.03);
+  transition:border-color .25s ease, background .25s ease, transform .25s ease, box-shadow .25s ease;
 }
-.partner-slot:hover{ border-color:var(--gold-soft); background:var(--cream2); transform:translateY(-3px); }
-.partner-slot .plus{ font-size:1.6rem; color:var(--line); transition:color .25s ease; }
-.partner-slot:hover .plus{ color:var(--gold-dark); }
-.partner-slot .pl{ font-family:'Space Mono',monospace; font-size:0.7rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--muted); }
-.partner-slot.cta{ border-style:solid; border-color:var(--gold-soft); background:var(--cream2); }
-.partner-slot.cta .plus{ color:var(--gold-dark); }
+.partner-slot:hover{ border-color:var(--gold-soft); background:rgba(255,255,255,.07); transform:translateY(-4px); box-shadow:0 18px 40px rgba(0,0,0,.35); }
+.partner-slot .partner-badge{
+  width:48px; height:48px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+  border:1.5px dashed rgba(231,214,173,.5); color:var(--gold-soft); transition:color .25s ease, border-color .25s ease, transform .25s ease;
+}
+.partner-slot .partner-badge svg{ width:20px; height:20px; }
+.partner-slot:hover .partner-badge{ color:#f3ede0; border-color:var(--gold-soft); transform:scale(1.08); }
+.partner-slot .pl{ font-family:'Space Mono',monospace; font-size:0.72rem; letter-spacing:0.08em; text-transform:uppercase; color:#e7d6ad; }
+.partner-slot p{ color:#93a6b5; font-size:0.82rem; }
+.partner-slot.cta{
+  border-style:solid; border-color:var(--gold);
+  background:linear-gradient(135deg, rgba(195,161,91,.22), rgba(195,161,91,.05));
+}
+.partner-slot.cta .partner-badge{ border-style:solid; background:var(--gold-foil); background-size:200% auto; color:var(--navy); border-color:transparent; }
 @media (max-width:860px){ .partners-grid{ grid-template-columns:1fr 1fr; } }
 @media (max-width:560px){ .partners-grid{ grid-template-columns:1fr; } }
 
