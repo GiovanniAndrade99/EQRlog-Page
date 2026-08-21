@@ -172,7 +172,11 @@
     form.querySelectorAll('input[name], select[name], textarea[name]').forEach(function(field){
       var label = form.querySelector('label[for="' + field.id + '"]');
       var text = (label ? label.textContent : field.name).trim();
-      var value = field.value.trim();
+      // input[type=file] nao expõe o caminho real (o navegador retorna "C:\fakepath\...");
+      // usamos so o nome do arquivo escolhido, so pra lembrar o candidato de anexa-lo.
+      var value = field.type === 'file'
+        ? (field.files && field.files[0] ? field.files[0].name + ' (anexar manualmente)' : '')
+        : field.value.trim();
       if(value) lines.push(text + ': ' + value);
     });
     return lines.join('\n');
@@ -193,6 +197,28 @@
         toast.classList.add('visible');
         clearTimeout(toast._hideTimer);
         toast._hideTimer = setTimeout(function(){ toast.classList.remove('visible'); }, 7000);
+      }
+    });
+  });
+
+  // --------------------------------------------------------------------
+  // Tiles de "Escolha seu caminho" (carreiras.html): clicar pre-seleciona
+  // a area no formulario de candidatura e rola ate ele. So atua se os
+  // elementos existirem na pagina (nao interfere nas outras).
+  // --------------------------------------------------------------------
+  document.querySelectorAll('.path-tile[data-area]').forEach(function(tile){
+    tile.addEventListener('click', function(){
+      var area = tile.getAttribute('data-area');
+      var select = document.getElementById('c-area');
+      if(select && area){
+        select.value = area;
+        select.dispatchEvent(new Event('change'));
+      }
+      var form = document.getElementById('painel-carreiras');
+      if(form){
+        form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        var nameField = document.getElementById('c-nome');
+        if(nameField) setTimeout(function(){ nameField.focus(); }, 450);
       }
     });
   });

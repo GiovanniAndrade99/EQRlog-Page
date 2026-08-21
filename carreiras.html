@@ -35,6 +35,12 @@
   </div>
 </header>
 
+<div class="story-zone">
+<div class="story-zone-bg" aria-hidden="true">
+  <div class="story-zone-img alt-photo"></div>
+  <div class="story-zone-duo"></div>
+</div>
+
 <section class="page-header">
   <div class="wrap reveal">
     <span class="stage-badge"><span class="pulse"></span> Time fundador — primeiras contratações</span>
@@ -67,25 +73,67 @@
   </div>
 </section>
 
-<section>
+<section id="caminho">
   <div class="wrap reveal">
-    <div class="eyebrow"><span class="dot"></span> Onde buscamos gente</div>
-    <h2>Áreas de interesse pra essa fase</h2>
-    <p class="section-sub">Não são vagas formais com salário fechado — são conversas iniciais pra entender fit mútuo antes de qualquer coisa virar proposta.</p>
-    <div class="grid2 reveal-stagger">
-      <div class="card">
-        <div class="ic">💻</div>
-        <h3>Tecnologia / Engenharia</h3>
-        <p>Backend (Node.js/TypeScript), frontend, ou DevOps — pra tirar o produto do estágio de protótipo e colocar em produção com um cliente real.</p>
-      </div>
-      <div class="card">
-        <div class="ic">📊</div>
-        <h3>Comercial / Operações</h3>
-        <p>Gente que sabe conversar com transportadoras, entender a dor operacional de perto e ajudar a fechar o primeiro piloto.</p>
-      </div>
+    <div class="eyebrow"><span class="dot"></span> Escolha seu caminho</div>
+    <h2>Qual é o seu caminho?</h2>
+    <p class="section-sub">Não são vagas fechadas com salário definido — são frentes em que a EqrLog vai precisar de gente conforme cresce. Passe o mouse (ou o foco) em cada uma pra ver do que se trata, e clique pra já ir com a área escolhida no formulário.</p>
+    <div class="path-grid reveal-stagger">
+      <button type="button" class="path-tile" data-area="Desenvolvimento">
+        <svg class="path-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 8 4 12l5 4"/><path d="m15 8 5 4-5 4"/></svg>
+        <span class="path-name">Desenvolvimento</span>
+        <span class="path-desc">Backend, frontend e arquitetura do produto.</span>
+      </button>
+      <button type="button" class="path-tile" data-area="Design">
+        <svg class="path-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4L15 6l3 3L8 19l-4 1z"/><path d="M13 6l3 3"/></svg>
+        <span class="path-name">Design</span>
+        <span class="path-desc">Interface, identidade visual e experiência de uso.</span>
+      </button>
+      <button type="button" class="path-tile" data-area="Marketing">
+        <svg class="path-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10v4a1 1 0 0 0 1 1h2l7 4V5L6 9H4a1 1 0 0 0-1 1z"/><path d="M17 9a4 4 0 0 1 0 6"/></svg>
+        <span class="path-name">Marketing</span>
+        <span class="path-desc">Posicionamento, conteúdo e aquisição de clientes.</span>
+      </button>
+      <button type="button" class="path-tile" data-area="Dados">
+        <svg class="path-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>
+        <span class="path-name">Dados</span>
+        <span class="path-desc">Métricas, relatórios e decisões orientadas por dado.</span>
+      </button>
+      <button type="button" class="path-tile" data-area="Infraestrutura">
+        <svg class="path-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="6" rx="1.5"/><rect x="4" y="13" width="16" height="6" rx="1.5"/><path d="M8 8h.01M8 16h.01"/></svg>
+        <span class="path-name">Infraestrutura</span>
+        <span class="path-desc">Cloud, DevOps e confiabilidade do sistema.</span>
+      </button>
+      <button type="button" class="path-tile" data-area="Produto">
+        <svg class="path-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.3" fill="currentColor" stroke="none"/></svg>
+        <span class="path-name">Produto</span>
+        <span class="path-desc">Priorização, pesquisa e visão de roadmap.</span>
+      </button>
+      <button type="button" class="path-tile" data-area="RH">
+        <svg class="path-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17.5" cy="9" r="2.3"/><path d="M15.5 14.2a5 5 0 0 1 5 5.3"/></svg>
+        <span class="path-name">RH</span>
+        <span class="path-desc">Cultura, recrutamento e estrutura de um time que está começando.</span>
+      </button>
+      <button type="button" class="path-tile" data-area="Financeiro">
+        <svg class="path-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5c0-1.2 1.1-2 2.5-2s2.5.9 2.5 2c0 1.4-1.2 1.8-2.5 2.3-1.4.5-2.5.9-2.5 2.3 0 1.1 1.1 2 2.5 2s2.5-.8 2.5-2"/></svg>
+        <span class="path-name">Financeiro</span>
+        <span class="path-desc">Controle de custos, captação e sustentabilidade do negócio.</span>
+      </button>
+      <button type="button" class="path-tile" data-area="Estágio">
+        <svg class="path-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5 2 9.5 12 14l10-4.5L12 5z"/><path d="M6 12v4.5c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5V12"/></svg>
+        <span class="path-name">Estágio</span>
+        <span class="path-desc">Aprenda construindo — pra quem está começando a carreira.</span>
+      </button>
+      <button type="button" class="path-tile" data-area="Caminhoneiro / Motorista">
+        <svg class="path-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h10v9H3z"/><path d="M13 11h4l3 3v2h-7z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg>
+        <span class="path-name">Caminhoneiro</span>
+        <span class="path-desc">Quem vive a estrada e pode validar o produto na prática.</span>
+      </button>
     </div>
   </div>
 </section>
+
+</div>
 
 <section style="padding-top:12px;">
   <div class="wrap reveal">
@@ -110,8 +158,16 @@
             <div class="field">
               <label for="c-area">Área de interesse</label>
               <select id="c-area" name="area">
-                <option value="Tecnologia / Engenharia">Tecnologia / Engenharia</option>
-                <option value="Comercial / Operações">Comercial / Operações</option>
+                <option value="Desenvolvimento">Desenvolvimento</option>
+                <option value="Design">Design</option>
+                <option value="Marketing">Marketing</option>
+                <option value="Dados">Dados</option>
+                <option value="Infraestrutura">Infraestrutura</option>
+                <option value="Produto">Produto</option>
+                <option value="RH">RH</option>
+                <option value="Financeiro">Financeiro</option>
+                <option value="Estágio">Estágio</option>
+                <option value="Caminhoneiro / Motorista">Caminhoneiro / Motorista</option>
                 <option value="Outra área">Outra área</option>
               </select>
             </div>
@@ -123,6 +179,13 @@
           <div class="field">
             <label for="c-msg">Por que você quer fazer parte do EqrLog agora?</label>
             <textarea id="c-msg" name="mensagem" required placeholder="Conte sobre sua experiência e por que essa fase (protótipo, sem time ainda) te interessa."></textarea>
+          </div>
+          <div class="field">
+            <label for="c-cv">Currículo (PDF, opcional)</label>
+            <div class="file-drop">
+              <input type="file" id="c-cv" name="cv" accept=".pdf,.doc,.docx">
+              <span class="file-drop-hint">⚠ O e-mail que vai abrir não anexa o arquivo sozinho — depois de escolher, anexe-o manualmente antes de enviar (ou cole o link do currículo no campo acima).</span>
+            </div>
           </div>
           <button type="submit" class="btn btn-primary magnetic">Enviar candidatura →</button>
           <div class="form-toast">Abrindo seu app de e-mail com a candidatura pronta — é só revisar e enviar.</div>

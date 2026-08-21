@@ -248,6 +248,8 @@ nav{display:flex; align-items:center; justify-content:space-between; padding:14p
   .story-zone-duo{ opacity:.6; }
   .story-zone::after{ background:rgba(247,248,246,.86); }
 }
+/* variante usada em carreiras.html — mesma receita, foto diferente do mesmo banco ja aprovado */
+.story-zone-img.alt-photo{ background-image:url('https://images.unsplash.com/photo-1703194531119-e8b98a555cb6?auto=format&fit=crop&w=1800&q=60'); }
 
 /* PROBLEM */
 .problem-list{display:flex; flex-direction:column; gap:14px;}
@@ -445,6 +447,45 @@ nav{display:flex; align-items:center; justify-content:space-between; padding:14p
 .page-header{ padding:64px 0 8px; position:relative; }
 .page-header h1{ font-size:clamp(2rem,4vw,2.7rem); margin-bottom:14px; }
 .page-header p.lead{ color:var(--muted); font-size:1.05rem; max-width:600px; }
+
+/* CAMINHO — grade de areas de interesse (carreiras.html), hover revela descricao */
+.path-grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(190px,1fr)); gap:16px; }
+.path-tile{
+  position:relative; text-align:left; cursor:pointer; font-family:inherit; width:100%;
+  background:var(--card-grad); border:1px solid var(--line); border-radius:12px; padding:20px 20px 18px;
+  display:flex; flex-direction:column; gap:10px; overflow:hidden;
+  transition:background .35s ease, border-color .35s ease, transform .25s ease, box-shadow .25s ease;
+}
+.path-tile:hover, .path-tile:focus-visible{
+  background:var(--navy-gold); border-color:var(--gold); transform:translateY(-3px);
+  box-shadow:0 14px 30px rgba(15,28,42,.28); outline:none;
+}
+.path-ic{ width:26px; height:26px; color:var(--gold-dark); transition:color .35s ease; }
+.path-tile:hover .path-ic, .path-tile:focus-visible .path-ic{ color:var(--gold-soft); }
+.path-name{ font-weight:600; font-size:0.98rem; color:var(--ink); transition:color .35s ease; }
+.path-tile:hover .path-name, .path-tile:focus-visible .path-name{ color:#f3ede0; }
+.path-desc{
+  font-size:0.8rem; color:var(--muted); max-height:0; opacity:0; overflow:hidden; margin-top:-4px;
+  transition:max-height .35s ease, opacity .3s ease, color .35s ease, margin-top .35s ease;
+}
+.path-tile:hover .path-desc, .path-tile:focus-visible .path-desc{
+  max-height:60px; opacity:1; color:#c3d0da; margin-top:0;
+}
+@media (prefers-reduced-motion: reduce){
+  .path-tile, .path-ic, .path-name, .path-desc{ transition:none; }
+}
+
+/* upload de curriculo — sem backend, mailto nao anexa arquivo, entao o campo
+   avisa a pessoa que precisa anexar manualmente no e-mail que abre */
+.file-drop{
+  border:1.5px dashed var(--line); border-radius:9px; padding:14px; background:var(--bg2);
+  display:flex; flex-direction:column; gap:8px; transition:border-color .15s;
+}
+.file-drop:focus-within{ border-color:var(--gold-soft); }
+.file-drop input[type="file"]{
+  width:100%; border:none; background:none; padding:0; font-family:inherit; font-size:0.85rem; color:var(--muted);
+}
+.file-drop-hint{ font-size:0.74rem; color:var(--gold-ink); line-height:1.4; }
 
 /* CONTACT / CAREERS FORM HUB */
 .contact-hub{ max-width:720px; margin:0 auto; text-align:left; }
