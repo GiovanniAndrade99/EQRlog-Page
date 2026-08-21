@@ -154,6 +154,11 @@ nav{display:flex; align-items:center; justify-content:space-between; padding:14p
 .mock-bar{display:flex; align-items:center; gap:6px; padding:12px 16px; border-bottom:1px solid var(--line); background:var(--bg3);}
 .mock-bar span{width:9px; height:9px; border-radius:50%; background:var(--line);}
 .mock-bar .t{margin-left:8px; font-family:'Space Mono',monospace; font-size:0.7rem; color:var(--muted);}
+.mock-tag{
+  margin-left:auto; font-family:'Space Mono',monospace; font-size:0.6rem; letter-spacing:0.08em; text-transform:uppercase;
+  color:var(--gold-ink); background:rgba(195,161,91,.12); border:1px solid rgba(195,161,91,.3);
+  padding:3px 9px; border-radius:20px; white-space:nowrap;
+}
 .mock-body{padding:20px;}
 .mock-row{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-bottom:14px;}
 .mstat{background:var(--bg3); border:1px solid var(--line); border-left:2px solid var(--cyan); border-radius:10px; padding:12px; transition:transform .2s, box-shadow .2s;}
@@ -161,7 +166,12 @@ nav{display:flex; align-items:center; justify-content:space-between; padding:14p
 .mstat.p{border-left-color:var(--purple);}
 .mstat.g{border-left-color:var(--green);}
 .mstat .k{font-size:0.65rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.06em;}
-.mstat .v{font-family:'Space Mono',monospace; font-size:1.2rem; margin-top:4px; font-variant-numeric:tabular-nums;}
+.v-meter{height:6px; border-radius:4px; background:var(--line); margin-top:10px; overflow:hidden;}
+.v-meter .v-fill{display:block; height:100%; border-radius:4px; background:var(--cyan); width:0; animation:meterGrow 1.4s cubic-bezier(.2,.7,.2,1) .3s forwards;}
+.mstat.g .v-fill{background:var(--green);}
+.mstat.p .v-fill{background:var(--purple);}
+@keyframes meterGrow{ to{ width:var(--fill); } }
+@media (prefers-reduced-motion: reduce){ .v-meter .v-fill{ animation:none; width:var(--fill); } }
 .mlist{background:var(--bg2); border:1px solid var(--line); border-radius:10px; padding:6px;}
 .mline{display:flex; align-items:center; justify-content:space-between; padding:9px 10px; font-size:0.78rem; border-bottom:1px solid var(--line); animation: rowFadeIn .5s ease both;}
 .mline:nth-child(1){ animation-delay:.1s; }
