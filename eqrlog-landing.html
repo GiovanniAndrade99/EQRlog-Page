@@ -121,7 +121,7 @@
 
 <div class="trust">
   <div class="wrap">
-    <p>Construído para transportadoras · Rastreamento via Google Maps Routes API · Auth JWT com papéis ADMIN / DRIVER / RECEIVER</p>
+    <p>Pensado para transportadoras · Rastreamento via Google Maps Routes API no roadmap · Hoje em produção: autenticação JWT com controle de acesso por papel</p>
   </div>
 </div>
 
@@ -243,17 +243,17 @@
   </div>
   <div class="ticker-track-wrap">
     <div class="ticker-track">
-      <span class="ticker-chip"><span class="tv">03</span><span class="tl">Perfis de acesso — ADMIN / DRIVER / RECEIVER</span></span>
-      <span class="ticker-chip"><span class="tv">07</span><span class="tl">Passos no fluxo operacional já implementado</span></span>
-      <span class="ticker-chip"><span class="tv">15min / 1h</span><span class="tl">Janelas de alerta SLA — warning / crítico</span></span>
+      <span class="ticker-chip"><span class="tv">03</span><span class="tl">Papéis de acesso — ADMIN / MANAGER / USER</span></span>
+      <span class="ticker-chip"><span class="tv">08</span><span class="tl">Categorias de despesa — combustível, pedágio, manutenção e mais</span></span>
+      <span class="ticker-chip"><span class="tv">04</span><span class="tl">Estados no fluxo de despesas — pendente → aprovado/rejeitado → pago</span></span>
       <span class="ticker-chip"><span class="tv">100%</span><span class="tl">Clean Architecture no backend</span></span>
       <span class="ticker-chip"><span class="tv">0</span><span class="tl">Senhas em texto puro no banco — bcrypt sempre</span></span>
       <span class="ticker-chip"><span class="tv">JWT + RBAC</span><span class="tl">Autenticação por papel em cada rota</span></span>
       <span class="ticker-chip"><span class="tv">US$ 47,1B</span><span class="tl">Mercado de frete rodoviário no Brasil em 2026</span></span>
       <!-- grupo duplicado para o loop do marquee ficar contínuo -->
-      <span class="ticker-chip"><span class="tv">03</span><span class="tl">Perfis de acesso — ADMIN / DRIVER / RECEIVER</span></span>
-      <span class="ticker-chip"><span class="tv">07</span><span class="tl">Passos no fluxo operacional já implementado</span></span>
-      <span class="ticker-chip"><span class="tv">15min / 1h</span><span class="tl">Janelas de alerta SLA — warning / crítico</span></span>
+      <span class="ticker-chip"><span class="tv">03</span><span class="tl">Papéis de acesso — ADMIN / MANAGER / USER</span></span>
+      <span class="ticker-chip"><span class="tv">08</span><span class="tl">Categorias de despesa — combustível, pedágio, manutenção e mais</span></span>
+      <span class="ticker-chip"><span class="tv">04</span><span class="tl">Estados no fluxo de despesas — pendente → aprovado/rejeitado → pago</span></span>
       <span class="ticker-chip"><span class="tv">100%</span><span class="tl">Clean Architecture no backend</span></span>
       <span class="ticker-chip"><span class="tv">0</span><span class="tl">Senhas em texto puro no banco — bcrypt sempre</span></span>
       <span class="ticker-chip"><span class="tv">JWT + RBAC</span><span class="tl">Autenticação por papel em cada rota</span></span>
@@ -290,22 +290,22 @@
   <div class="wrap reveal">
     <div class="eyebrow"><span class="dot"></span> Onde estamos</div>
     <span class="stage-badge"><span class="pulse"></span> PROTÓTIPO FUNCIONAL — PRÉ-OPERAÇÃO</span>
-    <h2>O core já está construído. Agora é validar em campo.</h2>
-    <p class="section-sub">EqrLog já tem a arquitetura principal implementada e testada. Este é o momento de trazer sócios e o primeiro cliente-piloto para validar em operação real.</p>
+    <h2>A fundação já está construída. Agora é ampliar o produto e validar em campo.</h2>
+    <p class="section-sub">EqrLog já tem autenticação e gestão financeira implementadas e testadas em Clean Architecture. Este é o momento de trazer sócios, o primeiro cliente-piloto e ampliar o produto para o rastreamento completo de cargas.</p>
     <div class="grid2">
       <div class="card">
         <h3 style="margin-bottom:14px;">✅ Já construído</h3>
         <ul class="checklist">
-          <li><span class="c">●</span> Dashboard admin (viagens, cargas, frota, motoristas, relatórios, SLA)</li>
-          <li><span class="c">●</span> App mobile-first do motorista com checklist e ocorrências</li>
-          <li><span class="c">●</span> Fluxo de confirmação do destinatário com código único</li>
-          <li><span class="c">●</span> Cálculo de rota, ETA e custo via Google Maps Routes API</li>
-          <li><span class="c">●</span> Autenticação por papéis (JWT) e upload de notas fiscais</li>
+          <li><span class="c">●</span> Autenticação JWT com controle de acesso por papel, rotação de refresh token e bloqueio de conta</li>
+          <li><span class="c">●</span> Gestão de despesas: categorias, fluxo de aprovação (pendente → aprovado/rejeitado → pago), resumo por categoria e status</li>
+          <li><span class="c">●</span> Observabilidade: logs estruturados, auditoria de segurança e métricas Prometheus</li>
+          <li><span class="c">●</span> Arquitetura backend (Clean Architecture) validada e pronta para novos módulos</li>
         </ul>
       </div>
       <div class="card">
         <h3 style="margin-bottom:14px;">🎯 Próximos passos</h3>
         <ul class="checklist next">
+          <li><span class="c">○</span> Módulos de rastreamento de carga — viagens, frota, motoristas, rota via Google Maps, confirmação de entrega</li>
           <li><span class="c">○</span> Piloto com transportadora parceira em operação real</li>
           <li><span class="c">○</span> Notificações push/WhatsApp para clientes finais</li>
           <li><span class="c">○</span> Relatórios avançados e integração fiscal (NF-e)</li>
