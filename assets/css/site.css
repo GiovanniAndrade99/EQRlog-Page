@@ -97,6 +97,17 @@ nav{display:flex; align-items:center; justify-content:space-between; padding:14p
 .nav-links a:hover::after{width:100%;}
 .nav-links a.active{color:var(--ink);}
 .nav-links a.active::after{width:100%;}
+
+/* MENU MOBILE — hamburguer que abre o .nav-links como painel, em vez de
+   simplesmente sumir com ele. So aparece <=860px (ver breakpoint no fim
+   do arquivo); mesmo componente nas 4 paginas. */
+.nav-toggle{
+  display:none; width:38px; height:38px; align-items:center; justify-content:center; flex-shrink:0;
+  border:1px solid var(--line); border-radius:8px; background:transparent; color:var(--ink); cursor:pointer;
+}
+.nav-toggle-close{ display:none; }
+.nav-toggle.open .nav-toggle-open{ display:none; }
+.nav-toggle.open .nav-toggle-close{ display:block; }
 .nav-actions{ display:flex; align-items:center; gap:10px; }
 
 /* NAV DROPDOWN — Carreiras / Glossario / Fale conosco, hover no desktop
@@ -761,5 +772,19 @@ footer .logo-sub{ color:var(--gold); }
 @media (max-width:860px){
   .hero-grid{grid-template-columns:1fr;}
   .grid3, .grid2, .market-box{grid-template-columns:1fr;}
-  .nav-links{display:none;}
+  .nav-toggle{display:flex;}
+  nav{flex-wrap:wrap;}
+  .nav-links{
+    display:none; flex-direction:column; gap:0; flex-basis:100%; order:3;
+    margin-top:14px; border-top:1px solid var(--line);
+  }
+  .nav-links.open{display:flex;}
+  .nav-links a{padding:13px 2px; border-bottom:1px solid var(--line); font-size:0.95rem;}
+  .nav-links a::after{display:none;}
+  .nav-actions{flex-wrap:wrap; justify-content:flex-end; row-gap:8px;}
+  .nav-actions .btn:not(.btn-sm){padding:10px 16px; font-size:0.84rem;}
+  .mock-row{gap:8px;}
+  .mstat{padding:9px;}
+  .mstat .k{font-size:0.58rem;}
+  .cta-box{padding:36px 22px;}
 }

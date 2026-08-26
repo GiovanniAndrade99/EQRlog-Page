@@ -33,6 +33,35 @@
   });
 
   // --------------------------------------------------------------------
+  // Menu mobile (hamburguer): abre/fecha o .nav-links como painel em vez
+  // dele simplesmente sumir em telas pequenas. Fecha ao clicar num link,
+  // ao apertar Escape ou ao redimensionar de volta pro desktop.
+  // --------------------------------------------------------------------
+  var navToggle = document.querySelector('.nav-toggle');
+  var navLinksPanel = document.querySelector('.nav-links');
+  if(navToggle && navLinksPanel){
+    var closeNavPanel = function(){
+      navToggle.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+      navLinksPanel.classList.remove('open');
+    };
+    navToggle.addEventListener('click', function(){
+      var isOpen = navToggle.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', String(isOpen));
+      navLinksPanel.classList.toggle('open', isOpen);
+    });
+    navLinksPanel.querySelectorAll('a').forEach(function(link){
+      link.addEventListener('click', closeNavPanel);
+    });
+    document.addEventListener('keydown', function(event){
+      if(event.key === 'Escape') closeNavPanel();
+    });
+    window.addEventListener('resize', function(){
+      if(window.innerWidth > 860) closeNavPanel();
+    });
+  }
+
+  // --------------------------------------------------------------------
   // Efeito "decrypt" (text scramble) no headline do hero — so existe na home
   // --------------------------------------------------------------------
   var SCRAMBLE_CHARS = '!<>-_\\/[]{}=+*^?#0101';
