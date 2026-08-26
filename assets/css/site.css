@@ -518,6 +518,98 @@ nav{display:flex; align-items:center; justify-content:space-between; padding:14p
 .page-header h1{ font-size:clamp(2rem,4vw,2.7rem); margin-bottom:14px; }
 .page-header p.lead{ color:var(--muted); font-size:1.05rem; max-width:600px; }
 
+/* CONTATO — faixa fotografica no cabecalho (classe usada so em contato.html,
+   nao mexe no .page-header simples que carreiras.html tambem usa) */
+.page-header.contact-hero{ padding-bottom:108px; overflow:hidden; }
+.contact-hero-bg{
+  position:absolute; inset:0; z-index:0;
+  background:
+    linear-gradient(175deg, rgba(15,28,42,.94) 0%, rgba(15,28,42,.82) 55%, rgba(15,28,42,.95) 100%),
+    url('https://images.unsplash.com/photo-1633521248898-19cbbf9ead88?auto=format&fit=crop&w=1600&q=70') center 42% / cover no-repeat;
+}
+.contact-hero .wrap{ position:relative; z-index:1; }
+.contact-hero .eyebrow{ color:var(--gold-soft); }
+.contact-hero h1{ color:#f3ede0; }
+.contact-hero p.lead{ color:#b7c2cb; }
+
+/* GLOSSARIO (glossario.html) — hero com mini-cards de UI flutuando em volta
+   do titulo, no mesmo estilo dos cards/badges/meter que ja existem no
+   mock do hero da landing (mesmas cores, mesma fonte mono, mesmo v-meter) */
+.page-header.glossary-hero{ padding:104px 0 128px; overflow:hidden; }
+.glossary-hero .wrap{ position:relative; }
+.glossary-hero-copy{ position:relative; z-index:2; max-width:620px; margin:0 auto; text-align:center; }
+.glossary-hero-copy .eyebrow{ justify-content:center; }
+.glossary-hero-copy p.lead{ margin-left:auto; margin-right:auto; }
+.glossary-float-cards{ position:absolute; inset:0; z-index:1; pointer-events:none; }
+.gfloat{
+  position:absolute; width:180px; background:var(--cream); border:1px solid var(--line); border-radius:10px;
+  box-shadow:0 20px 40px rgba(15,28,42,.12); padding:14px; text-align:left; overflow:hidden;
+}
+.gfloat-label{ font-family:'Space Mono',monospace; font-size:0.66rem; letter-spacing:0.06em; text-transform:uppercase; color:var(--gold-ink); margin-bottom:8px; }
+.gfloat-sub{ font-size:0.74rem; color:var(--muted); margin-top:8px; }
+.gfloat-row{ display:flex; align-items:center; justify-content:space-between; gap:10px; font-size:0.72rem; padding:5px 0; border-bottom:1px solid var(--line); }
+.gfloat-row:last-child{ border-bottom:none; }
+.gfloat svg{ color:var(--gold-dark); margin-bottom:8px; }
+.gfloat-1{ top:8px; left:0%; transform:rotate(-7deg); animation:gfloat1 7s ease-in-out infinite; }
+.gfloat-2{ top:56px; right:1%; transform:rotate(6deg); animation:gfloat2 8s ease-in-out infinite; }
+.gfloat-3{ bottom:4px; left:11%; transform:rotate(5deg); animation:gfloat3 9s ease-in-out infinite; }
+.gfloat-4{ bottom:36px; right:12%; transform:rotate(-8deg); animation:gfloat4 7.5s ease-in-out infinite; }
+@keyframes gfloat1{ 0%,100%{ transform:rotate(-7deg) translateY(0);} 50%{ transform:rotate(-7deg) translateY(-9px);} }
+@keyframes gfloat2{ 0%,100%{ transform:rotate(6deg) translateY(0);} 50%{ transform:rotate(6deg) translateY(-9px);} }
+@keyframes gfloat3{ 0%,100%{ transform:rotate(5deg) translateY(0);} 50%{ transform:rotate(5deg) translateY(-9px);} }
+@keyframes gfloat4{ 0%,100%{ transform:rotate(-8deg) translateY(0);} 50%{ transform:rotate(-8deg) translateY(-9px);} }
+@media (prefers-reduced-motion: reduce){ .gfloat{ animation:none !important; } }
+@media (max-width:960px){ .glossary-float-cards{ display:none; } }
+
+/* GLOSSARIO — "Do termo ao produto": painel escuro full-bleed pra contrastar
+   com o resto da pagina clara. Reaproveita .mock-bar/.badge/.v-meter que
+   ja existem (mesmo "screenshot" de interface do hero da landing). */
+.glossary-showcase{ padding:96px 0; background:var(--navy); overflow:hidden; }
+.glossary-showcase .eyebrow{ color:var(--gold-soft); }
+.glossary-showcase h2{ color:#f3ede0; margin-bottom:44px; max-width:600px; }
+
+.showcase-slider{ display:flex; align-items:center; gap:20px; }
+.showcase-arrow{
+  flex-shrink:0; width:44px; height:44px; border-radius:50%; border:1px solid rgba(231,214,173,.3);
+  background:rgba(255,255,255,.04); color:var(--gold-soft); display:flex; align-items:center; justify-content:center;
+  cursor:pointer; transition:background .2s ease, border-color .2s ease, transform .15s ease; padding:0;
+}
+.showcase-arrow:hover{ background:rgba(255,255,255,.1); border-color:var(--gold-soft); }
+.showcase-arrow:active{ transform:scale(.94); }
+.showcase-track{ flex:1; min-width:0; min-height:300px; }
+.showcase-slide{ display:none; grid-template-columns:1fr 1fr; gap:48px; align-items:center; }
+.showcase-slide.active{ display:grid; animation:showcaseIn .4s ease; }
+@keyframes showcaseIn{ from{ opacity:0; transform:translateY(10px);} to{ opacity:1; transform:translateY(0);} }
+@media (prefers-reduced-motion: reduce){ .showcase-slide.active{ animation:none; } }
+.showcase-index{ font-family:'Space Mono',monospace; font-size:0.72rem; color:var(--gold-soft); letter-spacing:0.08em; }
+.showcase-text h3{ font-size:1.4rem; font-weight:700; color:#f3ede0; margin:10px 0 12px; }
+.showcase-text p{ color:#a9bacb; font-size:0.95rem; line-height:1.6; margin:0; }
+.showcase-visual{ background:var(--cream); border-radius:12px; overflow:hidden; box-shadow:0 30px 60px rgba(0,0,0,.35); }
+
+.showcase-tabs{ display:flex; gap:10px; margin-top:32px; flex-wrap:wrap; padding-left:64px; }
+.showcase-tab{
+  font-family:inherit; font-size:0.82rem; font-weight:600; color:#a9bacb; background:transparent;
+  border:1px solid rgba(231,214,173,.2); border-radius:20px; padding:8px 16px; cursor:pointer; transition:all .2s ease;
+}
+.showcase-tab:hover{ color:#f3ede0; border-color:rgba(231,214,173,.4); }
+.showcase-tab.active{ background:var(--gold); border-color:var(--gold); color:var(--navy); }
+
+@media (max-width:760px){
+  .showcase-slide{ grid-template-columns:1fr; }
+  .showcase-text{ order:1; }
+  .showcase-visual{ order:2; }
+  .showcase-arrow{ display:none; }
+  .showcase-tabs{ padding-left:0; justify-content:center; }
+}
+
+/* GLOSSARIO (glossario.html) — lista de termos com divisor fino, no mesmo
+   espirito editorial da lista de "Problema" da landing */
+.glossary-list{ display:flex; flex-direction:column; gap:1px; background:var(--line); border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+.glossary-row{ display:grid; grid-template-columns:200px 1fr; gap:24px; padding:20px 24px; background:var(--bg2); }
+.glossary-term{ font-family:'Space Mono',monospace; font-size:0.86rem; font-weight:700; color:var(--gold-ink); }
+.glossary-row p{ color:var(--muted); font-size:0.92rem; margin:0; }
+@media (max-width:640px){ .glossary-row{ grid-template-columns:1fr; gap:6px; } }
+
 /* CAMINHO — grade de areas de interesse (carreiras.html), hover revela descricao */
 .path-grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(190px,1fr)); gap:16px; }
 .path-tile{
@@ -559,12 +651,21 @@ nav{display:flex; align-items:center; justify-content:space-between; padding:14p
 
 /* CONTACT / CAREERS FORM HUB */
 .contact-hub{ max-width:720px; margin:0 auto; text-align:left; }
-.contact-tabs{ display:flex; gap:6px; background:var(--bg2); border:1px solid var(--line); border-radius:11px; padding:5px; margin-bottom:22px; flex-wrap:wrap; }
+/* so em contato.html: a secao com .contact-hero vem logo antes, entao o hub
+   "flutua" um pouco por cima da faixa de foto — carreiras.html nao tem
+   .contact-hero antes do form, entao essa regra nao muda nada la */
+.contact-hero + section .contact-hub{ margin-top:-64px; position:relative; z-index:2; }
+.contact-tabs{
+  display:flex; gap:6px; background:var(--bg2); border:1px solid var(--line); border-radius:11px; padding:5px;
+  margin-bottom:22px; flex-wrap:wrap; box-shadow:0 24px 48px rgba(15,28,42,.16);
+}
 .contact-tab{
-  flex:1; min-width:150px; text-align:center; padding:11px 10px; border-radius:8px; cursor:pointer; user-select:none;
+  flex:1; min-width:150px; display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  text-align:center; padding:11px 10px; border-radius:8px; cursor:pointer; user-select:none;
   font-size:0.84rem; font-weight:600; color:var(--muted); border:1px solid transparent; transition:all .2s; background:transparent;
   font-family:inherit;
 }
+.contact-tab svg{ width:16px; height:16px; flex-shrink:0; }
 .contact-tab:hover{ color:var(--ink); }
 .contact-tab.active{ background:var(--cream2); border-color:var(--gold-soft); color:var(--gold-ink); }
 .contact-panel{ display:none; }

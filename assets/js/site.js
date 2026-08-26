@@ -1,6 +1,6 @@
 /* ==========================================================================
-   EqrLog — comportamento compartilhado pelas 3 paginas do site
-   (eqrlog-landing.html, contato.html, carreiras.html). Todo bloco abaixo
+   EqrLog — comportamento compartilhado pelas paginas do site
+   (eqrlog-landing.html, contato.html, carreiras.html, glossario.html). Todo bloco abaixo
    faz "guard" checando se os elementos existem antes de agir — assim o
    mesmo arquivo funciona em qualquer uma das paginas sem erro no console,
    mesmo que a pagina nao tenha aquele elemento especifico.
@@ -221,6 +221,27 @@
         toast._hideTimer = setTimeout(function(){ toast.classList.remove('visible'); }, 7000);
       }
     });
+  });
+
+  // --------------------------------------------------------------------
+  // Showcase "Do termo ao produto" (glossario.html): abas e setas
+  // controlam o mesmo indice de slide — so atua se existir na pagina.
+  // --------------------------------------------------------------------
+  document.querySelectorAll('.glossary-showcase').forEach(function(root){
+    var slides = root.querySelectorAll('.showcase-slide');
+    var tabs = root.querySelectorAll('.showcase-tab');
+    var prev = root.querySelector('.showcase-arrow-prev');
+    var next = root.querySelector('.showcase-arrow-next');
+    if(!slides.length) return;
+    var current = 0;
+    function show(i){
+      current = (i + slides.length) % slides.length;
+      slides.forEach(function(s, idx){ s.classList.toggle('active', idx === current); });
+      tabs.forEach(function(t, idx){ t.classList.toggle('active', idx === current); });
+    }
+    tabs.forEach(function(tab, idx){ tab.addEventListener('click', function(){ show(idx); }); });
+    if(prev) prev.addEventListener('click', function(){ show(current - 1); });
+    if(next) next.addEventListener('click', function(){ show(current + 1); });
   });
 
   // --------------------------------------------------------------------
