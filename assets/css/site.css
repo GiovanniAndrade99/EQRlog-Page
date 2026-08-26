@@ -99,6 +99,32 @@ nav{display:flex; align-items:center; justify-content:space-between; padding:14p
 .nav-links a.active::after{width:100%;}
 .nav-actions{ display:flex; align-items:center; gap:10px; }
 
+/* NAV DROPDOWN — Carreiras / Glossario / Fale conosco, hover no desktop
+   (:hover + :focus-within), clique/toque via JS (classe .open) pra
+   funcionar em telas sem mouse. Mesmo componente nas 4 paginas. */
+.nav-dropdown{ position:relative; }
+.nav-dropdown-trigger{ display:inline-flex; align-items:center; gap:6px; }
+.nav-dropdown-caret{ transition:transform .2s ease; flex-shrink:0; }
+.nav-dropdown-menu{
+  position:absolute; top:calc(100% + 10px); right:0; min-width:190px;
+  background:var(--cream); border:1px solid var(--line); border-radius:10px;
+  box-shadow:0 18px 40px rgba(15,28,42,.16); padding:6px; margin:0;
+  opacity:0; visibility:hidden; transform:translateY(-6px); pointer-events:none;
+  transition:opacity .18s ease, transform .18s ease, visibility .18s; z-index:50;
+}
+.nav-dropdown-menu a{
+  display:block; padding:10px 12px; border-radius:6px; font-size:0.86rem; color:var(--ink);
+}
+.nav-dropdown-menu a:hover{ background:var(--cream2); color:var(--gold-ink); }
+.nav-dropdown:hover .nav-dropdown-menu,
+.nav-dropdown:focus-within .nav-dropdown-menu,
+.nav-dropdown.open .nav-dropdown-menu{
+  opacity:1; visibility:visible; transform:translateY(0); pointer-events:auto;
+}
+.nav-dropdown:hover .nav-dropdown-caret,
+.nav-dropdown:focus-within .nav-dropdown-caret,
+.nav-dropdown.open .nav-dropdown-caret{ transform:rotate(180deg); }
+
 /* BUTTONS */
 .btn{
   display:inline-flex; align-items:center; justify-content:center; gap:8px;

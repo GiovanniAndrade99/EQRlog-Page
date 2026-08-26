@@ -11,6 +11,28 @@
   var CONTACT_EMAIL = 'giovanniaa052@gmail.com';
 
   // --------------------------------------------------------------------
+  // Dropdown do menu (Carreiras / Glossario / Fale conosco) no header:
+  // o hover ja funciona so com CSS, isso aqui garante clique/toque em
+  // telas sem mouse — e fecha ao clicar fora ou apertar Escape.
+  // --------------------------------------------------------------------
+  document.querySelectorAll('.nav-dropdown').forEach(function(dd){
+    var trigger = dd.querySelector('.nav-dropdown-trigger');
+    if(!trigger) return;
+    trigger.addEventListener('click', function(event){
+      event.stopPropagation();
+      dd.classList.toggle('open');
+    });
+  });
+  document.addEventListener('click', function(){
+    document.querySelectorAll('.nav-dropdown.open').forEach(function(dd){ dd.classList.remove('open'); });
+  });
+  document.addEventListener('keydown', function(event){
+    if(event.key === 'Escape'){
+      document.querySelectorAll('.nav-dropdown.open').forEach(function(dd){ dd.classList.remove('open'); });
+    }
+  });
+
+  // --------------------------------------------------------------------
   // Efeito "decrypt" (text scramble) no headline do hero — so existe na home
   // --------------------------------------------------------------------
   var SCRAMBLE_CHARS = '!<>-_\\/[]{}=+*^?#0101';
