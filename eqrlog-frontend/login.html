@@ -57,6 +57,13 @@
           <input type="password" id="register-password" name="password" autocomplete="new-password" required minlength="10" placeholder="Mínimo 10 caracteres">
           <p class="hint">Use letras maiúsculas, minúsculas, número e símbolo.</p>
         </div>
+        <!-- honeypot anti-bot: invisivel pra gente de verdade, so bot preenche.
+             Nao usar display:none (alguns bots ja ignoram e pulam esse campo) —
+             posicionado fora da tela em vez disso. -->
+        <div aria-hidden="true" style="position:absolute; left:-9999px; top:-9999px;">
+          <label for="register-website">Não preencha este campo</label>
+          <input type="text" id="register-website" name="website" tabindex="-1" autocomplete="off">
+        </div>
         <button type="submit" class="btn btn-primary btn-block" id="register-submit">
           <span class="btn-label">Criar conta</span>
         </button>

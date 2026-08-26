@@ -62,7 +62,9 @@
       const name = document.getElementById("register-name").value;
       const email = document.getElementById("register-email").value;
       const password = document.getElementById("register-password").value;
-      await window.EqrLogApi.register({ name, email, password });
+      // honeypot: campo escondido que so bot preenche — vai junto pro backend decidir
+      const website = document.getElementById("register-website").value;
+      await window.EqrLogApi.register({ name, email, password, website });
       window.EqrLogUI.showToast("Conta criada com sucesso! Faça login para continuar.", { type: "success" });
       document.querySelector('.auth-tab[data-tab="login"]').click();
       document.getElementById("login-email").value = email;

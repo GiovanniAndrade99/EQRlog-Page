@@ -7,6 +7,11 @@ services:
       POSTGRES_USER: eqrlog
       POSTGRES_PASSWORD: eqrlog
       POSTGRES_DB: eqrlog
+    # max_connections explicito (em vez do padrao da imagem) pra combinar de
+    # proposito com o connection_limit do Prisma no .env — ver comentario lá.
+    # shared_buffers maior ajuda o Postgres a nao ficar preso em disco num
+    # pico de cadastro/login concorrente.
+    command: ["postgres", "-c", "max_connections=200", "-c", "shared_buffers=256MB"]
     ports:
       - "5432:5432"
     volumes:
@@ -26,7 +31,12 @@ services:
     env_file:
       - .env
     environment:
-      DATABASE_URL: "postgresql://eqrlog:eqrlog@postgres:5432/eqrlog?schema=public"
+      DATABASE_URL: "postgresql://eqrlog:eqrlog@postgres:5432/eqrlog?schema=public&connection_limit=20&pool_timeout=10"
+      # Node so roda bcrypt (hash de senha) em paralelo ate esse numero de
+      # threads — o padrao (4) vira gargalo real numa onda de cadastro, já
+      # que cada hash com custo 12 leva ~250-300ms de CPU. 8 dobra o paralelismo
+      # sem monopolizar uma maquina pequena (ajuste conforme os vCPUs reais).
+      UV_THREADPOOL_SIZE: "8"
     ports:
       - "3000:3000"
     depends_on:

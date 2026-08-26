@@ -6,6 +6,7 @@ import { LogoutUseCase } from "@application/use-cases/auth/LogoutUseCase";
 import { GetCurrentUserUseCase } from "@application/use-cases/auth/GetCurrentUserUseCase";
 import { UnauthorizedError } from "@shared/errors/AppError";
 import { env } from "@shared/config/env";
+import { logger } from "@shared/logging/logger";
 import { RegisterInput, LoginInput } from "@interfaces/http/validators/auth.schema";
 import { InvalidRefreshTokenError } from "@domain/errors/DomainErrors";
 
@@ -43,6 +44,16 @@ export class AuthController {
 
   register = async (req: Request, res: Response): Promise<void> => {
     const input = req.body as RegisterInput;
+
+    // Honeypot: campo que nenhuma pessoa preenche (fica escondido no form
+    // real), so bot preenche. Responde como se tivesse dado certo — sem
+    // criar nada — pra nao dar dica ao bot de que foi barrado aqui.
+    if (input.website) {
+      logger.audit("register.honeypot_triggered", { ip: req.ip });
+      res.status(201).json({ data: null, requestId: req.requestId });
+      return;
+    }
+
     // Cadastro publico nunca cria ADMIN/MANAGER — apenas USER.
     // Promocao de papel e uma acao administrativa separada (fora deste endpoint).
     const user = await this.registerUseCase.execute({ ...input, role: "USER" });

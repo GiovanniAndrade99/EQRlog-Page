@@ -33,3 +33,21 @@ export const authRateLimiter = rateLimit({
   skipSuccessfulRequests: true,
   handler: tooManyRequestsHandler,
 });
+
+/**
+ * Limite proprio para /register — deliberadamente mais generoso que o de
+ * login. O de login existe pra travar tentativa de adivinhar senha contra
+ * UMA conta; register nao tem "senha pra adivinhar", entao o risco ali e
+ * abuso automatizado (bots criando conta em massa), nao brute force. Usar
+ * o MESMO limiter do login aqui derrubaria uma onda real de cadastro vinda
+ * de trás de um IP compartilhado (rede corporativa, campus, CGNAT de
+ * operadora) — exatamente o cenario de "1000 usuarios entrando de uma vez".
+ */
+export const registerRateLimiter = rateLimit({
+  windowMs: env.REGISTER_RATE_LIMIT_WINDOW_MINUTES * 60_000,
+  limit: env.REGISTER_RATE_LIMIT_MAX,
+  standardHeaders: true,
+  legacyHeaders: false,
+  skipSuccessfulRequests: true,
+  handler: tooManyRequestsHandler,
+});

@@ -105,8 +105,8 @@
   const EqrLogApi = {
     ApiError,
 
-    async register({ name, email, password }) {
-      return apiFetch("/auth/register", { method: "POST", body: { name, email, password } });
+    async register({ name, email, password, website }) {
+      return apiFetch("/auth/register", { method: "POST", body: { name, email, password, website } });
     },
 
     async login({ email, password }) {

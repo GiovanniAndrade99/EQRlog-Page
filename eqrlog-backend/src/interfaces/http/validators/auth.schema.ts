@@ -18,6 +18,12 @@ export const registerSchema = z.object({
   name: z.string().trim().min(2, "Nome muito curto").max(120),
   email: z.string().trim().email("E-mail invalido").max(254),
   password: passwordSchema,
+  // Honeypot anti-bot: campo que nao existe pra gente de verdade (deve ficar
+  // escondido via CSS no formulario real, nunca mostrado a uma pessoa) mas
+  // que bots simples preenchem por preencher todo campo que encontram. Se
+  // vier com valor, o controller finge sucesso sem criar nada de verdade —
+  // ver AuthController.register.
+  website: z.string().max(200).optional(),
 });
 
 export const loginSchema = z.object({

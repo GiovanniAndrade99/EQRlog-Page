@@ -30,7 +30,15 @@ export function createApp(container: Container): Express {
   app.use(metricsMiddleware);
 
   // --- seguranca de camada HTTP ---
-  app.use(helmet());
+  app.use(
+    helmet({
+      // HSTS explicito (o padrao do helmet ja liga isso, mas deixamos o valor
+      // visivel e intencional em vez de depender do default implicito):
+      // forca o navegador a so falar com este dominio via HTTPS por 1 ano,
+      // incluindo subdominios, uma vez que ele visitou por HTTPS alguma vez.
+      hsts: { maxAge: 31_536_000, includeSubDomains: true, preload: true },
+    }),
+  );
   app.use(
     cors({
       origin(origin, callback) {
