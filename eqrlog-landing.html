@@ -146,15 +146,123 @@
 </div>
 
 <section id="problema">
-  <div class="wrap reveal">
-    <div class="eyebrow"><span class="dot"></span> O problema</div>
-    <h2>Transportadoras ainda operam no escuro</h2>
-    <p class="section-sub">Planilhas, grupos de WhatsApp e ligações para saber onde está a carga. Isso custa tempo, dinheiro e relacionamento com o cliente.</p>
-    <div class="problem-list">
-      <div class="prow"><span class="x">✕</span> Sem visibilidade em tempo real de onde está cada caminhão e qual o ETA real.</div>
-      <div class="prow"><span class="x">✕</span> Atrasos só são percebidos depois que o cliente reclama — sem alerta automático.</div>
-      <div class="prow"><span class="x">✕</span> Nota fiscal, checklist de saída e comprovante de entrega ainda em papel ou PDF solto.</div>
-      <div class="prow"><span class="x">✕</span> Nenhum controle cruzado entre capacidade do caminhão e peso da carga antes de despachar.</div>
+  <div class="wrap reveal problem-layout">
+    <div class="problem-copy">
+      <div class="eyebrow"><span class="dot"></span> O problema</div>
+      <h2>Transportadoras ainda operam no escuro</h2>
+      <p class="section-sub">Planilhas, grupos de WhatsApp e ligações para saber onde está a carga. Isso custa tempo, dinheiro e relacionamento com o cliente.</p>
+      <div class="problem-list">
+        <div class="prow"><span class="x">✕</span> Sem visibilidade em tempo real de onde está cada caminhão e qual o ETA real.</div>
+        <div class="prow"><span class="x">✕</span> Atrasos só são percebidos depois que o cliente reclama — sem alerta automático.</div>
+        <div class="prow"><span class="x">✕</span> Nota fiscal, checklist de saída e comprovante de entrega ainda em papel ou PDF solto.</div>
+        <div class="prow"><span class="x">✕</span> Nenhum controle cruzado entre capacidade do caminhão e peso da carga antes de despachar.</div>
+      </div>
+    </div>
+
+    <div class="problem-map-frame mock" aria-hidden="true">
+      <div class="mock-bar">
+        <span></span><span></span><span></span>
+        <div class="t">eqrlog.app / rastreamento</div>
+        <span class="mock-tag mock-tag-danger">
+          <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l20 20"/><path d="M8.5 16.5a5 5 0 0 1 7 0"/><path d="M5 13a9.5 9.5 0 0 1 3-2.1"/><path d="M16 10.9A9.5 9.5 0 0 1 19 13"/><path d="M2 8.5a13 13 0 0 1 5-3"/><path d="M17 5.5a13 13 0 0 1 5 3"/><circle cx="12" cy="20" r="1" fill="currentColor" stroke="none"/></svg>
+          SEM RASTREAMENTO
+        </span>
+      </div>
+      <div class="mock-body">
+        <div class="problem-map">
+          <svg class="pmap-roads" viewBox="0 0 460 400" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="pmapFade" x1="0" y1="1" x2="0.8" y2="0">
+                <stop offset="0%" stop-color="#9d7d37" stop-opacity="0.95"/>
+                <stop offset="55%" stop-color="#9d7d37" stop-opacity="0.5"/>
+                <stop offset="100%" stop-color="#9d7d37" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+
+            <!-- quarteirões — dão a leitura de "cidade", não só de grid -->
+            <rect class="pmap-block" x="30" y="58" width="86" height="56" rx="3"/>
+            <rect class="pmap-block pmap-block-alt" x="140" y="38" width="55" height="76" rx="3"/>
+            <rect class="pmap-block" x="58" y="226" width="96" height="50" rx="3"/>
+            <rect class="pmap-block pmap-block-alt" x="188" y="250" width="60" height="70" rx="3"/>
+            <rect class="pmap-block" x="330" y="208" width="70" height="46" rx="3"/>
+            <rect class="pmap-block pmap-block-alt" x="360" y="288" width="52" height="56" rx="3"/>
+
+            <!-- hierarquia de vias: ruas locais finas + uma avenida mais grossa -->
+            <path class="pmap-street" d="M -10,170 H 470"/>
+            <path class="pmap-street" d="M -10,300 H 470"/>
+            <path class="pmap-street" d="M 180,-10 V 410"/>
+            <path class="pmap-street" d="M 320,-10 V 410"/>
+            <path class="pmap-avenue" d="M -10,385 C 120,360 200,220 300,180 S 430,80 470,55"/>
+
+            <!-- rota planejada: pra onde a entrega deveria ter ido — nunca chega lá -->
+            <path class="pmap-route-planned" d="M 42,360 C 120,330 160,220 220,190 S 340,90 400,42"/>
+
+            <!-- rastro real do sinal: some antes de chegar em qualquer lugar -->
+            <path class="pmap-route" d="M 42,360 C 90,335 95,260 150,235 C 205,210 210,160 260,135"/>
+          </svg>
+
+          <div class="pmap-vignette"></div>
+
+          <svg class="pmap-compass" viewBox="0 0 36 36">
+            <circle cx="18" cy="18" r="15.5"/>
+            <text x="18" y="7.5">N</text>
+            <text x="18" y="32.5" opacity=".55">S</text>
+            <text x="4.2" y="20.2" opacity=".55">W</text>
+            <text x="31.8" y="20.2" opacity=".55">E</text>
+            <path class="pmap-compass-needle" d="M18 10 L21 18 L18 26 L15 18 Z"/>
+            <path class="pmap-compass-needle-n" d="M18 10 L21 18 L18 18 Z"/>
+          </svg>
+
+          <div class="pmap-clock">
+            <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+            Último ping: 11:42
+          </div>
+
+          <div class="pmap-scale"><span></span>500 m</div>
+
+          <div class="pmap-destination" style="top:10.5%; left:87%;">
+            <div class="pmap-destination-pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v18"/><path d="M6 4h11l-2.5 3.5L17 11H6"/></svg></div>
+            <span class="pmap-destination-label">Destino</span>
+          </div>
+
+          <div class="pmap-origin" style="top:90%; left:9%;">
+            <span class="pmap-origin-dot"></span>
+            <span class="pmap-origin-label">Centro de Distribuição</span>
+          </div>
+
+          <div class="pmap-truck pmap-truck-1" style="top:72.5%; left:23.9%;">
+            <div class="pmap-truck-pin"><span class="pmap-ping"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16V7a1 1 0 0 1 1-1h9v10"/><path d="M13 10h4l3 3v3h-2"/><path d="M3 16h2"/><path d="M13 16h3"/><circle cx="7.5" cy="17" r="1.6"/><circle cx="16.5" cy="17" r="1.6"/></svg></div>
+            <span class="pmap-tag pmap-tag-bad">Sem sinal</span>
+          </div>
+          <div class="pmap-truck pmap-truck-2" style="top:56.3%; left:38%;">
+            <div class="pmap-truck-pin"><span class="pmap-ping"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16V7a1 1 0 0 1 1-1h9v10"/><path d="M13 10h4l3 3v3h-2"/><path d="M3 16h2"/><path d="M13 16h3"/><circle cx="7.5" cy="17" r="1.6"/><circle cx="16.5" cy="17" r="1.6"/></svg></div>
+            <span class="pmap-tag pmap-tag-bad">???</span>
+          </div>
+          <div class="pmap-truck pmap-truck-3" style="top:41.3%; left:53.3%;">
+            <div class="pmap-truck-pin"><span class="pmap-ping"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16V7a1 1 0 0 1 1-1h9v10"/><path d="M13 10h4l3 3v3h-2"/><path d="M3 16h2"/><path d="M13 16h3"/><circle cx="7.5" cy="17" r="1.6"/><circle cx="16.5" cy="17" r="1.6"/></svg></div>
+            <span class="pmap-tag pmap-tag-warn">Última atualização: 3h</span>
+          </div>
+          <div class="pmap-truck pmap-truck-4" style="top:27.5%; left:67.4%;">
+            <div class="pmap-truck-pin"><span class="pmap-ping"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16V7a1 1 0 0 1 1-1h9v10"/><path d="M13 10h4l3 3v3h-2"/><path d="M3 16h2"/><path d="M13 16h3"/><circle cx="7.5" cy="17" r="1.6"/><circle cx="16.5" cy="17" r="1.6"/></svg></div>
+            <span class="pmap-tag pmap-tag-warn">ETA desconhecido</span>
+          </div>
+        </div>
+
+        <div class="mlist pmap-info">
+          <div class="mline">
+            <span class="mline-left"><span class="mline-ic"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-7.2 7-12a7 7 0 1 0-14 0c0 4.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.4"/></svg></span>Última localização confirmada</span>
+            <span class="badge b-orange">3h atrás</span>
+          </div>
+          <div class="mline">
+            <span class="mline-left"><span class="mline-ic"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>ETA calculado</span>
+            <span class="badge b-orange">Indisponível</span>
+          </div>
+          <div class="mline">
+            <span class="mline-left"><span class="mline-ic"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg></span>Confirmação de entrega</span>
+            <span class="badge b-orange">Sem previsão</span>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>

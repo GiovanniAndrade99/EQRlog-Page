@@ -71,26 +71,24 @@ src/
 
 **Status de validação:** o ambiente onde este backend foi escrito **não tem Node.js/npm instalados**, então não foi possível rodar `npm install`, `tsc --noEmit` nem os testes aqui — o código foi revisado manualmente com cuidado, mas rode `npm install && npm run typecheck && npm run test` na sua máquina antes de considerar pronto para produção. Detalhes completos em `eqrlog-backend/README.md`.
 
-## 4. Frontend do painel (`eqrlog-frontend/`)
+## 4. Painel (`eqrlog-frontend/`) — removido em 2026-08-27
 
-App estático em **HTML/CSS/JS puro (sem build/bundler)**, separado da landing page de marketing, que consome a API do `eqrlog-backend`: tela de login/cadastro, dashboard com resumo de despesas, criação, listagem com filtros/paginação, e aprovação/rejeição/pagamento (para ADMIN/MANAGER). Reaproveita a identidade visual "cyberpunk" (cores neon, Space Grotesk/Space Mono) da landing page. Access token só em memória (nunca em localStorage), refresh token em cookie httpOnly. Detalhes em `eqrlog-frontend/README.md`.
+Existiu um app estático em HTML/CSS/JS puro (login/cadastro + dashboard de despesas) que consumia a API do `eqrlog-backend`. Foi **removido do repositório** a pedido do usuário: como o material agora serve só de apresentação (pitch para parceiros/investidores), a aba de login desse painel não fazia sentido — não há usuário real logando nele. O backend (`eqrlog-backend/`) continua intacto; só a camada de frontend autenticado saiu.
 
 ## 5. Onde tudo está salvo
 
 Pasta **`EQRLOG SITE`**, na Área de Trabalho, contendo:
 - `eqrlog-backend/` — o backend (Clean Architecture, auth, despesas, observabilidade, segurança).
-- `eqrlog-frontend/` — o painel/app estático que consome o backend (login + gestão de despesas).
-- `eqrlog-landing.html`, `contato.html`, `carreiras.html` — o site institucional (marketing), independente do painel acima.
-- `assets/css/site.css`, `assets/js/site.js` — CSS/JS compartilhados pelas 3 páginas do site institucional.
+- `eqrlog-landing.html`, `contato.html`, `carreiras.html`, `glossario.html` — o site institucional (marketing).
+- `assets/css/site.css`, `assets/js/site.js` — CSS/JS compartilhados pelas páginas do site institucional.
 - Este arquivo (`RESUMO-PROJETO-E-CONVERSA.md`).
 
 ## 6. Próximos passos sugeridos (ainda não feitos)
 
 - Rodar `npm install && npm run typecheck && npm run test` no `eqrlog-backend` numa máquina com Node.js/internet normais, e me avisar se algo não compilar.
 - `docker compose up -d postgres && npx prisma generate && npx prisma migrate dev` para validar o backend de ponta a ponta com banco real.
-- Servir `eqrlog-frontend/` com Live Server (ou `npx serve`) e testar o fluxo completo (cadastro → login → criar despesa → aprovar).
 - Portar módulos do CargoTrack antigo (viagens, frota, motoristas, checklist, ocorrências, confirmação de entrega) para a mesma estrutura de Clean Architecture, se ainda fizer sentido para o produto.
-- Definir hospedagem/domínio pra publicar a landing page e o painel de verdade.
+- Definir hospedagem/domínio pra publicar a landing page de verdade.
 
 ## 6. Como continuar esta conversa em outro lugar
 
