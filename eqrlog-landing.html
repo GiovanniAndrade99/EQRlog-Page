@@ -172,33 +172,34 @@
         <div class="problem-map">
           <svg class="pmap-roads" viewBox="0 0 460 400" preserveAspectRatio="none">
             <defs>
-              <linearGradient id="pmapFade" x1="0" y1="1" x2="0.8" y2="0">
+              <linearGradient id="pmapFade" x1="0" y1="1" x2="0.7" y2="0.1">
                 <stop offset="0%" stop-color="#9d7d37" stop-opacity="0.95"/>
                 <stop offset="55%" stop-color="#9d7d37" stop-opacity="0.5"/>
                 <stop offset="100%" stop-color="#9d7d37" stop-opacity="0"/>
               </linearGradient>
+              <linearGradient id="brFill" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#f1ebda"/>
+                <stop offset="100%" stop-color="#e6dcc2"/>
+              </linearGradient>
             </defs>
 
-            <!-- quarteirões — dão a leitura de "cidade", não só de grid -->
-            <rect class="pmap-block" x="30" y="58" width="86" height="56" rx="3"/>
-            <rect class="pmap-block pmap-block-alt" x="140" y="38" width="55" height="76" rx="3"/>
-            <rect class="pmap-block" x="58" y="226" width="96" height="50" rx="3"/>
-            <rect class="pmap-block pmap-block-alt" x="188" y="250" width="60" height="70" rx="3"/>
-            <rect class="pmap-block" x="330" y="208" width="70" height="46" rx="3"/>
-            <rect class="pmap-block pmap-block-alt" x="360" y="288" width="52" height="56" rx="3"/>
+            <!-- contorno estilizado do Brasil — não é cartografia de precisão,
+                 só o suficiente pra ser reconhecível (a "cotovelada" do
+                 Nordeste, o afunilar no Sul) -->
+            <path class="pmap-brazil" d="M110,31 L202,23 L276,35 Q331,54 396,100 Q405,140 386,169 L368,215 L340,262 L313,292 Q300,310 276,323 Q250,340 239,354 Q220,365 212,369 Q190,385 175,392 Q150,378 129,361 L101,308 L74,246 Q45,225 37,200 Q40,170 55,154 L64,108 L92,62 Z"/>
 
-            <!-- hierarquia de vias: ruas locais finas + uma avenida mais grossa -->
-            <path class="pmap-street" d="M -10,170 H 470"/>
-            <path class="pmap-street" d="M -10,300 H 470"/>
-            <path class="pmap-street" d="M 180,-10 V 410"/>
-            <path class="pmap-street" d="M 320,-10 V 410"/>
-            <path class="pmap-avenue" d="M -10,385 C 120,360 200,220 300,180 S 430,80 470,55"/>
+            <!-- outras rodovias federais (textura, não são a rota da história) -->
+            <path class="pmap-avenue" d="M330,292 L300,300"/>
+            <path class="pmap-avenue" d="M300,300 L270,335"/>
 
-            <!-- rota planejada: pra onde a entrega deveria ter ido — nunca chega lá -->
-            <path class="pmap-route-planned" d="M 42,360 C 120,330 160,220 220,190 S 340,90 400,42"/>
+            <!-- rota planejada: São Paulo → Belo Horizonte → Salvador -->
+            <path class="pmap-route-planned" d="M300,300 C296,278 300,266 300,260 C320,232 350,210 370,180"/>
 
-            <!-- rastro real do sinal: some antes de chegar em qualquer lugar -->
-            <path class="pmap-route" d="M 42,360 C 90,335 95,260 150,235 C 205,210 210,160 260,135"/>
+            <!-- rastro real do sinal: sai de São Paulo e some no interior de Minas -->
+            <path class="pmap-route" d="M300,300 C293,275 296,248 292,240 C288,222 282,210 285,175"/>
+
+            <text class="pmap-road-label" x="315" y="285">BR-381</text>
+            <text class="pmap-road-label" x="255" y="322">BR-116</text>
           </svg>
 
           <div class="pmap-vignette"></div>
@@ -218,31 +219,37 @@
             Último ping: 11:42
           </div>
 
-          <div class="pmap-scale"><span></span>500 m</div>
+          <div class="pmap-scale"><span></span>500 km</div>
 
-          <div class="pmap-destination" style="top:10.5%; left:87%;">
+          <!-- capitais de referência, só pra situar o mapa -->
+          <div class="pmap-capital" style="top:72.5%; left:71.7%;"><span class="pmap-capital-dot"></span><span class="pmap-capital-label">Rio de Janeiro</span></div>
+          <div class="pmap-capital" style="top:65%; left:65.2%;"><span class="pmap-capital-dot"></span><span class="pmap-capital-label">Belo Horizonte</span></div>
+          <div class="pmap-capital" style="top:58.75%; left:55.4%;"><span class="pmap-capital-dot"></span><span class="pmap-capital-label">Brasília</span></div>
+          <div class="pmap-capital" style="top:83.75%; left:58.7%;"><span class="pmap-capital-dot"></span><span class="pmap-capital-label">Curitiba</span></div>
+
+          <div class="pmap-destination" style="top:45%; left:80.4%;">
             <div class="pmap-destination-pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v18"/><path d="M6 4h11l-2.5 3.5L17 11H6"/></svg></div>
-            <span class="pmap-destination-label">Destino</span>
+            <span class="pmap-destination-label">Salvador · Destino</span>
           </div>
 
-          <div class="pmap-origin" style="top:90%; left:9%;">
+          <div class="pmap-origin" style="top:75%; left:65.2%;">
             <span class="pmap-origin-dot"></span>
-            <span class="pmap-origin-label">Centro de Distribuição</span>
+            <span class="pmap-origin-label">São Paulo · CD</span>
           </div>
 
-          <div class="pmap-truck pmap-truck-1" style="top:72.5%; left:23.9%;">
+          <div class="pmap-truck pmap-truck-1" style="top:67.5%; left:62%;">
             <div class="pmap-truck-pin"><span class="pmap-ping"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16V7a1 1 0 0 1 1-1h9v10"/><path d="M13 10h4l3 3v3h-2"/><path d="M3 16h2"/><path d="M13 16h3"/><circle cx="7.5" cy="17" r="1.6"/><circle cx="16.5" cy="17" r="1.6"/></svg></div>
             <span class="pmap-tag pmap-tag-bad">Sem sinal</span>
           </div>
-          <div class="pmap-truck pmap-truck-2" style="top:56.3%; left:38%;">
+          <div class="pmap-truck pmap-truck-2" style="top:60%; left:66.3%;">
             <div class="pmap-truck-pin"><span class="pmap-ping"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16V7a1 1 0 0 1 1-1h9v10"/><path d="M13 10h4l3 3v3h-2"/><path d="M3 16h2"/><path d="M13 16h3"/><circle cx="7.5" cy="17" r="1.6"/><circle cx="16.5" cy="17" r="1.6"/></svg></div>
             <span class="pmap-tag pmap-tag-bad">???</span>
           </div>
-          <div class="pmap-truck pmap-truck-3" style="top:41.3%; left:53.3%;">
+          <div class="pmap-truck pmap-truck-3" style="top:51.25%; left:60.9%;">
             <div class="pmap-truck-pin"><span class="pmap-ping"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16V7a1 1 0 0 1 1-1h9v10"/><path d="M13 10h4l3 3v3h-2"/><path d="M3 16h2"/><path d="M13 16h3"/><circle cx="7.5" cy="17" r="1.6"/><circle cx="16.5" cy="17" r="1.6"/></svg></div>
             <span class="pmap-tag pmap-tag-warn">Última atualização: 3h</span>
           </div>
-          <div class="pmap-truck pmap-truck-4" style="top:27.5%; left:67.4%;">
+          <div class="pmap-truck pmap-truck-4" style="top:43.75%; left:65.2%;">
             <div class="pmap-truck-pin"><span class="pmap-ping"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16V7a1 1 0 0 1 1-1h9v10"/><path d="M13 10h4l3 3v3h-2"/><path d="M3 16h2"/><path d="M13 16h3"/><circle cx="7.5" cy="17" r="1.6"/><circle cx="16.5" cy="17" r="1.6"/></svg></div>
             <span class="pmap-tag pmap-tag-warn">ETA desconhecido</span>
           </div>

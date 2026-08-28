@@ -306,21 +306,19 @@ nav{display:flex; align-items:center; justify-content:space-between; padding:14p
 .mock-tag-danger{ color:var(--red); background:rgba(179,38,30,.1); border-color:rgba(179,38,30,.3); animation:badgePulse 1.8s ease-in-out infinite; }
 .problem-map{
   position:relative; min-height:380px; border-radius:12px; overflow:hidden;
-  background:
-    radial-gradient(ellipse 320px 240px at 90% 4%, rgba(114,163,196,.4), transparent 72%),
-    linear-gradient(160deg, #f1ebda 0%, #e6dcc2 100%);
+  background:linear-gradient(160deg, #dbe7ee 0%, #c7dae4 100%);
   border:1px solid var(--line);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.5);
 }
 .pmap-roads{ position:absolute; inset:0; width:100%; height:100%; }
-/* quarteirões — retângulos irregulares em vez de um grid uniforme, pra
-   ler como cidade de verdade, não como papel milimetrado */
-.pmap-block{ fill:rgba(15,28,42,.07); stroke:rgba(15,28,42,.14); stroke-width:1; }
-.pmap-block-alt{ fill:rgba(15,28,42,.11); stroke:rgba(15,28,42,.16); }
-/* hierarquia viária: ruas locais finas, avenida mais grossa — como em
-   qualquer app de mapa de verdade, nem toda via pesa igual */
-.pmap-street{ fill:none; stroke:#c9bd9c; stroke-width:2.5; opacity:.38; }
-.pmap-avenue{ fill:none; stroke:#c9bd9c; stroke-width:5.5; stroke-linecap:round; opacity:.55; }
+/* contorno estilizado do Brasil — o "chao" do mapa, com o resto do
+   retangulo lendo como mar em volta (nao e cartografia de precisao, so
+   o suficiente pra ser reconhecivel) */
+.pmap-brazil{ fill:url(#brFill); stroke:#b3a179; stroke-width:2; }
+/* outras rodovias federais — textura de malha viaria, sem serem a rota
+   da historia (essa e a .pmap-route/.pmap-route-planned abaixo) */
+.pmap-avenue{ fill:none; stroke:#c9bd9c; stroke-width:3; stroke-linecap:round; opacity:.55; }
+.pmap-road-label{ font-family:'Space Mono',monospace; font-size:6.5px; fill:#8a7c5c; opacity:.8; }
 /* rota planejada (cinza, estatica, tracejada) vs. rastro real do sinal
    (dourado, anima e se apaga) — a mesma ideia do texto, em duas linhas */
 .pmap-route-planned{ fill:none; stroke:#9aa7b0; stroke-width:2.5; stroke-dasharray:5 6; opacity:.65; }
@@ -371,6 +369,15 @@ nav{display:flex; align-items:center; justify-content:space-between; padding:14p
 }
 .pmap-origin-dot{ width:9px; height:9px; border-radius:50%; background:var(--navy); border:2px solid var(--gold-soft); box-shadow:0 0 0 3px rgba(195,161,91,.28); flex-shrink:0; }
 .pmap-origin-label{ background:rgba(247,248,246,.85); border:1px solid rgba(157,125,55,.28); border-radius:6px; padding:2px 8px; backdrop-filter:blur(2px); }
+/* capitais de referencia — pontos menores e neutros, so pra situar o
+   mapa; origem (Sao Paulo) e destino (Salvador) ja tem seus proprios
+   marcadores em destaque acima */
+.pmap-capital{
+  position:absolute; transform:translate(-50%,-50%); z-index:1; display:flex; align-items:center; gap:5px;
+  font-family:'Space Mono',monospace; font-size:0.56rem; font-weight:700; color:var(--muted); white-space:nowrap;
+}
+.pmap-capital-dot{ width:6px; height:6px; border-radius:50%; background:var(--muted); flex-shrink:0; }
+.pmap-capital-label{ background:rgba(255,255,255,.7); padding:1px 6px; border-radius:8px; }
 .pmap-truck{
   position:absolute; display:flex; flex-direction:column; align-items:center; gap:8px; z-index:1;
   transform:translate(-50%,-50%) scale(.6); opacity:0;
@@ -425,7 +432,7 @@ nav{display:flex; align-items:center; justify-content:space-between; padding:14p
   .problem-map{ min-height:300px; }
   .pmap-tag{ font-size:0.56rem; padding:3px 7px; }
   .mock-tag-danger{ display:none; }
-  .pmap-compass, .pmap-scale, .pmap-clock, .pmap-destination{ display:none; }
+  .pmap-compass, .pmap-scale, .pmap-clock, .pmap-destination, .pmap-capital{ display:none; }
 }
 @media (prefers-reduced-motion: reduce){
   .pmap-truck{ opacity:1; transform:translate(-50%,-50%) scale(1); }
