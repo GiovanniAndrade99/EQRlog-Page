@@ -623,12 +623,27 @@ nav{display:flex; align-items:center; justify-content:space-between; padding:14p
 .brmap-compact .brmap-dot{ r:4.5px; stroke-width:1.5px; }
 .brmap-compact .brmap-leader{ stroke-width:1.3px; opacity:.7; }
 .brmap-compact .brmap-state{ stroke-width:1.4px; }
+
+/* cargas "genericas" em transito, espalhadas pelo Brasil — mesma ideia do
+   ping de radar ja usado no hero, so que em CSS puro (transform:scale)
+   pra herdar o tamanho base via `r` e reagir ao mesmo media query dos
+   outros elementos do mapa compacto, em vez de valores fixos no SMIL. */
+.brmap-load-dot{ fill:var(--orange); stroke:#fff; stroke-width:1.2px; r:4.2px; }
+.brmap-load-ring{
+  fill:none; stroke:var(--orange); stroke-width:1.5px; r:4.2px;
+  transform-box:fill-box; transform-origin:center; opacity:.65;
+  animation:brmapLoadPing 2.8s ease-out infinite;
+}
+@keyframes brmapLoadPing{ 0%{ transform:scale(1); opacity:.65; } 100%{ transform:scale(3.4); opacity:0; } }
+
 @media (max-width:640px){
   /* no celular o card fica ~340px de largura — sem isso o rotulo (que ja
      foi ampliado pra caber no card do desktop) volta a ficar minusculo */
   .brmap-compact .brmap-label{ font-size:28px; }
   .brmap-compact .brmap-dot{ r:7px; }
   .brmap-compact .brmap-leader{ stroke-width:2.2px; }
+  .brmap-compact .brmap-load-dot{ r:7px; }
+  .brmap-compact .brmap-load-ring{ r:7px; stroke-width:2px; }
 }
 
 /* EMPRESA / TERMINAL — o unico bloco de fundo escuro fora do hero/footer,
