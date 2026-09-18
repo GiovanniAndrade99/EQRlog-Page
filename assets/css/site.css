@@ -379,15 +379,51 @@ nav{display:flex; align-items:center; justify-content:space-between; padding:14p
 .pmap-capital-dot{ width:6px; height:6px; border-radius:50%; background:var(--muted); flex-shrink:0; }
 .pmap-capital-label{ background:rgba(255,255,255,.7); padding:1px 6px; border-radius:8px; }
 .pmap-truck{
-  position:absolute; display:flex; flex-direction:column; align-items:center; gap:8px; z-index:1;
+  position:absolute; display:flex; flex-direction:column; align-items:center; gap:6px; z-index:1;
   transform:translate(-50%,-50%) scale(.6); opacity:0;
   transition:opacity .5s ease, transform .5s cubic-bezier(.2,.7,.2,1);
 }
 .reveal.in-view .pmap-truck{ transform:translate(-50%,-50%) scale(1); opacity:1; }
+/* 4 marcadores empilhados numa faixa estreita do mapa (regiao Sudeste) nao
+   cabem com a legenda sempre embaixo do pino sem se sobrepor — alterna o
+   lado da legenda pra cada marcador ganhar sua propria "faixa" horizontal */
+.pmap-truck-side-right{ flex-direction:row; gap:8px; }
+.pmap-truck-side-left{ flex-direction:row-reverse; gap:8px; }
 .reveal.in-view .pmap-truck-1{ transition-delay:.05s; }
 .reveal.in-view .pmap-truck-2{ transition-delay:.18s; }
 .reveal.in-view .pmap-truck-3{ transition-delay:.31s; }
 .reveal.in-view .pmap-truck-4{ transition-delay:.44s; }
+/* cargas espalhadas pelo pais inteiro — mesma ideia dos caminhoes fantasma
+   acima (sinal que ninguem acompanha de verdade), so que em escala
+   nacional: o ponto nao e so uma rota perdida, e que isso acontece em
+   qualquer capital, o tempo todo, enquanto a operacao roda no Brasil todo. */
+.pmap-load{
+  position:absolute; z-index:1; opacity:0; display:flex; transform:translate(-50%,-50%) scale(.5);
+  transition:opacity .5s ease, transform .5s cubic-bezier(.2,.7,.2,1);
+}
+.reveal.in-view .pmap-load{ opacity:1; transform:translate(-50%,-50%) scale(1); }
+.reveal.in-view .pmap-load-2{ transition-delay:.08s; }
+.reveal.in-view .pmap-load-3{ transition-delay:.16s; }
+.reveal.in-view .pmap-load-4{ transition-delay:.24s; }
+.reveal.in-view .pmap-load-5{ transition-delay:.32s; }
+.reveal.in-view .pmap-load-6{ transition-delay:.4s; }
+.reveal.in-view .pmap-load-7{ transition-delay:.48s; }
+.reveal.in-view .pmap-load-8{ transition-delay:.56s; }
+.pmap-load-dot{
+  position:relative; width:8px; height:8px; border-radius:50%;
+  background:var(--orange); box-shadow:0 0 0 2px rgba(255,255,255,.8);
+}
+.pmap-load-dot::after{
+  content:''; position:absolute; inset:-6px; border-radius:50%; border:1.5px solid var(--orange);
+  opacity:0; animation:pmapPing 3.2s ease-out infinite;
+}
+.pmap-load-2 .pmap-load-dot::after{ animation-delay:.4s; }
+.pmap-load-3 .pmap-load-dot::after{ animation-delay:.8s; }
+.pmap-load-4 .pmap-load-dot::after{ animation-delay:1.2s; }
+.pmap-load-5 .pmap-load-dot::after{ animation-delay:1.6s; }
+.pmap-load-6 .pmap-load-dot::after{ animation-delay:2s; }
+.pmap-load-7 .pmap-load-dot::after{ animation-delay:2.4s; }
+.pmap-load-8 .pmap-load-dot::after{ animation-delay:2.8s; }
 .pmap-truck-pin{
   position:relative; width:36px; height:36px; border-radius:50%;
   background:var(--bg2); border:1.5px dashed #9aa7b0; box-shadow:0 8px 18px rgba(15,28,42,.22);
@@ -541,6 +577,38 @@ nav{display:flex; align-items:center; justify-content:space-between; padding:14p
 .ticker-chip{ display:flex; align-items:baseline; gap:10px; padding:0 42px; white-space:nowrap; border-right:1px solid var(--line); }
 .ticker-chip .tv{ font-family:'Space Mono',monospace; font-size:1.55rem; color:var(--gold-ink); font-variant-numeric:tabular-nums; }
 .ticker-chip .tl{ font-size:0.8rem; color:var(--muted); }
+
+/* MAPA DO BRASIL — mapa politico real (fronteiras dos 26 estados + DF,
+   geometria de dados geograficos abertos) com as 27 capitais nomeadas.
+   Ve tambem o creditos da fonte no rodape da propria secao. */
+.brmap-card{
+  background:var(--card-grad); border:1px solid var(--line); border-radius:16px;
+  padding:20px; box-shadow:0 4px 24px rgba(15,28,42,.06);
+}
+/* Abaixo de ~900px o texto ficaria ilegivel se o SVG so encolhesse pra
+   caber (viewBox grande, muito rotulo). Em vez disso, mantem o mapa no
+   tamanho legivel e deixa rolar de lado — mesmo padrao usado pra tabelas
+   largas demais pro celular. */
+.brmap-scroll{ overflow-x:auto; -webkit-overflow-scrolling:touch; }
+.brmap-scroll-hint{ display:none; text-align:center; font-size:0.76rem; color:var(--muted); margin-top:10px; }
+@media (max-width:920px){
+  .brmap-scroll-hint{ display:block; }
+}
+.brmap-svg{ display:block; width:100%; min-width:880px; height:auto; aspect-ratio:970/800; }
+.brmap-state{
+  fill:url(#brmapFill); stroke:var(--gold-dark); stroke-width:1; stroke-linejoin:round;
+  transition:fill .2s ease;
+}
+.brmap-state:hover{ fill:var(--gold-soft); }
+.brmap-leader{ stroke:var(--muted); stroke-width:0.6; stroke-dasharray:2 2; opacity:.55; }
+.brmap-dot{ fill:var(--navy); stroke:#fff; stroke-width:1; }
+.brmap-label{
+  font-family:'Space Mono',monospace; font-size:10px; fill:var(--ink);
+  paint-order:stroke; stroke:var(--cream2); stroke-width:3px; stroke-linejoin:round;
+}
+.brmap-label-leader{ fill:var(--gold-ink); font-weight:700; }
+.brmap-credit{ font-size:0.72rem; color:var(--muted); margin-top:14px; text-align:right; }
+.brmap-credit a{ color:var(--gold-ink); }
 
 /* EMPRESA / TERMINAL — o unico bloco de fundo escuro fora do hero/footer,
    usado de proposito como "respiro" tecnico dentro da pagina clara. */
