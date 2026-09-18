@@ -1,0 +1,140 @@
+/* ==========================================================================
+   Border Glow — porta vanilla JS + CSS do componente React BorderGlow
+   (react-bits). Usado nos fleet-card da secao "Tipos de veiculo" do
+   frota.html: um anel de gradiente colorido + brilho externo que segue o
+   cursor, acesos so perto das bordas do card. A logica de calculo (JS) fica
+   em assets/js/border-glow.js.
+
+   Ao contrario do componente original (que E o proprio card), aqui a gente
+   liga o efeito EM CIMA de um elemento que ja tem fundo/borda proprios
+   (.fleet-card) — por isso o anel e o brilho ficam a opacity:0 em repouso
+   e so aparecem no hover, sem mudar a aparencia padrao do card.
+   ========================================================================== */
+
+.border-glow-card {
+  position: relative;
+  isolation: isolate;
+
+  --edge-proximity: 0;
+  --cursor-angle: 45deg;
+  --edge-sensitivity: 30;
+  --color-sensitivity: calc(var(--edge-sensitivity) + 20);
+  --glow-padding: 24px;
+  --cone-spread: 25;
+  --fill-opacity: 0.5;
+  --card-bg: #f8f6f1;
+}
+
+.border-glow-card::before,
+.border-glow-card::after,
+.border-glow-card > .edge-light {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  transition: opacity .25s ease-out;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.border-glow-card:not(:hover):not(.sweep-active)::before,
+.border-glow-card:not(:hover):not(.sweep-active)::after,
+.border-glow-card:not(:hover):not(.sweep-active) > .edge-light {
+  opacity: 0;
+  transition: opacity .75s ease-in-out;
+}
+
+/* anel de gradiente colorido na borda */
+.border-glow-card::before {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--card-bg) 0 100%) padding-box,
+    var(--gradient-one, radial-gradient(at 80% 55%, #c3a15b 0px, transparent 50%)) border-box,
+    var(--gradient-two, radial-gradient(at 69% 34%, #17304a 0px, transparent 50%)) border-box,
+    var(--gradient-three, radial-gradient(at 8% 6%, #e7d6ad 0px, transparent 50%)) border-box,
+    var(--gradient-four, radial-gradient(at 41% 38%, #c3a15b 0px, transparent 50%)) border-box,
+    var(--gradient-five, radial-gradient(at 86% 85%, #17304a 0px, transparent 50%)) border-box,
+    var(--gradient-six, radial-gradient(at 82% 18%, #e7d6ad 0px, transparent 50%)) border-box,
+    var(--gradient-seven, radial-gradient(at 51% 4%, #17304a 0px, transparent 50%)) border-box,
+    var(--gradient-base, linear-gradient(#c3a15b 0 100%)) border-box;
+
+  opacity: calc((var(--edge-proximity) - var(--color-sensitivity)) / (100 - var(--color-sensitivity)));
+
+  mask-image: conic-gradient(
+    from var(--cursor-angle) at center,
+    black calc(var(--cone-spread) * 1%),
+    transparent calc((var(--cone-spread) + 15) * 1%),
+    transparent calc((100 - var(--cone-spread) - 15) * 1%),
+    black calc((100 - var(--cone-spread)) * 1%)
+  );
+}
+
+/* leve tingimento colorido no rosto do card, perto das bordas */
+.border-glow-card::after {
+  background:
+    var(--gradient-one, radial-gradient(at 80% 55%, #c3a15b 0px, transparent 50%)) padding-box,
+    var(--gradient-two, radial-gradient(at 69% 34%, #17304a 0px, transparent 50%)) padding-box,
+    var(--gradient-three, radial-gradient(at 8% 6%, #e7d6ad 0px, transparent 50%)) padding-box,
+    var(--gradient-four, radial-gradient(at 41% 38%, #c3a15b 0px, transparent 50%)) padding-box,
+    var(--gradient-five, radial-gradient(at 86% 85%, #17304a 0px, transparent 50%)) padding-box,
+    var(--gradient-six, radial-gradient(at 82% 18%, #e7d6ad 0px, transparent 50%)) padding-box,
+    var(--gradient-seven, radial-gradient(at 51% 4%, #17304a 0px, transparent 50%)) padding-box,
+    var(--gradient-base, linear-gradient(#c3a15b 0 100%)) padding-box;
+
+  mask-image:
+    linear-gradient(to bottom, black, black),
+    radial-gradient(ellipse at 50% 50%, black 40%, transparent 65%),
+    radial-gradient(ellipse at 66% 66%, black 5%, transparent 40%),
+    radial-gradient(ellipse at 33% 33%, black 5%, transparent 40%),
+    radial-gradient(ellipse at 66% 33%, black 5%, transparent 40%),
+    radial-gradient(ellipse at 33% 66%, black 5%, transparent 40%),
+    conic-gradient(from var(--cursor-angle) at center, transparent 5%, black 15%, black 85%, transparent 95%);
+  mask-composite: subtract, add, add, add, add, add;
+
+  opacity: calc(var(--fill-opacity) * (var(--edge-proximity) - var(--color-sensitivity)) / (100 - var(--color-sensitivity)));
+  mix-blend-mode: soft-light;
+}
+
+/* brilho externo (halo) que acompanha o cursor */
+.border-glow-card > .edge-light {
+  inset: calc(var(--glow-padding) * -1);
+  z-index: 1;
+  mask-image: conic-gradient(
+    from var(--cursor-angle) at center, black 2.5%, transparent 10%, transparent 90%, black 97.5%
+  );
+  opacity: calc((var(--edge-proximity) - var(--edge-sensitivity)) / (100 - var(--edge-sensitivity)));
+  mix-blend-mode: plus-lighter;
+}
+
+.border-glow-card > .edge-light::before {
+  content: '';
+  position: absolute;
+  inset: var(--glow-padding);
+  border-radius: inherit;
+  box-shadow:
+    inset 0 0 0 1px var(--glow-color, hsl(40deg 55% 58% / 100%)),
+    inset 0 0 1px 0 var(--glow-color-60, hsl(40deg 55% 58% / 60%)),
+    inset 0 0 3px 0 var(--glow-color-50, hsl(40deg 55% 58% / 50%)),
+    inset 0 0 6px 0 var(--glow-color-40, hsl(40deg 55% 58% / 40%)),
+    inset 0 0 15px 0 var(--glow-color-30, hsl(40deg 55% 58% / 30%)),
+    inset 0 0 25px 2px var(--glow-color-20, hsl(40deg 55% 58% / 20%)),
+    inset 0 0 50px 2px var(--glow-color-10, hsl(40deg 55% 58% / 10%)),
+    0 0 1px 0 var(--glow-color-60, hsl(40deg 55% 58% / 60%)),
+    0 0 3px 0 var(--glow-color-50, hsl(40deg 55% 58% / 50%)),
+    0 0 6px 0 var(--glow-color-40, hsl(40deg 55% 58% / 40%)),
+    0 0 15px 0 var(--glow-color-30, hsl(40deg 55% 58% / 30%)),
+    0 0 25px 2px var(--glow-color-20, hsl(40deg 55% 58% / 20%)),
+    0 0 50px 2px var(--glow-color-10, hsl(40deg 55% 58% / 10%));
+}
+
+/* conteudo original do card, sempre acima das camadas de brilho */
+.border-glow-card > .border-glow-inner {
+  position: relative;
+  z-index: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .border-glow-card::before,
+  .border-glow-card::after,
+  .border-glow-card > .edge-light { transition: none; }
+}
