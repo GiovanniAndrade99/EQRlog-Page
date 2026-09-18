@@ -301,7 +301,11 @@ nav{display:flex; align-items:center; justify-content:space-between; padding:14p
    nenhum (gradiente + o mesmo dashFlow do hero, reaproveitado), caminhoes
    "fantasma" tracejados com ping de radar que nunca fecha o sinal, e um
    paineizinho de status com os dados que, na pratica, ninguem tem hoje. */
-.problem-map-frame{ width:100%; }
+/* min-width:0 evita o bug classico de grid: sem isso, o item de grid usa o
+   tamanho intrinseco do SVG (que ignora width:100% em CSS) pra calcular o
+   minimo da coluna, e o mapa acaba mais largo que a coluna reservada —
+   cortado pelo overflow:hidden do .problem-map em vez de encolher de verdade. */
+.problem-map-frame{ width:100%; min-width:0; }
 .mock-tag{ display:inline-flex; align-items:center; gap:5px; }
 .mock-tag-danger{ color:var(--red); background:rgba(179,38,30,.1); border-color:rgba(179,38,30,.3); animation:badgePulse 1.8s ease-in-out infinite; }
 .problem-map{
@@ -609,6 +613,23 @@ nav{display:flex; align-items:center; justify-content:space-between; padding:14p
 .brmap-label-leader{ fill:var(--gold-ink); font-weight:700; }
 .brmap-credit{ font-size:0.72rem; color:var(--muted); margin-top:14px; text-align:right; }
 .brmap-credit a{ color:var(--gold-ink); }
+
+/* versao compacta do mesmo mapa, encaixada no mockup pequeno da secao
+   "problema" — o viewBox e os dados sao os mesmos, so o container e bem
+   menor, entao rotulo/ponto/linha-guia crescem (em unidades do viewBox)
+   pra compensar e continuar legivel depois do encolhimento. */
+.brmap-compact{ display:block; width:100%; min-width:0; height:auto; aspect-ratio:970/800; }
+.brmap-compact .brmap-label{ font-size:17px; }
+.brmap-compact .brmap-dot{ r:4.5px; stroke-width:1.5px; }
+.brmap-compact .brmap-leader{ stroke-width:1.3px; opacity:.7; }
+.brmap-compact .brmap-state{ stroke-width:1.4px; }
+@media (max-width:640px){
+  /* no celular o card fica ~340px de largura — sem isso o rotulo (que ja
+     foi ampliado pra caber no card do desktop) volta a ficar minusculo */
+  .brmap-compact .brmap-label{ font-size:28px; }
+  .brmap-compact .brmap-dot{ r:7px; }
+  .brmap-compact .brmap-leader{ stroke-width:2.2px; }
+}
 
 /* EMPRESA / TERMINAL — o unico bloco de fundo escuro fora do hero/footer,
    usado de proposito como "respiro" tecnico dentro da pagina clara. */
