@@ -1036,3 +1036,77 @@ footer .logo-sub{ color:var(--gold); }
   .mstat .k{font-size:0.58rem;}
   .cta-box{padding:36px 22px;}
 }
+
+/* CARGAS (cargas.html) / FROTA (frota.html) — mesma faixa fotografica do
+   .contact-hero, so trocando a imagem de fundo por pagina. */
+.page-header.contact-hero.cargas-hero .contact-hero-bg,
+.cargas-hero-bg{
+  position:absolute; inset:0; z-index:0;
+  background:
+    linear-gradient(175deg, rgba(15,28,42,.94) 0%, rgba(15,28,42,.8) 55%, rgba(15,28,42,.95) 100%),
+    url('https://images.unsplash.com/photo-1645736315000-6f788915923b?auto=format&fit=crop&w=1600&q=70') center 38% / cover no-repeat;
+}
+.frota-hero-bg{
+  position:absolute; inset:0; z-index:0;
+  background:
+    linear-gradient(175deg, rgba(15,28,42,.94) 0%, rgba(15,28,42,.8) 55%, rgba(15,28,42,.95) 100%),
+    url('https://images.unsplash.com/photo-1783428673235-77dafc15eb59?auto=format&fit=crop&w=1600&q=70') center 46% / cover no-repeat;
+}
+
+/* linha alternada foto + texto (mesma ideia do .about-grid da secao Empresa,
+   com uma variante .flip pra alternar o lado da foto a cada linha) */
+.feature-row{ display:grid; grid-template-columns:0.95fr 1.05fr; gap:48px; align-items:center; }
+.feature-row.flip > .gphoto{ order:2; }
+.feature-row.flip > .feature-text{ order:1; }
+.feature-row .gphoto{ height:320px; }
+.feature-text .eyebrow{ margin-bottom:10px; }
+.feature-text h3{ font-size:1.3rem; margin-bottom:10px; }
+.feature-text p{ color:var(--muted); font-size:0.96rem; margin-bottom:14px; }
+.feature-text p:last-of-type{ margin-bottom:0; }
+.feature-tags{ display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
+.feature-tag{
+  font-family:'Space Mono',monospace; font-size:0.68rem; letter-spacing:0.04em; text-transform:uppercase;
+  padding:5px 11px; border-radius:20px; background:var(--cream2); border:1px solid var(--line); color:var(--gold-ink);
+}
+@media (max-width:860px){
+  .feature-row, .feature-row.flip{ grid-template-columns:1fr; }
+  .feature-row.flip > .gphoto, .feature-row.flip > .feature-text{ order:initial; }
+  .feature-row .gphoto{ height:240px; }
+}
+
+/* cards compactos de tipo de carga (categorias secundarias, sem foto propria) */
+.cargo-card{
+  background:var(--card-grad); border:1px solid var(--line); border-radius:14px; padding:22px;
+  transition:transform .2s ease, box-shadow .2s ease;
+}
+.cargo-card:hover{ transform:translateY(-4px); box-shadow:0 14px 30px rgba(15,28,42,.08); }
+.cargo-card .ic{
+  width:40px; height:40px; border-radius:10px; display:flex; align-items:center; justify-content:center;
+  background:var(--cream2); border:1px solid var(--line); margin-bottom:14px; color:var(--gold-ink);
+}
+.cargo-card h4{ font-size:1rem; margin-bottom:6px; }
+.cargo-card p{ color:var(--muted); font-size:0.88rem; }
+
+/* ficha de veiculo (frota.html) — icone, nome, capacidade em destaque e uma
+   barrinha de escala reaproveitando o .v-meter que o glossario ja usa */
+.fleet-grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(230px,1fr)); gap:20px; }
+.fleet-card{
+  background:var(--card-grad); border:1px solid var(--line); border-radius:14px; padding:24px;
+  transition:transform .2s ease, box-shadow .2s ease;
+}
+.fleet-card:hover{ transform:translateY(-4px); box-shadow:0 14px 30px rgba(15,28,42,.08); }
+.fleet-card .ic{
+  width:44px; height:44px; border-radius:10px; display:flex; align-items:center; justify-content:center;
+  background:var(--cream2); border:1px solid var(--line); margin-bottom:14px; color:var(--gold-ink);
+}
+.fleet-card h4{ font-size:1.05rem; margin-bottom:4px; }
+.fleet-card .fleet-meta{ font-family:'Space Mono',monospace; font-size:0.7rem; color:var(--gold-ink); text-transform:uppercase; letter-spacing:0.04em; margin-bottom:10px; }
+.fleet-card p{ color:var(--muted); font-size:0.86rem; margin-bottom:12px; }
+.fleet-card .v-meter{ margin-top:4px; }
+.fleet-card .fleet-cap{ display:flex; justify-content:space-between; font-size:0.7rem; color:var(--muted); margin-top:6px; font-family:'Space Mono',monospace; }
+
+/* fotos lado a lado (mesma peca do .gphoto da galeria da home, reaproveitada
+   fora do grid fixo pra caber 2 fotos largas) */
+.duo-photos{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.duo-photos .gphoto{ height:260px; }
+@media (max-width:640px){ .duo-photos{ grid-template-columns:1fr; } }
