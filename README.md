@@ -9,16 +9,23 @@ Plataforma de gestão e rastreamento de cargas para transportadoras. Este reposi
 ```
 .
 ├── eqrlog-landing.html      → site institucional: página principal
-├── contato.html             → site institucional: contato (parceria/investimento, dúvidas)
+├── cargas.html              → site institucional: tipos de carga
+├── frota.html               → site institucional: frota
 ├── carreiras.html           → site institucional: carreiras
+├── contato.html             → site institucional: contato (parceria/investimento, dúvidas)
 ├── glossario.html           → site institucional: glossário
-├── assets/                  → CSS/JS compartilhados pelas páginas do site
+├── privacidade.html         → site institucional: política de privacidade
+├── assets/                  → CSS/JS/imagens compartilhados pelas páginas do site
+│    ├── css/
+│    ├── js/
+│    └── img/
 │
 ├── eqrlog-backend/          → API (Node.js + TypeScript + Express + Prisma + PostgreSQL)
 │                               Clean Architecture, autenticação JWT, gestão de despesas,
 │                               observabilidade (logs estruturados + Prometheus) e segurança
 │
-└── RESUMO-PROJETO-E-CONVERSA.md → histórico de decisões do projeto
+└── docs/                    → documentação interna do projeto
+     └── RESUMO-PROJETO-E-CONVERSA.md → histórico de decisões do projeto
 ```
 
 Hoje o repositório reúne **duas partes independentes**: o site institucional (material de marketing estático, sem login) e o backend (API/arquitetura técnica usada como prova de conceito). Não há um painel/frontend autenticado publicado neste material de apresentação.
