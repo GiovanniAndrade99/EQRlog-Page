@@ -67,8 +67,6 @@ h2{font-size:clamp(1.7rem,3vw,2.4rem); margin-bottom:12px;}
 .section-sub{color:var(--muted); max-width:640px; font-size:1rem; margin-bottom:48px;}
 section{padding:96px 0;}
 .neon-cyan{color:var(--cyan);}
-.neon-purple{color:var(--purple);}
-.neon-green{color:var(--green);}
 
 /* decrypt / text-scramble effect no headline do hero */
 .decrypt{ display:inline; }
@@ -163,7 +161,7 @@ nav{display:flex; align-items:center; justify-content:space-between; padding:14p
   background:
     linear-gradient(180deg, rgba(15,28,42,.92) 0%, rgba(15,28,42,.78) 45%, rgba(15,28,42,.96) 100%),
     linear-gradient(100deg, rgba(195,161,91,.16) 0%, transparent 30%),
-    url('https://images.unsplash.com/photo-1635681463939-dc861a9a42c9?auto=format&fit=crop&w=1800&q=60') center 60% / cover no-repeat;
+    url('../img/bg-hero.webp') center 60% / cover no-repeat;
   filter:saturate(0.9);
 }
 .route-layer{ position:absolute; inset:0; z-index:1; pointer-events:none; }
@@ -260,7 +258,7 @@ nav{display:flex; align-items:center; justify-content:space-between; padding:14p
 .story-zone-bg{ position:absolute; inset:0; z-index:0; pointer-events:none; overflow:hidden; }
 .story-zone-img{
   position:absolute; inset:0;
-  background-image:url('https://images.unsplash.com/photo-1627408840712-d008e21dfdd5?auto=format&fit=crop&w=1800&q=60');
+  background-image:url('../img/bg-story-zone.webp');
   background-position:center; background-size:cover; background-repeat:no-repeat; background-attachment:fixed;
   filter:grayscale(1) contrast(1.08) brightness(1.05);
 }
@@ -286,7 +284,7 @@ nav{display:flex; align-items:center; justify-content:space-between; padding:14p
   .story-zone::after{ background:rgba(247,248,246,.86); }
 }
 /* variante usada em carreiras.html — mesma receita, foto diferente do mesmo banco ja aprovado */
-.story-zone-img.alt-photo{ background-image:url('https://images.unsplash.com/photo-1703194531119-e8b98a555cb6?auto=format&fit=crop&w=1800&q=60'); }
+.story-zone-img.alt-photo{ background-image:url('../img/bg-story-zone-alt.webp'); }
 
 /* PROBLEM */
 .problem-layout{ display:grid; grid-template-columns:0.9fr 1.25fr; gap:52px; align-items:center; }
@@ -296,10 +294,8 @@ nav{display:flex; align-items:center; justify-content:space-between; padding:14p
 .prow .x{color:var(--red); font-family:'Space Mono',monospace; font-weight:700;}
 
 /* PROBLEM MAP — mockup "screenshot de app" (mesma moldura .mock/.mock-bar do
-   hero, pra parecer produto real, nao um desenho solto) com um mapa de ruas
-   estilizado, uma rota que se desenha e se apaga antes de chegar a lugar
-   nenhum (gradiente + o mesmo dashFlow do hero, reaproveitado), caminhoes
-   "fantasma" tracejados com ping de radar que nunca fecha o sinal, e um
+   hero, pra parecer produto real, nao um desenho solto) hospedando a versao
+   compacta do mapa do Brasil (.brmap-svg.brmap-compact, ver mais abaixo) e um
    paineizinho de status com os dados que, na pratica, ninguem tem hoje. */
 /* min-width:0 evita o bug classico de grid: sem isso, o item de grid usa o
    tamanho intrinseco do SVG (que ignora width:100% em CSS) pra calcular o
@@ -314,148 +310,6 @@ nav{display:flex; align-items:center; justify-content:space-between; padding:14p
   border:1px solid var(--line);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.5);
 }
-.pmap-roads{ position:absolute; inset:0; width:100%; height:100%; }
-/* contorno estilizado do Brasil — o "chao" do mapa, com o resto do
-   retangulo lendo como mar em volta (nao e cartografia de precisao, so
-   o suficiente pra ser reconhecivel) */
-.pmap-brazil{ fill:url(#brFill); stroke:#b3a179; stroke-width:2; }
-/* outras rodovias federais — textura de malha viaria, sem serem a rota
-   da historia (essa e a .pmap-route/.pmap-route-planned abaixo) */
-.pmap-avenue{ fill:none; stroke:#c9bd9c; stroke-width:3; stroke-linecap:round; opacity:.55; }
-.pmap-road-label{ font-family:'Space Mono',monospace; font-size:6.5px; fill:#8a7c5c; opacity:.8; }
-/* rota planejada (cinza, estatica, tracejada) vs. rastro real do sinal
-   (dourado, anima e se apaga) — a mesma ideia do texto, em duas linhas */
-.pmap-route-planned{ fill:none; stroke:#9aa7b0; stroke-width:2.5; stroke-dasharray:5 6; opacity:.65; }
-.pmap-route{ fill:none; stroke:url(#pmapFade); stroke-width:3; stroke-linecap:round; stroke-dasharray:9 8; animation:dashFlow 1.6s linear infinite; filter:drop-shadow(0 1px 1px rgba(122,95,36,.25)); }
-/* vinheta sutil nas bordas — mesmo truque usado em apps de mapa reais
-   (Google Maps/Uber) pra dar profundidade sem escurecer o centro */
-.pmap-vignette{
-  position:absolute; inset:0; z-index:2; pointer-events:none;
-  background:radial-gradient(ellipse 130% 120% at 50% 45%, transparent 58%, rgba(15,28,42,.14) 100%);
-}
-/* chrome de mapa "de verdade" — bussola completa, relogio do ultimo ping
-   e escala, puramente decorativos, pra vender a ideia de app real em vez
-   de ilustracao solta */
-.pmap-compass{ position:absolute; top:14px; left:14px; z-index:1; width:36px; height:36px; }
-.pmap-compass circle{ fill:rgba(255,255,255,.6); stroke:var(--navy); stroke-width:1; opacity:.9; }
-.pmap-compass text{ font-family:'Space Mono',monospace; font-size:5px; fill:var(--navy); opacity:.65; text-anchor:middle; }
-.pmap-compass-needle{ fill:var(--navy); opacity:.35; }
-.pmap-compass-needle-n{ fill:var(--red); opacity:.88; }
-.pmap-clock{
-  position:absolute; top:14px; right:14px; z-index:1; display:flex; align-items:center; gap:6px;
-  font-family:'Space Mono',monospace; font-size:0.62rem; font-weight:700; color:var(--orange);
-  background:rgba(194,65,12,.09); border:1px solid rgba(194,65,12,.28); border-radius:20px; padding:5px 11px 5px 9px;
-}
-.pmap-scale{
-  position:absolute; right:16px; bottom:14px; z-index:1; display:flex; align-items:center; gap:6px;
-  font-family:'Space Mono',monospace; font-size:0.6rem; color:rgba(15,28,42,.45); letter-spacing:.02em;
-}
-.pmap-scale span{ position:relative; width:32px; height:0; border-top:2px solid rgba(15,28,42,.4); }
-.pmap-scale span::before, .pmap-scale span::after{ content:''; position:absolute; top:-4px; width:1px; height:7px; background:rgba(15,28,42,.4); }
-.pmap-scale span::before{ left:0; }
-.pmap-scale span::after{ right:0; }
-/* destino planejado — pino esmaecido, nunca alcancado */
-.pmap-destination{
-  position:absolute; transform:translate(-50%,-50%); z-index:1; display:flex; flex-direction:column; align-items:center; gap:6px;
-}
-.pmap-destination-pin{
-  width:30px; height:30px; border-radius:50%; background:rgba(255,255,255,.75); border:1.5px dashed #9aa7b0;
-  display:flex; align-items:center; justify-content:center; color:#9aa7b0;
-}
-.pmap-destination-pin svg{ width:14px; height:14px; }
-.pmap-destination-label{
-  font-family:'Space Mono',monospace; font-size:0.58rem; font-weight:700; color:#7d8892; white-space:nowrap;
-  background:rgba(255,255,255,.75); padding:2px 8px; border-radius:10px; border:1px solid rgba(154,167,176,.35);
-}
-.pmap-origin{
-  position:absolute; transform:translate(0,-50%); z-index:1; display:flex; align-items:center; gap:6px;
-  font-family:'Space Mono',monospace; font-size:0.62rem; font-weight:700; color:var(--gold-ink); letter-spacing:.03em; white-space:nowrap;
-}
-.pmap-origin-dot{ width:9px; height:9px; border-radius:50%; background:var(--navy); border:2px solid var(--gold-soft); box-shadow:0 0 0 3px rgba(195,161,91,.28); flex-shrink:0; }
-.pmap-origin-label{ background:rgba(247,248,246,.85); border:1px solid rgba(157,125,55,.28); border-radius:6px; padding:2px 8px; backdrop-filter:blur(2px); }
-/* capitais de referencia — pontos menores e neutros, so pra situar o
-   mapa; origem (Sao Paulo) e destino (Salvador) ja tem seus proprios
-   marcadores em destaque acima */
-.pmap-capital{
-  position:absolute; transform:translate(-50%,-50%); z-index:1; display:flex; align-items:center; gap:5px;
-  font-family:'Space Mono',monospace; font-size:0.56rem; font-weight:700; color:var(--muted); white-space:nowrap;
-}
-.pmap-capital-dot{ width:6px; height:6px; border-radius:50%; background:var(--muted); flex-shrink:0; }
-.pmap-capital-label{ background:rgba(255,255,255,.7); padding:1px 6px; border-radius:8px; }
-.pmap-truck{
-  position:absolute; display:flex; flex-direction:column; align-items:center; gap:6px; z-index:1;
-  transform:translate(-50%,-50%) scale(.6); opacity:0;
-  transition:opacity .5s ease, transform .5s cubic-bezier(.2,.7,.2,1);
-}
-.reveal.in-view .pmap-truck{ transform:translate(-50%,-50%) scale(1); opacity:1; }
-/* 4 marcadores empilhados numa faixa estreita do mapa (regiao Sudeste) nao
-   cabem com a legenda sempre embaixo do pino sem se sobrepor — alterna o
-   lado da legenda pra cada marcador ganhar sua propria "faixa" horizontal */
-.pmap-truck-side-right{ flex-direction:row; gap:8px; }
-.pmap-truck-side-left{ flex-direction:row-reverse; gap:8px; }
-.reveal.in-view .pmap-truck-1{ transition-delay:.05s; }
-.reveal.in-view .pmap-truck-2{ transition-delay:.18s; }
-.reveal.in-view .pmap-truck-3{ transition-delay:.31s; }
-.reveal.in-view .pmap-truck-4{ transition-delay:.44s; }
-/* cargas espalhadas pelo pais inteiro — mesma ideia dos caminhoes fantasma
-   acima (sinal que ninguem acompanha de verdade), so que em escala
-   nacional: o ponto nao e so uma rota perdida, e que isso acontece em
-   qualquer capital, o tempo todo, enquanto a operacao roda no Brasil todo. */
-.pmap-load{
-  position:absolute; z-index:1; opacity:0; display:flex; transform:translate(-50%,-50%) scale(.5);
-  transition:opacity .5s ease, transform .5s cubic-bezier(.2,.7,.2,1);
-}
-.reveal.in-view .pmap-load{ opacity:1; transform:translate(-50%,-50%) scale(1); }
-.reveal.in-view .pmap-load-2{ transition-delay:.08s; }
-.reveal.in-view .pmap-load-3{ transition-delay:.16s; }
-.reveal.in-view .pmap-load-4{ transition-delay:.24s; }
-.reveal.in-view .pmap-load-5{ transition-delay:.32s; }
-.reveal.in-view .pmap-load-6{ transition-delay:.4s; }
-.reveal.in-view .pmap-load-7{ transition-delay:.48s; }
-.reveal.in-view .pmap-load-8{ transition-delay:.56s; }
-.pmap-load-dot{
-  position:relative; width:8px; height:8px; border-radius:50%;
-  background:var(--orange); box-shadow:0 0 0 2px rgba(255,255,255,.8);
-}
-.pmap-load-dot::after{
-  content:''; position:absolute; inset:-6px; border-radius:50%; border:1.5px solid var(--orange);
-  opacity:0; animation:pmapPing 3.2s ease-out infinite;
-}
-.pmap-load-2 .pmap-load-dot::after{ animation-delay:.4s; }
-.pmap-load-3 .pmap-load-dot::after{ animation-delay:.8s; }
-.pmap-load-4 .pmap-load-dot::after{ animation-delay:1.2s; }
-.pmap-load-5 .pmap-load-dot::after{ animation-delay:1.6s; }
-.pmap-load-6 .pmap-load-dot::after{ animation-delay:2s; }
-.pmap-load-7 .pmap-load-dot::after{ animation-delay:2.4s; }
-.pmap-load-8 .pmap-load-dot::after{ animation-delay:2.8s; }
-.pmap-truck-pin{
-  position:relative; width:36px; height:36px; border-radius:50%;
-  background:var(--bg2); border:1.5px dashed #9aa7b0; box-shadow:0 8px 18px rgba(15,28,42,.22);
-  display:flex; align-items:center; justify-content:center; color:var(--muted);
-  opacity:.92; transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease;
-}
-.pmap-truck-pin svg{ width:17px; height:17px; }
-@media (hover:hover) and (pointer:fine){
-  .pmap-truck:hover .pmap-truck-pin{
-    transform:scale(1.12); border-color:var(--gold-dark); border-style:solid; color:var(--gold-ink);
-    box-shadow:0 10px 22px rgba(15,28,42,.28);
-  }
-}
-.pmap-ping{
-  position:absolute; inset:0; border-radius:50%; border:1.5px solid var(--red);
-  opacity:0; animation:pmapPing 2.6s ease-out infinite;
-}
-@keyframes pmapPing{ 0%{ transform:scale(1); opacity:.5; } 100%{ transform:scale(2.2); opacity:0; } }
-.pmap-truck-2 .pmap-ping{ animation-delay:.6s; }
-.pmap-truck-3 .pmap-ping{ animation-delay:1.2s; }
-.pmap-truck-4 .pmap-ping{ animation-delay:1.8s; }
-.pmap-tag{
-  font-family:'Space Mono',monospace; font-size:0.62rem; font-weight:700; letter-spacing:.02em;
-  white-space:nowrap; padding:3px 10px; border-radius:20px; border:1px solid;
-  box-shadow:0 4px 10px rgba(15,28,42,.08);
-}
-.pmap-tag-bad{ color:var(--red); background:rgba(179,38,30,.12); border-color:rgba(179,38,30,.32); }
-.pmap-tag-warn{ color:var(--orange); background:rgba(194,65,12,.12); border-color:rgba(194,65,12,.3); }
 .pmap-info{ margin-top:14px; }
 /* linhas do painel com icone-a-esquerda — escopado a .pmap-info pra nao
    mexer nas linhas .mline ja existentes no mock do hero */
@@ -470,12 +324,7 @@ nav{display:flex; align-items:center; justify-content:space-between; padding:14p
 }
 @media (max-width:560px){
   .problem-map{ min-height:300px; }
-  .pmap-tag{ font-size:0.56rem; padding:3px 7px; }
   .mock-tag-danger{ display:none; }
-  .pmap-compass, .pmap-scale, .pmap-clock, .pmap-destination, .pmap-capital{ display:none; }
-}
-@media (prefers-reduced-motion: reduce){
-  .pmap-truck{ opacity:1; transform:translate(-50%,-50%) scale(1); }
 }
 
 /* GALLERY */
@@ -583,21 +432,7 @@ nav{display:flex; align-items:center; justify-content:space-between; padding:14p
 .ticker-chip .tl{ font-size:0.8rem; color:var(--muted); }
 
 /* MAPA DO BRASIL — mapa politico real (fronteiras dos 26 estados + DF,
-   geometria de dados geograficos abertos) com as 27 capitais nomeadas.
-   Ve tambem o creditos da fonte no rodape da propria secao. */
-.brmap-card{
-  background:var(--card-grad); border:1px solid var(--line); border-radius:16px;
-  padding:20px; box-shadow:0 4px 24px rgba(15,28,42,.06);
-}
-/* Abaixo de ~900px o texto ficaria ilegivel se o SVG so encolhesse pra
-   caber (viewBox grande, muito rotulo). Em vez disso, mantem o mapa no
-   tamanho legivel e deixa rolar de lado — mesmo padrao usado pra tabelas
-   largas demais pro celular. */
-.brmap-scroll{ overflow-x:auto; -webkit-overflow-scrolling:touch; }
-.brmap-scroll-hint{ display:none; text-align:center; font-size:0.76rem; color:var(--muted); margin-top:10px; }
-@media (max-width:920px){
-  .brmap-scroll-hint{ display:block; }
-}
+   geometria de dados geograficos abertos) com as 27 capitais nomeadas. */
 .brmap-svg{ display:block; width:100%; min-width:880px; height:auto; aspect-ratio:970/800; }
 .brmap-state{
   fill:url(#brmapFill); stroke:var(--gold-dark); stroke-width:1; stroke-linejoin:round;
@@ -611,8 +446,6 @@ nav{display:flex; align-items:center; justify-content:space-between; padding:14p
   paint-order:stroke; stroke:var(--cream2); stroke-width:3px; stroke-linejoin:round;
 }
 .brmap-label-leader{ fill:var(--gold-ink); font-weight:700; }
-.brmap-credit{ font-size:0.72rem; color:var(--muted); margin-top:14px; text-align:right; }
-.brmap-credit a{ color:var(--gold-ink); }
 
 /* versao compacta do mesmo mapa, encaixada no mockup pequeno da secao
    "problema" — o viewBox e os dados sao os mesmos, so o container e bem
@@ -750,7 +583,7 @@ nav{display:flex; align-items:center; justify-content:space-between; padding:14p
 .cta-box{
   background:
     linear-gradient(135deg, rgba(15,28,42,.9) 0%, rgba(23,48,74,.82) 56%, rgba(195,161,91,.5) 150%),
-    url('https://images.unsplash.com/photo-1641977374824-b5456d0d4c5b?auto=format&fit=crop&w=1800&q=60') center / cover no-repeat;
+    url('../img/bg-cta.webp') center / cover no-repeat;
   border:1px solid var(--navy2); border-radius:20px; padding:56px; text-align:center;
   position:relative; overflow:hidden;
 }
@@ -784,7 +617,7 @@ nav{display:flex; align-items:center; justify-content:space-between; padding:14p
   position:absolute; inset:0; z-index:0;
   background:
     linear-gradient(175deg, rgba(15,28,42,.94) 0%, rgba(15,28,42,.82) 55%, rgba(15,28,42,.95) 100%),
-    url('https://images.unsplash.com/photo-1633521248898-19cbbf9ead88?auto=format&fit=crop&w=1600&q=70') center 42% / cover no-repeat;
+    url('../img/bg-contato-hero.webp') center 42% / cover no-repeat;
 }
 .contact-hero .wrap{ position:relative; z-index:1; }
 .contact-hero .eyebrow{ color:var(--gold-soft); }
@@ -951,6 +784,10 @@ nav{display:flex; align-items:center; justify-content:space-between; padding:14p
   background:rgba(31,122,77,0.08); border:1px solid rgba(31,122,77,0.3); color:#155c39;
 }
 .form-toast.visible{ display:block; animation:panelIn .3s ease; }
+.field-consent{ display:flex; align-items:flex-start; gap:9px; margin-bottom:16px; text-align:left; }
+.field-consent input[type="checkbox"]{ margin-top:3px; width:16px; height:16px; accent-color:var(--gold); flex-shrink:0; cursor:pointer; }
+.field-consent label{ font-size:0.82rem; color:var(--muted); line-height:1.4; cursor:pointer; }
+.field-consent label a{ color:var(--gold-ink); }
 @media (max-width:560px){ .field-row{ grid-template-columns:1fr; } }
 
 /* PROOF ZONE — fundo continuo da "Oportunidade de mercado" ate o CTA final,
@@ -1044,7 +881,7 @@ footer .logo-sub{ color:var(--gold); }
   position:absolute; inset:0; z-index:0;
   background:
     linear-gradient(175deg, rgba(15,28,42,.94) 0%, rgba(15,28,42,.8) 55%, rgba(15,28,42,.95) 100%),
-    url('https://images.unsplash.com/photo-1645736315000-6f788915923b?auto=format&fit=crop&w=1600&q=70') center 38% / cover no-repeat;
+    url('../img/bg-cargas-hero.webp') center 38% / cover no-repeat;
 }
 /* fundo do hero de frota.html trocado por particulas animadas (canvas via
    assets/js/dot-particles.js) — o navy aqui e so o flash inicial antes do
@@ -1106,9 +943,3 @@ footer .logo-sub{ color:var(--gold); }
 .fleet-card p{ color:var(--muted); font-size:0.86rem; margin-bottom:12px; }
 .fleet-card .v-meter{ margin-top:4px; }
 .fleet-card .fleet-cap{ display:flex; justify-content:space-between; font-size:0.7rem; color:var(--muted); margin-top:6px; font-family:'Space Mono',monospace; }
-
-/* fotos lado a lado (mesma peca do .gphoto da galeria da home, reaproveitada
-   fora do grid fixo pra caber 2 fotos largas) */
-.duo-photos{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
-.duo-photos .gphoto{ height:260px; }
-@media (max-width:640px){ .duo-photos{ grid-template-columns:1fr; } }

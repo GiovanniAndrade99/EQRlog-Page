@@ -3,8 +3,31 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Google tag (gtag.js) — TROQUE "G-XXXXXXXXXX" pelo Measurement ID real
+     assim que criar a propriedade em analytics.google.com (Administrador > Fluxos de dados). -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XXXXXXXXXX');
+</script>
 <title>Frota — EqrLog</title>
 <meta name="description" content="VUC, Toco, Truck, Bitruck, Carreta, Bitrem e Rodotrem: os tipos de veículo que o EqrLog reconhece para validar capacidade antes de despachar a carga.">
+<link rel="canonical" href="https://eqrlog.app/frota.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="EqrLog">
+<meta property="og:url" content="https://eqrlog.app/frota.html">
+<meta property="og:title" content="Frota — EqrLog">
+<meta property="og:description" content="VUC, Toco, Truck, Bitruck, Carreta, Bitrem e Rodotrem: os tipos de veículo que o EqrLog reconhece para validar capacidade antes de despachar a carga.">
+<meta property="og:image" content="https://eqrlog.app/assets/img/logo-eqr-see-trust.webp">
+<meta property="og:image:width" content="275">
+<meta property="og:image:height" content="99">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Frota — EqrLog">
+<meta name="twitter:description" content="VUC, Toco, Truck, Bitruck, Carreta, Bitrem e Rodotrem: os tipos de veículo que o EqrLog reconhece para validar capacidade antes de despachar a carga.">
+<meta name="twitter:image" content="https://eqrlog.app/assets/img/logo-eqr-see-trust.webp">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f1c2a'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23c3a15b' text-anchor='middle'%3EE%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -54,7 +77,7 @@
   </div>
 </header>
 
-<section class="page-header contact-hero frota-hero">
+<section class="page-header contact-hero">
   <div class="frota-hero-bg dot-particle-canvas" aria-hidden="true"
     data-bg-color="#0f1c2a" data-particle-color="195, 161, 91" data-animation-speed="0.006"></div>
   <div class="frota-hero-vignette" aria-hidden="true"></div>
@@ -153,7 +176,7 @@
 
       <div class="ag-panel" role="listitem" tabindex="0" aria-label="VUC, até 3,5 toneladas">
         <span class="ag-panel__frame">
-          <span class="ag-panel__media"><img src="https://images.unsplash.com/photo-1745905932716-431e50eac74b?auto=format&fit=crop&w=900&q=70" alt="Van pequena de entrega urbana" loading="lazy" draggable="false"></span>
+          <span class="ag-panel__media"><img src="assets/img/frota-van-urbana.webp" width="900" height="1350" alt="Van pequena de entrega urbana" loading="lazy" draggable="false"></span>
           <span class="ag-panel__overlay" aria-hidden="true"></span>
         </span>
         <span class="ag-panel__label" aria-hidden="true"><span class="ag-panel__bar"></span><span class="ag-panel__label-group"><span class="ag-panel__text">VUC</span><span class="ag-panel__meta">até 3,5t</span></span></span>
@@ -161,7 +184,7 @@
 
       <div class="ag-panel" role="listitem" tabindex="0" aria-label="3/4, até 4 toneladas">
         <span class="ag-panel__frame">
-          <span class="ag-panel__media"><img src="https://images.unsplash.com/photo-1761019646882-e898aea8017c?auto=format&fit=crop&w=900&q=70" alt="Caminhão leve circulando em rua de cidade" loading="lazy" draggable="false"></span>
+          <span class="ag-panel__media"><img src="assets/img/frota-caminhao-leve.webp" width="900" height="506" alt="Caminhão leve circulando em rua de cidade" loading="lazy" draggable="false"></span>
           <span class="ag-panel__overlay" aria-hidden="true"></span>
         </span>
         <span class="ag-panel__label" aria-hidden="true"><span class="ag-panel__bar"></span><span class="ag-panel__label-group"><span class="ag-panel__text">3/4</span><span class="ag-panel__meta">até 4t</span></span></span>
@@ -169,7 +192,7 @@
 
       <div class="ag-panel" role="listitem" tabindex="0" aria-label="Toco, até 16 toneladas">
         <span class="ag-panel__frame">
-          <span class="ag-panel__media"><img src="https://images.unsplash.com/photo-1530139675202-8c52bb810762?auto=format&fit=crop&w=900&q=70" alt="Caminhão toco de carroceria fechada" loading="lazy" draggable="false"></span>
+          <span class="ag-panel__media"><img src="assets/img/frota-toco.webp" width="900" height="506" alt="Caminhão toco de carroceria fechada" loading="lazy" draggable="false"></span>
           <span class="ag-panel__overlay" aria-hidden="true"></span>
         </span>
         <span class="ag-panel__label" aria-hidden="true"><span class="ag-panel__bar"></span><span class="ag-panel__label-group"><span class="ag-panel__text">Toco</span><span class="ag-panel__meta">até 16t</span></span></span>
@@ -177,7 +200,7 @@
 
       <div class="ag-panel" role="listitem" tabindex="0" aria-label="Truck, até 23 toneladas">
         <span class="ag-panel__frame">
-          <span class="ag-panel__media"><img src="https://images.unsplash.com/photo-1485575301924-6891ef935dcd?auto=format&fit=crop&w=900&q=70" alt="Caminhão truck de três eixos em estrada de serra" loading="lazy" draggable="false"></span>
+          <span class="ag-panel__media"><img src="assets/img/frota-truck.webp" width="900" height="600" alt="Caminhão truck de três eixos em estrada de serra" loading="lazy" draggable="false"></span>
           <span class="ag-panel__overlay" aria-hidden="true"></span>
         </span>
         <span class="ag-panel__label" aria-hidden="true"><span class="ag-panel__bar"></span><span class="ag-panel__label-group"><span class="ag-panel__text">Truck</span><span class="ag-panel__meta">até 23t</span></span></span>
@@ -185,7 +208,7 @@
 
       <div class="ag-panel" role="listitem" tabindex="0" aria-label="Bitruck, até 29 toneladas">
         <span class="ag-panel__frame">
-          <span class="ag-panel__media"><img src="https://images.unsplash.com/photo-1771575519808-53cdb4c36fa5?auto=format&fit=crop&w=900&q=70" alt="Caminhão bitruck de quatro eixos" loading="lazy" draggable="false"></span>
+          <span class="ag-panel__media"><img src="assets/img/frota-bitruck.webp" width="900" height="1350" alt="Caminhão bitruck de quatro eixos" loading="lazy" draggable="false"></span>
           <span class="ag-panel__overlay" aria-hidden="true"></span>
         </span>
         <span class="ag-panel__label" aria-hidden="true"><span class="ag-panel__bar"></span><span class="ag-panel__label-group"><span class="ag-panel__text">Bitruck</span><span class="ag-panel__meta">até 29t</span></span></span>
@@ -193,7 +216,7 @@
 
       <div class="ag-panel" role="listitem" tabindex="0" aria-label="Carreta, até 41 toneladas">
         <span class="ag-panel__frame">
-          <span class="ag-panel__media"><img src="https://images.unsplash.com/photo-1720811559395-3ed8d1b16649?auto=format&fit=crop&w=900&q=70" alt="Carreta, cavalo mecânico com semirreboque, em rodovia" loading="lazy" draggable="false"></span>
+          <span class="ag-panel__media"><img src="assets/img/frota-carreta.webp" width="900" height="600" alt="Carreta, cavalo mecânico com semirreboque, em rodovia" loading="lazy" draggable="false"></span>
           <span class="ag-panel__overlay" aria-hidden="true"></span>
         </span>
         <span class="ag-panel__label" aria-hidden="true"><span class="ag-panel__bar"></span><span class="ag-panel__label-group"><span class="ag-panel__text">Carreta</span><span class="ag-panel__meta">até 41t</span></span></span>
@@ -201,7 +224,7 @@
 
       <div class="ag-panel" role="listitem" tabindex="0" aria-label="Bitrem e Rodotrem, até 74 toneladas">
         <span class="ag-panel__frame">
-          <span class="ag-panel__media"><img src="https://images.unsplash.com/photo-1783247007596-cca4a61a16f5?auto=format&fit=crop&w=900&q=70" alt="Caminhões transportando carga especial de grande porte na rodovia" loading="lazy" draggable="false"></span>
+          <span class="ag-panel__media"><img src="assets/img/frota-carga-especial.webp" width="900" height="505" alt="Caminhões transportando carga especial de grande porte na rodovia" loading="lazy" draggable="false"></span>
           <span class="ag-panel__overlay" aria-hidden="true"></span>
         </span>
         <span class="ag-panel__label" aria-hidden="true"><span class="ag-panel__bar"></span><span class="ag-panel__label-group"><span class="ag-panel__text">Bitrem / Rodotrem</span><span class="ag-panel__meta">até 74t</span></span></span>
@@ -295,6 +318,7 @@
       <p>© 2026 EqrLog. Todos os direitos reservados.</p>
       <div class="legal">
         <p style="margin:0;">Documento de apresentação para fins de captação — não constitui oferta de investimento.</p>
+        <a href="privacidade.html">Política de Privacidade</a>
       </div>
     </div>
   </div>

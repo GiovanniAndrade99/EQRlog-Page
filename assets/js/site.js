@@ -220,7 +220,10 @@
   // --------------------------------------------------------------------
   function buildMailBody(form){
     var lines = [];
-    form.querySelectorAll('input[name], select[name], textarea[name]').forEach(function(field){
+    // input[type=checkbox] (ex: consentimento da Política de Privacidade) é so
+    // uma confirmacao pra habilitar o envio, nao um dado do candidato/contato —
+    // por isso fica fora do corpo do e-mail.
+    form.querySelectorAll('input[name]:not([type="checkbox"]), select[name], textarea[name]').forEach(function(field){
       var label = form.querySelector('label[for="' + field.id + '"]');
       var text = (label ? label.textContent : field.name).trim();
       // input[type=file] nao expõe o caminho real (o navegador retorna "C:\fakepath\...");

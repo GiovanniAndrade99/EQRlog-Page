@@ -45,7 +45,6 @@
     var ambientCount = 0;
     var ambientTimer = 0;
     var time = 0;
-    var requestId = null;
 
     function resizeCanvas() {
       dpr = window.devicePixelRatio || 1;
@@ -191,7 +190,7 @@
         return alive;
       });
 
-      requestId = requestAnimationFrame(animate);
+      requestAnimationFrame(animate);
     }
 
     resizeCanvas();
