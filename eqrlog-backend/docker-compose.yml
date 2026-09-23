@@ -13,7 +13,10 @@ services:
     # pico de cadastro/login concorrente.
     command: ["postgres", "-c", "max_connections=200", "-c", "shared_buffers=256MB"]
     ports:
-      - "5432:5432"
+      # 5432 ja esta ocupado por outro projeto local (leadpulse-db) — 5434
+      # no host evita o conflito; dentro da rede docker o Postgres continua
+      # respondendo na porta padrao 5432 (ver DATABASE_URL do servico api).
+      - "5434:5432"
     volumes:
       - eqrlog_pg_data:/var/lib/postgresql/data
     healthcheck:
