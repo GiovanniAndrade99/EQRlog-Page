@@ -1,3 +1,8 @@
+# Nome fixo do projeto — independe do nome da pasta que contem este arquivo
+# (fica em docker/, nao em backend/), garante que o volume/rede criados antes
+# da reorganizacao das pastas continuem sendo reaproveitados.
+name: eqrlog-backend
+
 services:
   postgres:
     image: postgres:16-alpine
@@ -14,8 +19,10 @@ services:
     command: ["postgres", "-c", "max_connections=200", "-c", "shared_buffers=256MB"]
     ports:
       # 5432 ja esta ocupado por outro projeto local (leadpulse-db) — 5434
-      # no host evita o conflito; dentro da rede docker o Postgres continua
-      # respondendo na porta padrao 5432 (ver DATABASE_URL do servico api).
+      # no host evita o conflito. Isso so afeta acesso de fora (psql, Prisma
+      # rodando no host); dentro da rede docker o Postgres responde na porta
+      # padrao 5432, entao o DATABASE_URL de um container "api" futuro usaria
+      # postgres:5432 normalmente.
       - "5434:5432"
     volumes:
       - eqrlog_pg_data:/var/lib/postgresql/data
@@ -24,27 +31,6 @@ services:
       interval: 5s
       timeout: 5s
       retries: 10
-
-  api:
-    build:
-      context: .
-      dockerfile: Dockerfile
-    container_name: eqrlog-api
-    restart: unless-stopped
-    env_file:
-      - .env
-    environment:
-      DATABASE_URL: "postgresql://eqrlog:eqrlog@postgres:5432/eqrlog?schema=public&connection_limit=20&pool_timeout=10"
-      # Node so roda bcrypt (hash de senha) em paralelo ate esse numero de
-      # threads — o padrao (4) vira gargalo real numa onda de cadastro, já
-      # que cada hash com custo 12 leva ~250-300ms de CPU. 8 dobra o paralelismo
-      # sem monopolizar uma maquina pequena (ajuste conforme os vCPUs reais).
-      UV_THREADPOOL_SIZE: "8"
-    ports:
-      - "3000:3000"
-    depends_on:
-      postgres:
-        condition: service_healthy
 
 volumes:
   eqrlog_pg_data:

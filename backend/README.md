@@ -86,12 +86,12 @@ cp .env.example .env
 # edite .env: gere segredos fortes para JWT_ACCESS_SECRET e JWT_REFRESH_SECRET
 #   openssl rand -base64 64
 
-docker compose up -d postgres     # sobe só o banco
+docker compose -f ../docker/docker-compose.yml up -d postgres   # sobe só o banco
 npm install
 npx prisma generate
 npx prisma migrate dev --name init
 
-npm run dev                        # http://localhost:3000
+npm run dev                        # http://localhost:3010 (ver PORT no .env)
 ```
 
 Outros comandos úteis:
@@ -103,8 +103,6 @@ npm run build          # compila para dist/
 npm start                # roda dist/server.js (produção)
 npx prisma studio        # navega o banco visualmente
 ```
-
-> Este código foi escrito e revisado nesta máquina sem acesso a Node.js/npm no ambiente de execução do assistente — não foi possível rodar `npm install`, `tsc --noEmit` nem os testes aqui. Rode `npm install && npm run typecheck && npm run test` na sua máquina antes de considerar pronto para produção; se algo não compilar, me avise com o erro que eu corrijo.
 
 ## 8. Endpoints
 
