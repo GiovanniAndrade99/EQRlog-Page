@@ -44,7 +44,7 @@ export function decryptField(stored: string): string {
   if (parts.length !== 3) {
     throw new Error("Valor criptografado em formato invalido");
   }
-  const [ivHex, authTagHex, ciphertextHex] = parts;
+  const [ivHex, authTagHex, ciphertextHex] = parts as [string, string, string];
   const decipher = createDecipheriv(ALGORITHM, getKey(), Buffer.from(ivHex, "hex"));
   decipher.setAuthTag(Buffer.from(authTagHex, "hex"));
   const plaintext = Buffer.concat([decipher.update(Buffer.from(ciphertextHex, "hex")), decipher.final()]);
