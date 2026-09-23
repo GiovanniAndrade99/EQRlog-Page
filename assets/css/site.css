@@ -834,6 +834,7 @@ footer .logo-sub{ color:var(--gold); }
 .footer-col ul{ list-style:none; display:flex; flex-direction:column; gap:10px; }
 .footer-col a{ color:#8fa2b1; font-size:0.88rem; transition:color .2s; }
 .footer-col a:hover{ color:var(--gold); }
+.footer-location{ display:flex; align-items:center; gap:7px; color:#8fa2b1; font-size:0.88rem; }
 .footer-bottom{
   border-top:1px solid var(--navy2); padding:22px 0; display:flex; justify-content:space-between;
   align-items:center; flex-wrap:wrap; gap:12px;
