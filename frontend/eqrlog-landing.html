@@ -47,7 +47,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/site.css">
 </head>
-<body>
+<body class="landing-page">
 
 <header>
   <div class="wrap">
@@ -90,51 +90,6 @@
 
 <section class="hero">
   <div class="hero-bg"></div>
-  <div class="route-layer">
-    <svg class="route-svg" viewBox="0 0 1160 420" preserveAspectRatio="none" aria-hidden="true">
-      <defs>
-        <linearGradient id="routeGrad" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stop-color="#17304a"/>
-          <stop offset="50%" stop-color="#c3a15b"/>
-          <stop offset="100%" stop-color="#e7d6ad"/>
-        </linearGradient>
-      </defs>
-
-      <path id="routePath" class="route-line"
-        d="M -20,330 C 160,330 220,120 420,150 S 720,340 860,190 S 1080,60 1180,90"
-        fill="none" stroke="url(#routeGrad)" stroke-width="2" stroke-dasharray="6 10" opacity="0.6"/>
-
-      <!-- pin de origem -->
-      <circle cx="-20" cy="330" r="3.5" fill="#c3a15b"/>
-      <circle cx="-20" cy="330" r="3.5" fill="none" stroke="#c3a15b" stroke-width="1.5">
-        <animate attributeName="r" values="3.5;20" dur="2.6s" repeatCount="indefinite"/>
-        <animate attributeName="opacity" values="0.7;0" dur="2.6s" repeatCount="indefinite"/>
-      </circle>
-
-      <!-- pin de destino -->
-      <circle cx="1180" cy="90" r="3.5" fill="#e7d6ad"/>
-      <circle cx="1180" cy="90" r="3.5" fill="none" stroke="#e7d6ad" stroke-width="1.5">
-        <animate attributeName="r" values="3.5;20" dur="2.6s" begin="1.3s" repeatCount="indefinite"/>
-        <animate attributeName="opacity" values="0.7;0" dur="2.6s" begin="1.3s" repeatCount="indefinite"/>
-      </circle>
-
-      <!-- rastro luminoso atras do caminhao -->
-      <circle r="5" fill="#c3a15b" opacity="0.7">
-        <animateMotion dur="9s" repeatCount="indefinite">
-          <mpath href="#routePath"/>
-        </animateMotion>
-        <animate attributeName="r" values="5;1;5" dur="9s" repeatCount="indefinite"/>
-      </circle>
-
-      <!-- caminhao percorrendo a rota -->
-      <g>
-        <text x="0" y="0" font-size="24" text-anchor="middle" dominant-baseline="central">🚚</text>
-        <animateMotion dur="9s" repeatCount="indefinite" rotate="0">
-          <mpath href="#routePath"/>
-        </animateMotion>
-      </g>
-    </svg>
-  </div>
   <div class="wrap">
     <div class="hero-grid">
       <div>
@@ -149,23 +104,6 @@
           <div><div class="num"><span data-count="3">0</span></div><div class="lbl">Perfis de acesso</div></div>
           <div><div class="num">15min / 1h</div><div class="lbl">Janelas de alerta SLA</div></div>
           <div><div class="num">USD <span data-count="47">0</span>B+</div><div class="lbl">Mercado BR 2026</div></div>
-        </div>
-      </div>
-
-      <div class="mock">
-        <div class="mock-bar"><span></span><span></span><span></span><div class="t">eqrlog.app / dashboard</div><span class="mock-tag">interface conceito</span></div>
-        <div class="mock-body">
-          <div class="mock-row">
-            <div class="mstat"><div class="k">Viagens ativas</div><div class="v-meter"><span class="v-fill" style="--fill:64%"></span></div></div>
-            <div class="mstat g"><div class="k">Entregues hoje</div><div class="v-meter"><span class="v-fill" style="--fill:82%"></span></div></div>
-            <div class="mstat p"><div class="k">Frota disponível</div><div class="v-meter"><span class="v-fill" style="--fill:45%"></span></div></div>
-          </div>
-          <div class="mlist">
-            <div class="mline"><span>Carga A · Origem → Destino</span><span class="badge b-cyan">EM ROTA</span></div>
-            <div class="mline"><span>Carga B · Alerta de atraso</span><span class="badge b-yellow">WARNING</span></div>
-            <div class="mline"><span>Carga C · Atraso crítico</span><span class="badge b-orange">CRITICAL</span></div>
-            <div class="mline"><span>Carga D · Recebimento confirmado</span><span class="badge b-green">OK</span></div>
-          </div>
         </div>
       </div>
     </div>
