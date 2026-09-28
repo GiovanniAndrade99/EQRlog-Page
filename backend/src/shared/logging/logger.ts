@@ -77,9 +77,4 @@ export const logger = {
   audit(event: string, extra?: Record<string, unknown>) {
     base.info(withContext({ ...extra, audit: true, event }), `audit: ${event}`);
   },
-  child(bindings: Record<string, unknown>) {
-    return base.child(bindings);
-  },
 };
-
-export const pinoInstance = base;

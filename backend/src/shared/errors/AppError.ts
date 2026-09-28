@@ -51,11 +51,3 @@ export class ConflictError extends AppError {
   readonly statusCode = 409;
   readonly code = "CONFLICT";
 }
-
-export class TooManyRequestsError extends AppError {
-  readonly statusCode = 429;
-  readonly code = "TOO_MANY_REQUESTS";
-  constructor(message = "Muitas tentativas. Tente novamente mais tarde.") {
-    super(message);
-  }
-}

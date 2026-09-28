@@ -21,10 +21,6 @@ export class Money {
     return new Money(cents);
   }
 
-  static fromReais(reais: number): Money {
-    return Money.fromCents(Math.round(reais * 100));
-  }
-
   get valueInCents(): number {
     return this.cents;
   }

@@ -26,22 +26,9 @@ export const requestContext = {
     return storage.getStore();
   },
 
-  get requestId(): string | undefined {
-    return storage.getStore()?.requestId;
-  },
-
-  get userId(): string | undefined {
-    return storage.getStore()?.userId;
-  },
-
   /** Associa o usuario autenticado ao contexto corrente (chamado pelo middleware de auth). */
   setUserId(userId: string): void {
     const store = storage.getStore();
     if (store) store.userId = userId;
-  },
-
-  setRoute(route: string): void {
-    const store = storage.getStore();
-    if (store) store.route = route;
   },
 };
