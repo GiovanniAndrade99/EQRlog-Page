@@ -282,9 +282,33 @@ nav{display:flex; align-items:center; justify-content:space-between; padding:14p
   .story-zone-img{ background-attachment:scroll; }
   .story-zone-duo{ opacity:.6; }
   .story-zone::after{ background:rgba(247,248,246,.86); }
+  /* excecao: quando o story-zone envolve a pagina inteira (.story-zone-full
+     — bem mais alto que soh problema->perfis), "scroll" faz o cover
+     calcular o tamanho contra essa altura gigante e a foto vira um recorte
+     quase solido — mantem fixed (sizing contra o viewport) so nesse caso. */
+  .story-zone-full .story-zone-img{ background-attachment:fixed; }
 }
 /* variante usada em carreiras.html — mesma receita, foto diferente do mesmo banco ja aprovado */
 .story-zone-img.alt-photo{ background-image:url('../img/bg-story-zone-alt.webp'); }
+/* frota.html: mesma receita, foto do caminhao futurista/skyline usada no
+   hero da pagina — colorida, sem o grayscale padrao do story-zone. */
+.story-zone-img.frota-photo{
+  background-image:url('../img/bg-frota-hero.png');
+  filter:saturate(0.95) contrast(1.05) brightness(1.02);
+}
+/* .story-zone-full: quando o story-zone comeca no topo da pagina (envolve
+   o hero) em vez de comecar em alguma secao no meio — sem a faixa branca
+   do topo (nao ha nada "acima" pra dissolver) e sem o veu creme, pra foto
+   ficar limpa e o hero ser a continuacao do resto da pagina, sem
+   contraste/divisoria entre eles. */
+.story-zone.story-zone-full .story-zone-bg::before{ display:none; }
+.story-zone.story-zone-full::after{ display:none; }
+/* sem o veu creme, os titulos/textos que ficam direto sobre a foto (fora
+   de cards/mocks, que ja tem superficie propria) precisam de cor clara pra
+   manter contraste — mesmas cores ja usadas no h1/lead do hero. */
+.story-zone-full .eyebrow.on-photo{ color:var(--gold-soft); }
+.story-zone-full h2.on-photo, .story-zone-full h3.on-photo{ color:#f3ede0; }
+.story-zone-full p.on-photo{ color:#c3cdd6; }
 
 /* PROBLEM */
 .problem-layout{ display:grid; grid-template-columns:0.9fr 1.25fr; gap:52px; align-items:center; }
@@ -854,6 +878,20 @@ footer .logo-sub{ color:var(--gold); }
 .reveal{ opacity:0; transform:translateY(26px); transition:opacity .7s ease, transform .7s ease; }
 .reveal.in-view{ opacity:1; transform:translateY(0); }
 
+/* BLUR TEXT — porta em CSS de assets/js/blur-text.js: cada palavra comeca
+   borrada, deslocada e transparente, revelando em cascata quando entra na
+   tela (delay crescente por palavra, via --i + data-delay no JS). */
+[data-blur-text]{ opacity:0; }
+[data-blur-text].blur-text-ready{ opacity:1; }
+.blur-text-word{
+  display:inline-block; white-space:pre;
+  opacity:0; filter:blur(10px);
+  transition:opacity .5s ease, filter .5s ease, transform .5s ease;
+}
+.blur-text-top .blur-text-word{ transform:translateY(-32px); }
+.blur-text-bottom .blur-text-word{ transform:translateY(32px); }
+.blur-text.in-view .blur-text-word{ opacity:1; filter:blur(0); transform:translateY(0); }
+
 @media (max-width:860px){
   .hero-grid{grid-template-columns:1fr;}
   .grid3, .grid2, .market-box{grid-template-columns:1fr;}
@@ -874,22 +912,14 @@ footer .logo-sub{ color:var(--gold); }
   .cta-box{padding:36px 22px;}
 }
 
-/* CARGAS (cargas.html) / FROTA (frota.html) — mesma faixa fotografica do
-   .contact-hero, so trocando a imagem de fundo por pagina. */
+/* CARGAS (cargas.html) — mesma faixa fotografica do .contact-hero, so
+   trocando a imagem de fundo. */
 .page-header.contact-hero.cargas-hero .contact-hero-bg,
 .cargas-hero-bg{
   position:absolute; inset:0; z-index:0;
   background:
     linear-gradient(175deg, rgba(15,28,42,.94) 0%, rgba(15,28,42,.8) 55%, rgba(15,28,42,.95) 100%),
     url('../img/bg-cargas-hero.webp') center 38% / cover no-repeat;
-}
-/* fundo do hero de frota.html trocado por particulas animadas (canvas via
-   assets/js/dot-particles.js) — o navy aqui e so o flash inicial antes do
-   primeiro frame do canvas / fallback se o JS nao rodar. */
-.frota-hero-bg{ position:absolute; inset:0; z-index:0; background:var(--navy); }
-.frota-hero-vignette{
-  position:absolute; inset:0; z-index:0; pointer-events:none;
-  background:linear-gradient(175deg, rgba(15,28,42,.55) 0%, rgba(15,28,42,.25) 55%, rgba(15,28,42,.65) 100%);
 }
 
 /* linha alternada foto + texto (mesma ideia do .about-grid da secao Empresa,
@@ -943,3 +973,34 @@ footer .logo-sub{ color:var(--gold); }
 .fleet-card p{ color:var(--muted); font-size:0.86rem; margin-bottom:12px; }
 .fleet-card .v-meter{ margin-top:4px; }
 .fleet-card .fleet-cap{ display:flex; justify-content:space-between; font-size:0.7rem; color:var(--muted); margin-top:6px; font-family:'Space Mono',monospace; }
+
+/* MAGIC BENTO — extras interativos por cima do border-glow (ver
+   assets/js/magic-bento.js): glow radial interno que acende com a
+   distancia do cursor, particulas douradas no hover, e o ripple do
+   clique. Tilt/magnetismo sao so transform (GSAP), sem CSS proprio. */
+.magic-fill{
+  position:absolute; inset:0; z-index:0; border-radius:inherit; pointer-events:none;
+  background:radial-gradient(220px circle at var(--mb-x,50%) var(--mb-y,50%), rgba(195,161,91,.16), transparent 70%);
+  opacity:var(--mb-glow,0); transition:opacity .3s ease;
+}
+.magic-particle{
+  position:absolute; width:4px; height:4px; border-radius:50%; z-index:5; pointer-events:none;
+  background:var(--gold); box-shadow:0 0 6px rgba(195,161,91,.65);
+}
+.magic-ripple{
+  position:absolute; border-radius:50%; z-index:5; pointer-events:none;
+  background:radial-gradient(circle, rgba(195,161,91,.35) 0%, rgba(195,161,91,.16) 30%, transparent 70%);
+}
+.magic-spotlight{
+  position:fixed; top:0; left:0; width:640px; height:640px; margin:-320px 0 0 -320px;
+  border-radius:50%; z-index:5; opacity:0; pointer-events:none; mix-blend-mode:multiply;
+  background:radial-gradient(circle, rgba(195,161,91,.22) 0%, rgba(195,161,91,.1) 30%, rgba(195,161,91,.04) 50%, transparent 70%);
+}
+
+/* SPECULAR BORDER — traco de luz fino que percorre a borda do card, ligado
+   por um canvas WebGL (ver assets/js/specular-border.js). O canvas sangra
+   20px pra fora do card (mesma receita do componente original) pra o brilho
+   poder vazar um pouco alem da borda; fica acima do border-glow/magic-fill
+   mas abaixo do conteudo real do card. */
+.specular-fx{ position:absolute; inset:-20px; z-index:2; pointer-events:none; }
+.specular-fx canvas{ display:block; width:100%; height:100%; }

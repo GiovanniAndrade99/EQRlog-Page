@@ -77,22 +77,25 @@
   </div>
 </header>
 
+<div class="story-zone story-zone-full">
+<div class="story-zone-bg" aria-hidden="true">
+  <div class="story-zone-img frota-photo"></div>
+  <div class="story-zone-duo"></div>
+</div>
+
 <section class="page-header contact-hero">
-  <div class="frota-hero-bg dot-particle-canvas" aria-hidden="true"
-    data-bg-color="#0f1c2a" data-particle-color="195, 161, 91" data-animation-speed="0.006"></div>
-  <div class="frota-hero-vignette" aria-hidden="true"></div>
   <div class="wrap reveal">
     <div class="eyebrow"><span class="dot"></span> Frota</div>
-    <h1>Cada veículo tem uma capacidade — o sistema confere antes de liberar</h1>
-    <p class="lead">Do VUC urbano ao rodotrem de 74 toneladas: o EqrLog reconhece o tipo de veículo pra validar peso e capacidade antes de despachar a carga — não depois que já deu problema na balança.</p>
+    <h1 data-blur-text data-direction="top" data-delay="120">Cada veículo tem uma capacidade — o sistema confere antes de liberar</h1>
+    <p class="lead" data-blur-text data-direction="top" data-delay="35">Do VUC urbano ao rodotrem de 74 toneladas: o EqrLog reconhece o tipo de veículo pra validar peso e capacidade antes de despachar a carga — não depois que já deu problema na balança.</p>
   </div>
 </section>
 
 <section>
   <div class="wrap reveal">
-    <div class="eyebrow"><span class="dot"></span> Tipos de veículo</div>
-    <h2>Da entrega urbana ao rodotrem de longa distância</h2>
-    <p class="section-sub">Sete categorias cobrem praticamente toda frota rodoviária de carga no Brasil — cada uma com seu limite de peso bruto e seu tipo de operação.</p>
+    <div class="eyebrow on-photo"><span class="dot"></span> Tipos de veículo</div>
+    <h2 class="on-photo">Da entrega urbana ao rodotrem de longa distância</h2>
+    <p class="section-sub on-photo">Sete categorias cobrem praticamente toda frota rodoviária de carga no Brasil — cada uma com seu limite de peso bruto e seu tipo de operação.</p>
 
     <div class="fleet-grid reveal-stagger">
       <div class="fleet-card border-glow-card" data-border-radius="14" data-glow-color="40 55 58" data-colors="#c3a15b,#17304a,#e7d6ad" data-card-bg="#f8f6f1" data-glow-radius="24" data-edge-sensitivity="30" data-cone-spread="25">
@@ -163,9 +166,9 @@
 
 <section>
   <div class="wrap reveal">
-    <div class="eyebrow"><span class="dot"></span> Na estrada</div>
-    <h2>É esse tipo de operação que o sistema foi pensado pra apoiar</h2>
-    <p class="section-sub">Não é a nossa frota — é o retrato de qualquer transportadora rodando no Brasil, o público que o EqrLog quer atender.</p>
+    <div class="eyebrow on-photo"><span class="dot"></span> Na estrada</div>
+    <h2 class="on-photo">É esse tipo de operação que o sistema foi pensado pra apoiar</h2>
+    <p class="section-sub on-photo">Não é a nossa frota — é o retrato de qualquer transportadora rodando no Brasil, o público que o EqrLog quer atender.</p>
 
     <div class="accordion-gallery"
       style="height:460px; --ag-accent:#c3a15b; --ag-overlay:#0f1c2a; --ag-text:#ffffff;"
@@ -237,10 +240,10 @@
   <div class="wrap reveal">
     <div class="feature-row">
       <div class="feature-text">
-        <div class="eyebrow"><span class="dot"></span> Como isso vira produto</div>
-        <h3>Cadastro do veículo, validação de capacidade automática</h3>
-        <p>Ao cadastrar uma viagem, o sistema já sabe o peso bruto total combinado (PBTC) daquela categoria de veículo. Se a carga declarada passa do limite, a liberação é bloqueada antes do caminhão sair do pátio — não depois, na balança da rodovia.</p>
-        <p>É o mesmo princípio de rastreabilidade do resto do EqrLog: a regra fica no sistema, não na memória de quem está de plantão naquele dia.</p>
+        <div class="eyebrow on-photo"><span class="dot"></span> Como isso vira produto</div>
+        <h3 class="on-photo">Cadastro do veículo, validação de capacidade automática</h3>
+        <p class="on-photo">Ao cadastrar uma viagem, o sistema já sabe o peso bruto total combinado (PBTC) daquela categoria de veículo. Se a carga declarada passa do limite, a liberação é bloqueada antes do caminhão sair do pátio — não depois, na balança da rodovia.</p>
+        <p class="on-photo">É o mesmo princípio de rastreabilidade do resto do EqrLog: a regra fica no sistema, não na memória de quem está de plantão naquele dia.</p>
       </div>
       <div class="mock">
         <div class="mock-bar"><span></span><span></span><span></span><div class="t">eqrlog.app / frota</div><span class="mock-tag">interface conceito</span></div>
@@ -270,6 +273,8 @@
     </div>
   </div>
 </section>
+
+</div>
 
 <footer>
   <div class="wrap">
@@ -328,6 +333,9 @@
 <script src="assets/js/site.js"></script>
 <script src="assets/js/accordion-gallery.js"></script>
 <script src="assets/js/border-glow.js"></script>
+<script src="assets/js/magic-bento.js"></script>
 <script src="assets/js/dot-particles.js"></script>
+<script src="assets/js/blur-text.js"></script>
+<script type="module" src="assets/js/specular-border.js"></script>
 </body>
 </html>
