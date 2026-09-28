@@ -51,7 +51,9 @@ Node.js + TypeScript + Express + Prisma + PostgreSQL, seguindo Clean Architectur
 # Backend
 cd backend
 cp .env.example .env   # edite os segredos JWT
-docker compose -f ../docker/docker-compose.yml up -d postgres
+cp ../docker/.env.example ../docker/.env   # gere POSTGRES_PASSWORD com openssl rand -hex 32
+# use a mesma senha no DATABASE_URL do backend/.env
+docker compose --env-file ../docker/.env -f ../docker/docker-compose.yml up -d postgres
 npm install && npx prisma generate && npx prisma migrate dev
 npm run dev             # http://localhost:3010 (ou a PORT definida no .env)
 

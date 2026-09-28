@@ -48,6 +48,5 @@ export const registerRateLimiter = rateLimit({
   limit: env.REGISTER_RATE_LIMIT_MAX,
   standardHeaders: true,
   legacyHeaders: false,
-  skipSuccessfulRequests: true,
   handler: tooManyRequestsHandler,
 });
