@@ -247,6 +247,26 @@ nav{display:flex; align-items:center; justify-content:space-between; padding:14p
 .card h3{font-size:1.05rem; margin-bottom:8px;}
 .card p{color:var(--muted); font-size:0.9rem;}
 
+/* GLARE HOVER — porta CSS do componente GlareHover (react-bits): um brilho
+   diagonal atravessa o card ao passar o mouse, tipo reflexo de luz numa
+   superficie polida. Sem JS — so um ::before com gradiente animado via
+   background-position. Aplicado direto nos cards existentes (A solucao,
+   Para quem e, Onde estamos), sem precisar de wrapper. */
+.glare-hover{ position:relative; overflow:hidden; }
+.glare-hover::before{
+  content:''; position:absolute; inset:0; z-index:2; pointer-events:none;
+  border-radius:inherit;
+  background:linear-gradient(-30deg, rgba(231,214,173,0) 60%, rgba(231,214,173,.55) 70%, rgba(231,214,173,0), rgba(231,214,173,0) 100%);
+  background-size:300% 300%, 100% 100%;
+  background-repeat:no-repeat;
+  background-position:-100% -100%, 0 0;
+  transition:background-position .75s ease;
+}
+.glare-hover:hover::before{ background-position:100% 100%, 0 0; }
+@media (prefers-reduced-motion: reduce){
+  .glare-hover::before{ transition:none; }
+}
+
 /* STORY ZONE — uma unica foto de rodovia, em duotone marinho/dourado, correndo
    como pano de fundo fixo (parallax) por tras de "Problema", "Produto",
    "Galeria", "Como funciona" e "Perfis", ate se dissolver na secao de
