@@ -1,0 +1,36 @@
+# Nome fixo do projeto — independe do nome da pasta que contem este arquivo
+# (fica em docker/, nao em backend/), garante que o volume/rede criados antes
+# da reorganizacao das pastas continuem sendo reaproveitados.
+name: eqrlog-backend
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: eqrlog-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: eqrlog
+      POSTGRES_PASSWORD: eqrlog
+      POSTGRES_DB: eqrlog
+    # max_connections explicito (em vez do padrao da imagem) pra combinar de
+    # proposito com o connection_limit do Prisma no .env — ver comentario lá.
+    # shared_buffers maior ajuda o Postgres a nao ficar preso em disco num
+    # pico de cadastro/login concorrente.
+    command: ["postgres", "-c", "max_connections=200", "-c", "shared_buffers=256MB"]
+    ports:
+      # 5432 ja esta ocupado por outro projeto local (leadpulse-db) — 5434
+      # no host evita o conflito. Isso so afeta acesso de fora (psql, Prisma
+      # rodando no host); dentro da rede docker o Postgres responde na porta
+      # padrao 5432, entao o DATABASE_URL de um container "api" futuro usaria
+      # postgres:5432 normalmente.
+      - "5434:5432"
+    volumes:
+      - eqrlog_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U eqrlog -d eqrlog"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  eqrlog_pg_data:

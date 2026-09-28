@@ -1,0 +1,8 @@
+{
+  "name": "eqrlog-page",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "gsap": "^3.15.0"
+  }
+}
