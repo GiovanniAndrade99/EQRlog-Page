@@ -71,7 +71,7 @@ Via [pino](https://getpino.io/), sempre em JSON em produção (`LOG_FORMAT=json`
 
 - `GET /health/live` — liveness (processo de pé).
 - `GET /health/ready` — readiness (testa conexão com o Postgres).
-- `GET /health/metrics` — métricas Prometheus (`prom-client`): duração de requisições por rota/status, contadores de falha de autenticação, métricas padrão de processo Node (heap, event loop lag, etc).
+- `GET /health/metrics` — exige `Authorization: Bearer <METRICS_TOKEN>` (sem `METRICS_TOKEN` configurado a rota responde 404). Métricas Prometheus (`prom-client`): duração de requisições por rota/status, contadores de falha de autenticação, métricas padrão de processo Node (heap, event loop lag, etc).
 
 ## 6. Módulo de despesas
 
@@ -85,8 +85,11 @@ Pré-requisitos: Node.js 18+, Docker (para o Postgres) — ou um Postgres já ro
 cp .env.example .env
 # edite .env: gere segredos fortes para JWT_ACCESS_SECRET e JWT_REFRESH_SECRET
 #   openssl rand -base64 64
+cp ../docker/.env.example ../docker/.env
+# gere uma senha do Postgres com `openssl rand -hex 32` e coloque-a em
+# ../docker/.env e no DATABASE_URL deste .env (a senha hex nao precisa de URL encoding)
 
-docker compose -f ../docker/docker-compose.yml up -d postgres   # sobe só o banco
+docker compose --env-file ../docker/.env -f ../docker/docker-compose.yml up -d postgres   # sobe só o banco
 npm install
 npx prisma generate
 npx prisma migrate dev --name init

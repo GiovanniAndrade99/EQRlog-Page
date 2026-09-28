@@ -27,6 +27,14 @@ export class UpdateExpenseStatusUseCase {
     const expense = await this.expenseRepository.findById(input.expenseId);
     if (!expense) throw new ExpenseNotFoundError();
 
+    // Segregacao de funcoes: quem pediu a despesa nunca decide o destino dela
+    // (aprovar, rejeitar ou marcar como paga) — nem ADMIN. Sem isso, um gestor
+    // cria uma despesa e aprova/paga ele mesmo, sem nenhum segundo par de olhos.
+    if (expense.requesterId === input.callerId) {
+      logger.audit("expense.self_approval_denied", { expenseId: expense.id, callerId: input.callerId, newStatus: input.newStatus });
+      throw new ForbiddenError("Voce nao pode alterar o status de uma despesa que voce mesmo solicitou");
+    }
+
     expense.transitionTo(input.newStatus, input.callerId);
     await this.expenseRepository.update(expense);
 

@@ -1,6 +1,9 @@
 import "dotenv/config";
 import { z } from "zod";
 
+/** Trata "VAR=" (valor vazio no .env) como ausente, em vez de valor invalido. */
+const emptyAsUndefined = (value: unknown) => (value === "" ? undefined : value);
+
 /**
  * Validacao estrita das variaveis de ambiente na inicializacao.
  * Se algo obrigatorio estiver ausente ou invalido, o processo falha
@@ -24,22 +27,6 @@ const envSchema = z.object({
   COOKIE_SAME_SITE: z.enum(["strict", "lax", "none"]).default("lax"),
   COOKIE_DOMAIN: z.string().optional().default(""),
 
-  // Chave usada por FieldCipher (src/infrastructure/security/FieldCipher.ts)
-  // pra criptografar qualquer campo sensivel que venha a existir no futuro
-  // (ex.: dado de documento, numero de conta). Nenhuma coluna usa isso ainda —
-  // e infraestrutura pronta, nao um campo em uso hoje. 64 chars hex = 32 bytes,
-  // gere com: node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
-  FIELD_ENCRYPTION_KEY: z
-    .string()
-    .regex(/^[0-9a-f]{64}$/i, "FIELD_ENCRYPTION_KEY deve ser uma string hex de 64 caracteres (32 bytes)")
-    .optional(),
-
-  // Limites do middleware de upload (src/interfaces/http/middlewares/upload.middleware.ts).
-  // Nenhuma rota usa isso ainda — infraestrutura pronta pra quando um endpoint
-  // de upload (ex.: nota fiscal) for implementado de verdade.
-  UPLOAD_MAX_FILE_SIZE_MB: z.coerce.number().int().positive().max(50).default(5),
-  UPLOAD_MAX_FILES: z.coerce.number().int().positive().max(10).default(3),
-
   BCRYPT_SALT_ROUNDS: z.coerce.number().int().min(10).max(15).default(12),
   CORS_ORIGINS: z.string().default(""),
   LOGIN_RATE_LIMIT_MAX: z.coerce.number().int().positive().default(8),
@@ -52,7 +39,19 @@ const envSchema = z.object({
   REGISTER_RATE_LIMIT_WINDOW_MINUTES: z.coerce.number().int().positive().default(60),
   GLOBAL_RATE_LIMIT_MAX: z.coerce.number().int().positive().default(300),
   GLOBAL_RATE_LIMIT_WINDOW_MINUTES: z.coerce.number().int().positive().default(15),
-  TRUST_PROXY_HOPS: z.coerce.number().int().min(0).default(1),
+  // Quantos proxies na frente da API sao confiaveis pra ler o IP real do
+  // X-Forwarded-For. Padrao 0 (nao confia): se a API ficar exposta direto e
+  // confiar nesse header, qualquer cliente forja um IP novo por requisicao e
+  // escapa de todo rate limit (inclusive o anti-brute-force do login). Em
+  // producao e obrigatorio declarar — ver superRefine abaixo.
+  TRUST_PROXY_HOPS: z.preprocess(emptyAsUndefined, z.coerce.number().int().min(0).max(10).optional()),
+
+  // Token exigido (Authorization: Bearer ...) pra ler /health/metrics.
+  // Sem ele, a rota de metricas fica desligada (404).
+  METRICS_TOKEN: z.preprocess(
+    emptyAsUndefined,
+    z.string().min(32, "METRICS_TOKEN deve ter pelo menos 32 caracteres").optional(),
+  ),
 
   LOG_LEVEL: z.enum(["fatal", "error", "warn", "info", "debug", "trace", "silent"]).default("info"),
   LOG_FORMAT: z.enum(["json", "pretty"]).default("json"),
@@ -68,6 +67,17 @@ const envSchema = z.object({
       code: z.ZodIssueCode.custom,
       path: ["COOKIE_SAME_SITE"],
       message: 'Em producao, COOKIE_SAME_SITE deve ser "strict" (esta como "' + data.COOKIE_SAME_SITE + '")',
+    });
+  }
+  // Errar pra qualquer lado em producao e ruim: confiar em hops demais abre
+  // bypass de rate limit; confiar de menos (atras de um proxy) faz todo
+  // cliente "ter" o IP do proxy e um rate limit derrubar todo mundo junto.
+  // Por isso nao existe default silencioso aqui — quem faz o deploy decide.
+  if (data.NODE_ENV === "production" && data.TRUST_PROXY_HOPS === undefined) {
+    ctx.addIssue({
+      code: z.ZodIssueCode.custom,
+      path: ["TRUST_PROXY_HOPS"],
+      message: "Em producao, TRUST_PROXY_HOPS deve ser definido explicitamente (0 = API exposta direto, 1 = atras de um proxy/load balancer, etc.)",
     });
   }
 });
@@ -92,7 +102,7 @@ export const env = {
   ...rawEnv,
   isProduction: rawEnv.NODE_ENV === "production",
   isDevelopment: rawEnv.NODE_ENV === "development",
-  isTest: rawEnv.NODE_ENV === "test",
+  trustProxyHops: rawEnv.TRUST_PROXY_HOPS ?? 0,
   corsOrigins: rawEnv.CORS_ORIGINS.split(",").map((o) => o.trim()).filter(Boolean),
 };
 

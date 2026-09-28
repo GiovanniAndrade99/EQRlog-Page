@@ -19,7 +19,7 @@ export function createApp(container: Container): Express {
   // Numero de "hops" de proxy confiaveis para que req.ip / X-Forwarded-For
   // sejam interpretados corretamente atras de um load balancer/reverse proxy
   // (essencial para o rate limiter e para logs de auditoria funcionarem certo).
-  app.set("trust proxy", env.TRUST_PROXY_HOPS);
+  app.set("trust proxy", env.trustProxyHops);
   app.disable("x-powered-by");
 
   // --- requestId + logging: PRIMEIRO de tudo, para que absolutamente

@@ -30,8 +30,9 @@ export class UserNotFoundError extends NotFoundError {
 
 export class InvalidCredentialsError extends UnauthorizedError {
   constructor() {
-    // Mesma mensagem tanto para "usuario nao existe" quanto para "senha errada".
-    super("E-mail ou senha invalidos");
+    // Mesma mensagem para "usuario nao existe", "senha errada" e "conta
+    // bloqueada" — nenhuma resposta do login pode revelar qual dos tres foi.
+    super("E-mail ou senha invalidos. Apos muitas tentativas erradas, o acesso fica bloqueado por alguns minutos.");
   }
 }
 

@@ -58,7 +58,15 @@ export class RefreshTokenUseCase {
     const newRefreshHash = this.tokenService.hashRefreshToken(newRefreshValue);
     const expiresAt = new Date(Date.now() + this.refreshTokenTtlMs);
 
-    await this.refreshTokenRepository.revoke(tokenHash, newRefreshHash);
+    // A checagem de revokedAt la em cima nao basta: duas requisicoes com o
+    // mesmo token podem passar por ela ao mesmo tempo. A revogacao atomica
+    // decide quem "ganha" — so ela emite o novo par de tokens.
+    const rotated = await this.refreshTokenRepository.revoke(tokenHash, newRefreshHash);
+    if (!rotated) {
+      logger.audit("refresh.concurrent_use", { userId: record.userId, ip: input.ip, userAgent: input.userAgent });
+      throw new InvalidRefreshTokenError();
+    }
+
     await this.refreshTokenRepository.create({
       userId: user.id,
       tokenHash: newRefreshHash,

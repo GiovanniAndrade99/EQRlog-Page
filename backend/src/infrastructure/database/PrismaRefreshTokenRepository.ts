@@ -12,11 +12,14 @@ export class PrismaRefreshTokenRepository implements IRefreshTokenRepository {
     return this.prisma.refreshToken.findUnique({ where: { tokenHash } });
   }
 
-  async revoke(tokenHash: string, replacedByTokenHash?: string): Promise<void> {
-    await this.prisma.refreshToken.update({
-      where: { tokenHash },
+  async revoke(tokenHash: string, replacedByTokenHash?: string): Promise<boolean> {
+    // updateMany com revokedAt: null vira um unico UPDATE ... WHERE no Postgres:
+    // o banco garante que so uma requisicao concorrente altera a linha.
+    const { count } = await this.prisma.refreshToken.updateMany({
+      where: { tokenHash, revokedAt: null },
       data: { revokedAt: new Date(), replacedByTokenHash: replacedByTokenHash ?? null },
     });
+    return count === 1;
   }
 
   async revokeAllForUser(userId: string): Promise<void> {

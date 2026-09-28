@@ -54,15 +54,30 @@ export class LoginUseCase {
       throw new InvalidCredentialsError();
     }
 
-    user.assertCanAuthenticate();
-
+    // A senha e SEMPRE conferida (mesmo com a conta bloqueada), pra o tempo de
+    // resposta nao denunciar o estado da conta.
     const passwordMatches = await this.hasher.compare(input.password, user.passwordHash);
+
+    // Conta bloqueada responde EXATAMENTE como senha errada — com ou sem a
+    // senha certa. Uma mensagem "conta bloqueada" confirmaria que o e-mail
+    // existe; e mostra-la so pra senha certa viraria um oraculo pro atacante
+    // saber que acertou. Tentativas durante o bloqueio nao contam como falha
+    // (senao o atacante estenderia o bloqueio indefinidamente).
+    if (user.isLocked()) {
+      logger.audit("login.failed", { reason: "account_locked", userId: user.id, ip: input.ip });
+      throw new InvalidCredentialsError();
+    }
+
     if (!passwordMatches) {
       user.registerFailedLogin();
       await this.userRepository.update(user);
-      logger.audit("login.failed", { reason: "bad_password", userId: user.id, ip: input.ip, failedAttempts: user.failedLoginAttempts });
+      logger.audit("login.failed", { reason: "bad_password", userId: user.id, ip: input.ip, failedAttempts: user.failedLoginAttempts, locked: user.isLocked() });
       throw new InvalidCredentialsError();
     }
+
+    // So chega aqui quem acertou a senha: dizer "conta desativada" nao ajuda
+    // quem esta tentando descobrir quais e-mails existem.
+    user.assertCanAuthenticate();
 
     user.registerSuccessfulLogin();
     await this.userRepository.update(user);

@@ -11,13 +11,29 @@ export interface UserProps {
   role: Role;
   isActive: boolean;
   failedLoginAttempts: number;
+  /** Inicio da janela em que failedLoginAttempts esta sendo contado (null = sem falhas recentes). */
+  failedLoginWindowStart: Date | null;
   lockedUntil: Date | null;
   lastLoginAt: Date | null;
   createdAt: Date;
   updatedAt: Date;
 }
 
-const MAX_FAILED_ATTEMPTS = 5;
+/**
+ * Bloqueio de conta por forca bruta: MAX_FAILED_ATTEMPTS falhas dentro de
+ * uma janela de FAILURE_WINDOW_MINUTES bloqueiam a conta por
+ * LOCK_DURATION_MINUTES.
+ *
+ * O limite e alto de proposito: o bloqueio por conta e a rede de seguranca
+ * contra ataque DISTRIBUIDO (muitos IPs). Contra um IP so quem segura e o
+ * rate limit por IP (LOGIN_RATE_LIMIT_MAX, padrao 8 a cada 15 min). Se o
+ * limite aqui fosse menor que o que um IP consegue tentar numa janela, um
+ * atacante sozinho travaria a conta de qualquer pessoa so sabendo o e-mail.
+ * Por isso MAX_FAILED_ATTEMPTS precisa ficar acima de 2x LOGIN_RATE_LIMIT_MAX
+ * (duas janelas de rate limit desalinhadas cabem numa janela daqui).
+ */
+const MAX_FAILED_ATTEMPTS = 20;
+const FAILURE_WINDOW_MINUTES = 15;
 const LOCK_DURATION_MINUTES = 15;
 
 /**
@@ -32,8 +48,8 @@ export class User {
     this.props = props;
   }
 
-  static create(props: Omit<UserProps, "failedLoginAttempts" | "lockedUntil" | "lastLoginAt">): User {
-    return new User({ ...props, failedLoginAttempts: 0, lockedUntil: null, lastLoginAt: null });
+  static create(props: Omit<UserProps, "failedLoginAttempts" | "failedLoginWindowStart" | "lockedUntil" | "lastLoginAt">): User {
+    return new User({ ...props, failedLoginAttempts: 0, failedLoginWindowStart: null, lockedUntil: null, lastLoginAt: null });
   }
 
   static reconstitute(props: UserProps): User {
@@ -63,20 +79,29 @@ export class User {
   }
 
   registerFailedLogin(now: Date = new Date()): void {
+    // falhas antigas (fora da janela) nao contam mais — sem isso, erros
+    // espalhados ao longo de dias acabariam bloqueando a conta.
+    const windowStart = this.props.failedLoginWindowStart;
+    if (!windowStart || now.getTime() - windowStart.getTime() >= FAILURE_WINDOW_MINUTES * 60_000) {
+      this.props.failedLoginAttempts = 0;
+      this.props.failedLoginWindowStart = now;
+    }
+
     this.props.failedLoginAttempts += 1;
     if (this.props.failedLoginAttempts >= MAX_FAILED_ATTEMPTS) {
       this.props.lockedUntil = new Date(now.getTime() + LOCK_DURATION_MINUTES * 60_000);
+      // zera ao bloquear: quando o bloqueio expirar a conta volta "limpa",
+      // em vez de um unico erro seguinte bloquear de novo na hora.
+      this.props.failedLoginAttempts = 0;
+      this.props.failedLoginWindowStart = null;
     }
   }
 
   registerSuccessfulLogin(now: Date = new Date()): void {
     this.props.failedLoginAttempts = 0;
+    this.props.failedLoginWindowStart = null;
     this.props.lockedUntil = null;
     this.props.lastLoginAt = now;
-  }
-
-  hasAnyRole(...roles: Role[]): boolean {
-    return roles.includes(this.props.role);
   }
 
   toPersistence(): UserProps {
