@@ -91,8 +91,8 @@
   <div class="contact-hero-bg" aria-hidden="true"></div>
   <div class="wrap reveal">
     <div class="eyebrow"><span class="dot"></span> Fale com a gente</div>
-    <h1>Sócios, investidores e gente com dúvidas — a conversa começa aqui</h1>
-    <p class="lead">Escolha abaixo o motivo do seu contato. A mensagem já sai formatada, pronta pra revisar e enviar pro nosso e-mail — sem formulário indo pra lugar nenhum sem você conferir antes.</p>
+    <h1 data-scramble-text data-duration="1000">Sócios, investidores e gente com dúvidas — a conversa começa aqui</h1>
+    <p class="lead" data-scramble-text data-duration="1400">Escolha abaixo o motivo do seu contato. A mensagem já sai formatada, pronta pra revisar e enviar pro nosso e-mail — sem formulário indo pra lugar nenhum sem você conferir antes.</p>
   </div>
 </section>
 
@@ -151,6 +151,36 @@
 
         <!-- ---- Duvidas ---- -->
         <form class="contact-panel" id="painel-duvidas" data-subject="EqrLog — Dúvida sobre o produto" novalidate>
+          <div class="faq-block">
+            <h3 class="faq-title">Antes de escrever, veja se a resposta já está aqui</h3>
+            <div class="faq-list">
+              <details class="faq-item">
+                <summary>O EqrLog já está em operação com clientes?</summary>
+                <p>Ainda não. É um protótipo funcional em pré-operação: a autenticação e a gestão de despesas já estão implementadas e testadas, mas ainda não há cliente rodando em produção. Isso está detalhado na seção <a href="eqrlog-landing.html#estagio">Onde estamos</a>.</p>
+              </details>
+              <details class="faq-item">
+                <summary>Quanto custa usar o EqrLog?</summary>
+                <p>Ainda não temos um preço fechado — o produto está em fase de validação com o primeiro cliente-piloto antes de definir planos e valores. Se quiser conversar sobre isso, use a aba <a href="#painel-parceria" data-panel="painel-parceria">Parceria &amp; investimento</a>.</p>
+              </details>
+              <details class="faq-item">
+                <summary>Quais tipos de carga o sistema já cobre?</summary>
+                <p>Fracionada (LTL), lotação (FTL) e granel/indivisível são as três categorias centrais do desenho atual. Carga seca, refrigerada e perigosa também têm regra própria mapeada. Detalhes em <a href="cargas.html">Tipos de carga</a>.</p>
+              </details>
+              <details class="faq-item">
+                <summary>O motorista usa o EqrLog pelo celular?</summary>
+                <p>Sim — o app do motorista (checklist de saída, ponto de partida, ETA via Google Maps e registro de ocorrências) é desenhado mobile-first, pensado pra uso na estrada, não só pro dashboard do escritório.</p>
+              </details>
+              <details class="faq-item">
+                <summary>Como fica a segurança dos dados?</summary>
+                <p>Autenticação JWT com controle de acesso por papel (ADMIN/MANAGER/USER), rotação de refresh token, bloqueio de conta e senha sempre com bcrypt — nunca em texto puro no banco. Isso já está implementado, não é promessa de roadmap.</p>
+              </details>
+              <details class="faq-item">
+                <summary>Não achei minha resposta — e agora?</summary>
+                <p>Escreva pra gente pelo formulário logo abaixo, ou direto pra <a href="mailto:giovanniaa052@gmail.com">giovanniaa052@gmail.com</a>. A mensagem já sai formatada com o motivo do contato.</p>
+              </details>
+            </div>
+          </div>
+
           <div class="field-row">
             <div class="field">
               <label for="d-nome">Nome</label>
@@ -211,8 +241,8 @@
         </div>
         <p>Plataforma de gestão e rastreamento de cargas para transportadoras. Documento de apresentação — dados de produto sujeitos a evolução.</p>
         <div class="footer-social">
-          <a href="mailto:giovanniaa052@gmail.com" title="E-mail">✉</a>
-          <a href="carreiras.html" title="Carreiras">💼</a>
+          <a href="mailto:giovanniaa052@gmail.com" title="E-mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></a>
+          <a href="carreiras.html" title="Carreiras"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7.5" width="18" height="12" rx="1.6"/><path d="M8.5 7.5V6a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v1.5"/><path d="M3 13h18"/></svg></a>
           <a href="eqrlog-landing.html#produto" title="Produto">◆</a>
         </div>
       </div>
@@ -239,7 +269,7 @@
       <div class="footer-col">
         <h4>Contato</h4>
         <ul>
-          <li class="footer-location"><span aria-hidden="true">📍</span> Ribeirão Preto — SP, Brasil</li>
+          <li class="footer-location"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-7.2 7-12.2a7 7 0 1 0-14 0C5 13.8 12 21 12 21z"/><circle cx="12" cy="9" r="2.3"/></svg></span> Ribeirão Preto — SP, Brasil</li>
           <li><a href="mailto:giovanniaa052@gmail.com">giovanniaa052@gmail.com</a></li>
           <li><a href="#painel-parceria">Falar sobre investimento</a></li>
           <li><a href="#painel-duvidas">Tirar uma dúvida</a></li>
@@ -257,6 +287,7 @@
 </footer>
 
 <script src="assets/js/site.js"></script>
+<script src="assets/js/scramble-text.js"></script>
 <script src="assets/js/cookie-consent.js"></script>
 </body>
 </html>
