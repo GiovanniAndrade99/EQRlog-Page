@@ -159,7 +159,7 @@ nav{display:flex; align-items:center; justify-content:space-between; padding:14p
 .hero .wrap{width:100%;}
 .hero-bg{
   position:absolute; inset:0; z-index:0; will-change:transform;
-  background:linear-gradient(90deg,rgba(7,19,31,.86) 0%,rgba(7,19,31,.66) 35%,rgba(7,19,31,.12) 76%),linear-gradient(180deg,rgba(7,19,31,.12),rgba(7,19,31,.28)),url('../img/bg-hero-road.png') center center / cover no-repeat;
+  background:linear-gradient(90deg,rgba(7,19,31,.86) 0%,rgba(7,19,31,.66) 35%,rgba(7,19,31,.12) 76%),linear-gradient(180deg,rgba(7,19,31,.12),rgba(7,19,31,.28)),url('../img/bg-home-truck.png') center center / cover no-repeat;
   background-attachment:fixed;
 }
 .hero-grid{display:grid; grid-template-columns:minmax(0,1fr); max-width:680px; margin-right:auto; gap:56px; align-items:center; position:relative; z-index:2;}
@@ -224,10 +224,18 @@ nav{display:flex; align-items:center; justify-content:space-between; padding:14p
 .card.c-green{border-left:2px solid var(--green);}
 .card .ic{
   width:42px; height:42px; border-radius:10px; display:flex; align-items:center; justify-content:center;
-  background:var(--cream2); border:1px solid var(--line); margin-bottom:16px; font-size:1.1rem;
+  background:var(--cream2); border:1px solid var(--line); margin-bottom:16px; color:var(--gold-ink);
   transition:transform .3s ease;
 }
+.card .ic svg{ width:22px; height:22px; }
 .card:hover .ic{ transform:scale(1.1) rotate(-4deg); }
+.card.c-cyan .ic{ color:var(--cyan); }
+.card.c-purple .ic{ color:var(--purple); }
+.card.c-green .ic{ color:var(--green); }
+
+/* icone de linha inline ao lado de texto (titulos curtos, avisos) — mesma
+   familia visual dos icones em .ic, so que sem a caixa ao redor */
+.inline-ic{ width:1.15em; height:1.15em; vertical-align:-0.2em; margin-right:6px; flex-shrink:0; display:inline-block; }
 .card h3{font-size:1.05rem; margin-bottom:8px;}
 .card p{color:var(--muted); font-size:0.9rem;}
 
@@ -249,6 +257,43 @@ nav{display:flex; align-items:center; justify-content:space-between; padding:14p
 .glare-hover:hover::before{ background-position:100% 100%, 0 0; }
 @media (prefers-reduced-motion: reduce){
   .glare-hover::before{ transition:none; }
+}
+
+/* CARD SPIN BORDER — porta do card do Uiverse (bhaveshxrawat): uma barra de
+   gradiente maior que o card gira atras dele; um preenchimento solido por
+   cima (::after) esconde tudo menos um fio de luz na borda. Usado nos cards
+   de "A solucao" no lugar do glare-hover (mesmo slot ::before, efeitos
+   diferentes nao dividem elemento). Gradiente e fundo trocados pro dourado/
+   navy da marca — o original usa azul/magenta neon e fundo #07182E generico. */
+.card-spin-border{ position:relative; overflow:hidden; background:var(--navy); border:none; }
+.card-spin-border.c-cyan, .card-spin-border.c-purple, .card-spin-border.c-green{ border-left:0; }
+.card-spin-border::before{
+  content:''; position:absolute; top:50%; left:50%; z-index:0;
+  width:55%; height:160%;
+  background-image:var(--gold-foil);
+  animation:cardSpinBorder 4s linear infinite;
+}
+.card-spin-border::after{
+  content:''; position:absolute; inset:2px; z-index:1;
+  background:var(--navy); border-radius:12px;
+}
+.card-spin-border .ic, .card-spin-border h3, .card-spin-border h4, .card-spin-border p{ position:relative; z-index:2; }
+.card-spin-border .ic{ background:rgba(255,255,255,.1); border-color:rgba(231,214,173,.35); color:var(--gold-soft); }
+/* .c-purple/.c-green usam navy2/green "de dia" — em cima do navy escuro do
+   card viram quase invisiveis, entao clareiam so aqui, mantendo a distincao
+   de cor entre os cards que tem variante (sem variante, fica no gold-soft
+   padrao acima — caso do .cargo-card em cargas.html). */
+.card-spin-border.c-cyan .ic{ color:var(--gold-soft); }
+.card-spin-border.c-purple .ic{ color:#a9c4e6; }
+.card-spin-border.c-green .ic{ color:#7fe3ab; }
+.card-spin-border h3, .card-spin-border h4{ color:#fff; }
+.card-spin-border p{ color:#c3cdd6; }
+@keyframes cardSpinBorder{
+  from{ transform:translate(-50%,-50%) rotate(0deg); }
+  to{ transform:translate(-50%,-50%) rotate(360deg); }
+}
+@media (prefers-reduced-motion: reduce){
+  .card-spin-border::before{ animation:none; }
 }
 
 /* STORY ZONE — uma unica foto de rodovia, em duotone marinho/dourado, correndo
@@ -307,9 +352,41 @@ nav{display:flex; align-items:center; justify-content:space-between; padding:14p
 /* PROBLEM */
 .problem-layout{ display:grid; grid-template-columns:0.9fr 1.25fr; gap:52px; align-items:center; }
 .problem-list{display:flex; flex-direction:column; gap:14px;}
-.prow{display:flex; gap:14px; align-items:flex-start; padding:16px; background:var(--bg2); border:1px solid var(--line); border-left:2px solid var(--red); border-radius:10px; transition:transform .2s ease, box-shadow .2s ease;}
+.prow{
+  position:relative; overflow:hidden;
+  display:flex; gap:14px; align-items:flex-start; padding:16px; background:var(--bg2);
+  border:1px solid var(--line); border-left:2px solid var(--red); border-radius:10px;
+  transition:transform .2s ease, box-shadow .2s ease;
+}
 .prow:hover{ transform:translateX(4px); box-shadow:0 8px 20px rgba(15,28,42,.08); }
+.prow .x, .prow-text{ position:relative; z-index:3; }
 .prow .x{color:var(--red); font-family:'Space Mono',monospace; font-weight:700;}
+
+/* PROW BLOB — porta do card "blob" do Uiverse (dylanharriscameron): uma
+   mancha vermelha borrada derivando por tras de um vidro fosco, ao inves do
+   card quadrado fixo original — aqui redimensionada pra caber numa linha
+   larga e baixa (o problema real: frases de 80-100 caracteres, nao um
+   titulo curto centralizado). left/top usam % do proprio .prow (nao do
+   tamanho fixo do blob), pra funcionar em qualquer largura de tela. */
+.prow-blob{
+  position:absolute; z-index:1; width:130px; height:130px; margin:-65px 0 0 -65px;
+  border-radius:50%; background:var(--red); opacity:.9; filter:blur(20px);
+  animation:prowBlobDrift 7s ease-in-out infinite; pointer-events:none;
+}
+.prow-bg{
+  position:absolute; inset:1px; z-index:2; border-radius:9px;
+  background:rgba(255,255,255,.6); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+  pointer-events:none;
+}
+@keyframes prowBlobDrift{
+  0%, 100%{ left:6%; top:20%; }
+  25%{ left:30%; top:80%; }
+  50%{ left:60%; top:15%; }
+  75%{ left:88%; top:75%; }
+}
+@media (prefers-reduced-motion: reduce){
+  .prow-blob{ animation:none; left:50%; top:50%; }
+}
 
 /* PROBLEM MAP — mockup "screenshot de app" (moldura .mock/.mock-bar,
    pra parecer produto real, nao um desenho solto) hospedando a versao
@@ -319,7 +396,7 @@ nav{display:flex; align-items:center; justify-content:space-between; padding:14p
    tamanho intrinseco do SVG (que ignora width:100% em CSS) pra calcular o
    minimo da coluna, e o mapa acaba mais largo que a coluna reservada —
    cortado pelo overflow:hidden do .problem-map em vez de encolher de verdade. */
-.problem-map-frame{ width:100%; min-width:0; }
+.problem-map-frame{ width:100%; min-width:0; color:var(--ink); }
 .mock-tag{ display:inline-flex; align-items:center; gap:5px; }
 .mock-tag-danger{ color:var(--red); background:rgba(179,38,30,.1); border-color:rgba(179,38,30,.3); animation:badgePulse 1.8s ease-in-out infinite; }
 .problem-map{
@@ -628,6 +705,16 @@ nav{display:flex; align-items:center; justify-content:space-between; padding:14p
 .page-header h1{ font-size:clamp(2rem,4vw,2.7rem); margin-bottom:14px; }
 .page-header p.lead{ color:var(--muted); font-size:1.05rem; max-width:600px; }
 
+/* TEXT BLOCK REVEAL — porta em GSAP puro (sem React) de assets/js/
+   text-block-reveal.js: SplitText quebra o titulo/subtitulo em linhas, cada
+   linha ganha um bloco colorido que entra da esquerda, revela o texto por
+   baixo e sai pela direita (ScrollTrigger dispara uma vez, ao entrar na
+   tela). Sem margin:auto — ao contrario do componente original (pensado pra
+   texto centralizado), aqui o cabecalho e alinhado a esquerda. */
+.tr-line-wrapper{ position:relative; width:fit-content; max-width:100%; display:block; overflow:hidden; box-sizing:border-box; }
+.tr-line{ position:relative; display:block; width:100%; box-sizing:border-box; }
+.tr-block{ position:absolute; top:0; left:0; width:101%; height:101%; pointer-events:none; will-change:transform; z-index:1; }
+
 /* CONTATO — faixa fotografica no cabecalho (classe usada so em contato.html,
    nao mexe no .page-header simples que carreiras.html tambem usa) */
 .page-header.contact-hero{ padding-bottom:108px; overflow:hidden; }
@@ -808,6 +895,32 @@ nav{display:flex; align-items:center; justify-content:space-between; padding:14p
 .field-consent label a{ color:var(--gold-ink); }
 @media (max-width:560px){ .field-row{ grid-template-columns:1fr; } }
 
+/* FAQ — dentro da aba "Tirar duvidas": <details>/<summary> nativos (sem JS,
+   funciona mesmo se algum script falhar em carregar), pra quem tem uma
+   duvida comum resolver ali mesmo antes de preencher o formulario logo
+   abaixo. */
+.faq-block{ margin-bottom:28px; }
+.faq-title{ font-size:0.98rem; margin-bottom:12px; }
+.faq-list{ display:flex; flex-direction:column; gap:8px; }
+.faq-item{
+  border:1px solid var(--line); border-radius:10px; background:var(--bg2);
+  transition:border-color .15s ease;
+}
+.faq-item[open]{ border-color:var(--gold-soft); }
+.faq-item summary{
+  list-style:none; cursor:pointer; padding:13px 40px 13px 16px; position:relative;
+  font-size:0.9rem; font-weight:600; color:var(--ink);
+}
+.faq-item summary::-webkit-details-marker{ display:none; }
+.faq-item summary::after{
+  content:''; position:absolute; top:50%; right:16px; width:9px; height:9px;
+  border-right:1.6px solid var(--gold-ink); border-bottom:1.6px solid var(--gold-ink);
+  transform:translateY(-70%) rotate(45deg); transition:transform .2s ease;
+}
+.faq-item[open] summary::after{ transform:translateY(-30%) rotate(-135deg); }
+.faq-item p{ margin:0 16px 15px; color:var(--muted); font-size:0.86rem; line-height:1.55; }
+.faq-item p a{ color:var(--gold-ink); text-decoration:underline; }
+
 /* PROOF ZONE — fundo continuo da "Oportunidade de mercado" ate o CTA final,
    logo antes do rodape. Dois brilhos suaves em dourado (a mesma logica do
    footer::before, em degrade dourado), pra costurar a segunda metade da
@@ -842,8 +955,9 @@ footer .logo-sub{ color:var(--gold); }
 .footer-social{ display:flex; gap:10px; }
 .footer-social a{
   width:34px; height:34px; border-radius:8px; border:1px solid var(--navy2); display:flex; align-items:center;
-  justify-content:center; color:#8fa2b1; font-size:0.85rem; transition:all .2s;
+  justify-content:center; color:#8fa2b1; transition:all .2s;
 }
+.footer-social a svg{ width:16px; height:16px; }
 .footer-social a:hover{ color:var(--gold); border-color:var(--gold-dark); }
 .footer-col h4{
   font-family:'Space Mono',monospace; font-size:0.72rem; letter-spacing:0.1em; text-transform:uppercase;
@@ -853,6 +967,7 @@ footer .logo-sub{ color:var(--gold); }
 .footer-col a{ color:#8fa2b1; font-size:0.88rem; transition:color .2s; }
 .footer-col a:hover{ color:var(--gold); }
 .footer-location{ display:flex; align-items:center; gap:7px; color:#8fa2b1; font-size:0.88rem; }
+.footer-location svg{ width:14px; height:14px; flex-shrink:0; }
 .footer-bottom{
   border-top:1px solid var(--navy2); padding:22px 0; display:flex; justify-content:space-between;
   align-items:center; flex-wrap:wrap; gap:12px;
@@ -907,13 +1022,6 @@ footer .logo-sub{ color:var(--gold); }
 
 /* CARGAS (cargas.html) — mesma faixa fotografica do .contact-hero, so
    trocando a imagem de fundo. */
-.cargas-hero-bg{
-  position:absolute; inset:0; z-index:0;
-  background:
-    linear-gradient(175deg, rgba(15,28,42,.94) 0%, rgba(15,28,42,.8) 55%, rgba(15,28,42,.95) 100%),
-    url('../img/bg-cargas-hero.webp') center 38% / cover no-repeat;
-}
-
 /* linha alternada foto + texto (mesma ideia do .about-grid da secao Empresa,
    com uma variante .flip pra alternar o lado da foto a cada linha) */
 .feature-row{ display:grid; grid-template-columns:0.95fr 1.05fr; gap:48px; align-items:center; }
@@ -947,6 +1055,12 @@ footer .logo-sub{ color:var(--gold); }
 }
 .cargo-card h4{ font-size:1rem; margin-bottom:6px; }
 .cargo-card p{ color:var(--muted); font-size:0.88rem; }
+/* .cargo-card p/.ic empatam em especificidade com .card-spin-border p/.ic
+   (uma classe cada) e vem depois no arquivo, entao venciam por ordem —
+   texto escuro quase invisivel em cima do card navy. Aqui com as duas
+   classes juntas (maior especificidade), ganha sempre, nao importa a ordem. */
+.cargo-card.card-spin-border p{ color:#c3cdd6; }
+.cargo-card.card-spin-border .ic{ background:rgba(255,255,255,.1); border-color:rgba(231,214,173,.35); color:var(--gold-soft); }
 
 /* ficha de veiculo (frota.html) — icone, nome, capacidade em destaque e uma
    barrinha de escala reaproveitando o .v-meter que o glossario ja usa */
@@ -1047,10 +1161,10 @@ html:has(.landing-page){background:#07131f;}
 body.landing-page{background:transparent; isolation:isolate;}
 body.landing-page::before{
   content:''; position:fixed; inset:0; z-index:-1; pointer-events:none;
-  background:linear-gradient(rgba(7,19,31,.18),rgba(7,19,31,.18)),linear-gradient(90deg,#07131f 0%,#07131f 30%,rgba(7,19,31,.92) 37%,rgba(7,19,31,.42) 47%,rgba(7,19,31,.10) 60%,rgba(7,19,31,.05) 100%),url('../img/bg-hero-road.png') center center / cover no-repeat;
+  background:linear-gradient(rgba(7,19,31,.18),rgba(7,19,31,.18)),linear-gradient(90deg,#07131f 0%,#07131f 30%,rgba(7,19,31,.92) 37%,rgba(7,19,31,.42) 47%,rgba(7,19,31,.10) 60%,rgba(7,19,31,.05) 100%),url('../img/bg-home-truck.png') center center / cover no-repeat;
 }
 .landing-page .hero-bg{display:none;}
-.landing-page .trust{background:rgba(7,19,31,.48); border-color:rgba(255,255,255,.08); color:#c3cdd6;}
+.landing-page .trust{background:transparent; border:0; color:#c3cdd6;}
 .landing-page .trust p{color:inherit;}
 .landing-page section:not(.hero){background:transparent; color:#f3ede0;}
 .landing-page section:not(.hero) h2,.landing-page section:not(.hero) h3{color:#fff;}
@@ -1058,8 +1172,12 @@ body.landing-page::before{
 .landing-page section:not(.hero) .section-sub,.landing-page .about-copy p,.landing-page .value-row p{color:#d0dae2;}
 .landing-page .card,.landing-page .prow,.landing-page .role-card,.landing-page .market-box{color:var(--ink);}
 .landing-page section:not(.hero) .card h3,.landing-page section:not(.hero) .role-card h3,.landing-page section:not(.hero) .market-box h3{color:var(--ink);}
+/* .card-spin-border e sempre escuro (fundo navy fixo, nao muda com o tema
+   da pagina) — precisa vencer a regra escura acima, entao repete a mesma
+   especificidade e vem depois. */
+.landing-page section:not(.hero) .card-spin-border h3{color:#fff;}
 .landing-page .story-zone-bg,.landing-page .story-zone::after{display:none;}
-.landing-page .ticker-section{background:rgba(7,19,31,.30); border-color:rgba(255,255,255,.18);}
+.landing-page section.ticker-section{background:rgba(7,19,31,.72); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); border-color:rgba(255,255,255,.18);}
 .landing-page .ticker-chip{border-color:rgba(255,255,255,.2);}
 .landing-page .ticker-chip .tv{color:var(--gold-soft);}
 .landing-page .ticker-chip .tl{color:#d0dae2;}
@@ -1069,6 +1187,30 @@ body.landing-page::before{
 .landing-page footer{background:var(--navy);}
 @media (max-width:860px){
   body.landing-page::before{
-    background:linear-gradient(rgba(7,19,31,.20),rgba(7,19,31,.20)),linear-gradient(90deg,#07131f 0%,#07131f 30%,rgba(7,19,31,.92) 39%,rgba(7,19,31,.42) 54%,rgba(7,19,31,.08) 100%),url('../img/bg-hero-road.png') 58% center / cover no-repeat;
+    background:linear-gradient(rgba(7,19,31,.20),rgba(7,19,31,.20)),linear-gradient(90deg,#07131f 0%,#07131f 30%,rgba(7,19,31,.92) 39%,rgba(7,19,31,.42) 54%,rgba(7,19,31,.08) 100%),url('../img/bg-home-truck.png') 58% center / cover no-repeat;
+  }
+}
+
+/* CARGAS — mesma receita do .landing-page (foto fixa da primeira dobra ao
+   rodape, nao so atras do header como era antes com .cargas-hero-bg). Essa
+   pagina nao tem uma secao "hero" separada com estilo proprio — o header e
+   so mais um .page-header — entao os overrides valem pra pagina inteira,
+   sem precisar excluir nada com :not(.hero). .cargo-card (card-spin-border)
+   e .cta-box ja sao escuros por conta propria, nao precisam de override. */
+html:has(.cargas-page){background:#07131f;}
+body.cargas-page{background:transparent; isolation:isolate;}
+body.cargas-page::before{
+  content:''; position:fixed; inset:0; z-index:-1; pointer-events:none;
+  background:linear-gradient(rgba(7,19,31,.22),rgba(7,19,31,.22)),linear-gradient(90deg,#07131f 0%,#07131f 26%,rgba(7,19,31,.86) 36%,rgba(7,19,31,.4) 50%,rgba(7,19,31,.08) 68%,rgba(7,19,31,0) 100%),url('../img/bg-cargas-full.webp') center center / cover no-repeat;
+}
+.cargas-page section{background:transparent; color:#f3ede0;}
+.cargas-page h1, .cargas-page h2, .cargas-page h3{color:#fff;}
+.cargas-page .eyebrow{color:var(--gold-soft);}
+.cargas-page .page-header p.lead, .cargas-page .section-sub, .cargas-page .feature-text p{color:#d0dae2;}
+.cargas-page .gphoto{border-color:rgba(255,255,255,.14);}
+.cargas-page .feature-tag{background:rgba(255,255,255,.08); border-color:rgba(231,214,173,.3); color:var(--gold-soft);}
+@media (max-width:860px){
+  body.cargas-page::before{
+    background:linear-gradient(rgba(7,19,31,.26),rgba(7,19,31,.26)),linear-gradient(90deg,#07131f 0%,#07131f 28%,rgba(7,19,31,.88) 40%,rgba(7,19,31,.4) 58%,rgba(7,19,31,.06) 100%),url('../img/bg-cargas-full.webp') 55% center / cover no-repeat;
   }
 }
