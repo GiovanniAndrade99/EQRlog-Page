@@ -126,3 +126,27 @@ GET    /health/live | /health/ready | /health/metrics
 ```
 
 Toda resposta de sucesso tem o formato `{ data, requestId }` (listas incluem `meta: { total, page, pageSize }`); todo erro tem o formato `{ error: { code, message, requestId, details? } }`.
+
+## 9. Validacao e deploy
+
+O workflow `.github/workflows/backend-ci.yml` executa `npm ci`, gera o cliente Prisma e roda `npm run check` em pushes e pull requests que alterem o backend. A suite inclui testes HTTP para autenticacao, permissao de aprovacao, request ID e 404, alem dos testes unitarios de dominio e casos de uso.
+
+### Imagem Docker
+
+O `Dockerfile` produz uma imagem final sem dependencias de desenvolvimento e executa como usuario sem privilegios. O alvo `runtime` e a API; o alvo `migrate` executa as migracoes como tarefa de release. Defina as variaveis exigidas pelo `.env.example` no gerenciador de segredos do ambiente. Em producao, configure no minimo `NODE_ENV=production`, `DATABASE_URL`, segredos JWT fortes e diferentes, `COOKIE_SAME_SITE=strict`, `TRUST_PROXY_HOPS` de acordo com a topologia e `CORS_ORIGINS` com as origens reais.
+
+Exemplo de publicacao em host com Docker e PostgreSQL gerenciado:
+
+```bash
+# Na raiz do repositorio, construir a imagem da API
+docker build -t eqrlog-backend:release ./backend
+
+# Antes de iniciar/atualizar as instancias da API, executar uma vez a migracao
+docker build --target migrate -t eqrlog-backend-migrate ./backend
+docker run --rm --env-file backend/.env.production eqrlog-backend-migrate
+
+# Subir a API; o proxy TLS deve encaminhar para a porta 3000
+docker run -d --name eqrlog-backend --restart unless-stopped --env-file backend/.env.production -p 3000:3000 eqrlog-backend:release
+```
+
+No provedor escolhido, armazene os segredos fora da imagem, habilite TLS, configure o health check para `GET /health/ready` e execute o alvo `migrate` como etapa de release antes de trocar o trafego. Use PostgreSQL gerenciado com backup automatico e teste de restauracao. O comando de exemplo pressupoe que `backend/.env.production` foi provisionado diretamente no host; nao o adicione ao repositorio.
