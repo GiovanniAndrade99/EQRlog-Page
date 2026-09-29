@@ -129,10 +129,10 @@
       <h2>Transportadoras ainda operam no escuro</h2>
       <p class="section-sub">Planilhas, grupos de WhatsApp e ligações para saber onde está a carga. Isso custa tempo, dinheiro e relacionamento com o cliente.</p>
       <div class="problem-list">
-        <div class="prow"><span class="x">✕</span> Sem visibilidade em tempo real de onde está cada caminhão e qual o ETA real.</div>
-        <div class="prow"><span class="x">✕</span> Atrasos só são percebidos depois que o cliente reclama, porque não existe alerta automático.</div>
-        <div class="prow"><span class="x">✕</span> Nota fiscal, checklist de saída e comprovante de entrega ainda em papel ou PDF solto.</div>
-        <div class="prow"><span class="x">✕</span> Nenhum controle cruzado entre capacidade do caminhão e peso da carga antes de despachar.</div>
+        <div class="prow"><span class="prow-blob" aria-hidden="true"></span><span class="prow-bg" aria-hidden="true"></span><span class="x">✕</span><span class="prow-text">Sem visibilidade em tempo real de onde está cada caminhão e qual o ETA real.</span></div>
+        <div class="prow"><span class="prow-blob" aria-hidden="true"></span><span class="prow-bg" aria-hidden="true"></span><span class="x">✕</span><span class="prow-text">Atrasos só são percebidos depois que o cliente reclama, porque não existe alerta automático.</span></div>
+        <div class="prow"><span class="prow-blob" aria-hidden="true"></span><span class="prow-bg" aria-hidden="true"></span><span class="x">✕</span><span class="prow-text">Nota fiscal, checklist de saída e comprovante de entrega ainda em papel ou PDF solto.</span></div>
+        <div class="prow"><span class="prow-blob" aria-hidden="true"></span><span class="prow-bg" aria-hidden="true"></span><span class="x">✕</span><span class="prow-text">Nenhum controle cruzado entre capacidade do caminhão e peso da carga antes de despachar.</span></div>
       </div>
     </div>
 
@@ -290,18 +290,18 @@
     <h2>Uma plataforma, três perfis, um fluxo só</h2>
     <p class="section-sub">EqrLog conecta o time administrativo, o motorista em rota e o destinatário da carga numa única operação digital.</p>
     <div class="grid3 reveal-stagger">
-      <div class="card c-cyan glare-hover">
-        <div class="ic">📊</div>
+      <div class="card c-cyan card-spin-border">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="2.2"/><path d="M8 16v-4M12 16V7.5M16 16v-6.5"/></svg></div>
         <h3>Dashboard de operação</h3>
         <p>Viagens, cargas, frota, motoristas e relatórios num só painel, com alertas automáticos de atraso (WARNING 15min / CRITICAL 1h).</p>
       </div>
-      <div class="card c-purple glare-hover">
-        <div class="ic">🚚</div>
+      <div class="card c-purple card-spin-border">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16V7a1 1 0 0 1 1-1h9v10"/><path d="M13 10.5h4.3L21 14v2.5h-2"/><circle cx="7.5" cy="17.3" r="1.8"/><circle cx="17.3" cy="17.3" r="1.8"/><path d="M9.3 17.3h6.2"/></svg></div>
         <h3>App do motorista</h3>
         <p>Checklist de saída, ponto de partida com cálculo de ETA e custo via Google Maps, e registro de ocorrências em rota, com telas pensadas pra uso no celular.</p>
       </div>
-      <div class="card c-green glare-hover">
-        <div class="ic">✅</div>
+      <div class="card c-green card-spin-border">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.7 2.7L16.5 9"/></svg></div>
         <h3>Confirmação de entrega</h3>
         <p>Destinatário confirma o recebimento com código único, encerrando a viagem com rastro completo, do carregamento à assinatura.</p>
       </div>
@@ -433,7 +433,7 @@
     <p class="section-sub" data-blur-text data-direction="top" data-delay="20">EqrLog já tem autenticação e gestão financeira implementadas e testadas em Clean Architecture. Este é o momento de trazer sócios, o primeiro cliente-piloto e ampliar o produto para o rastreamento completo de cargas.</p>
     <div class="grid2">
       <div class="card glare-hover">
-        <h3 style="margin-bottom:14px;">✅ Já construído</h3>
+        <h3 style="margin-bottom:14px;"><svg class="inline-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.7 2.7L16.5 9"/></svg>Já construído</h3>
         <ul class="checklist">
           <li><span class="c">●</span> Autenticação JWT com controle de acesso por papel, rotação de refresh token e bloqueio de conta</li>
           <li><span class="c">●</span> Gestão de despesas: categorias, fluxo de aprovação (pendente → aprovado/rejeitado → pago), resumo por categoria e status</li>
@@ -442,7 +442,7 @@
         </ul>
       </div>
       <div class="card glare-hover">
-        <h3 style="margin-bottom:14px;">🎯 Próximos passos</h3>
+        <h3 style="margin-bottom:14px;"><svg class="inline-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.8"/><circle cx="12" cy="12" r="1.1" fill="currentColor" stroke="none"/></svg>Próximos passos</h3>
         <ul class="checklist next">
           <li><span class="c">○</span> Módulos de rastreamento de carga — viagens, frota, motoristas, rota via Google Maps, confirmação de entrega</li>
           <li><span class="c">○</span> Piloto com transportadora parceira em operação real</li>
@@ -574,8 +574,8 @@
         </div>
         <p>Plataforma de gestão e rastreamento de cargas para transportadoras. Documento de apresentação, dados de produto sujeitos a evolução.</p>
         <div class="footer-social">
-          <a href="mailto:giovanniaa052@gmail.com" title="E-mail">✉</a>
-          <a href="contato.html" title="Falar com o fundador">💬</a>
+          <a href="mailto:giovanniaa052@gmail.com" title="E-mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></a>
+          <a href="contato.html" title="Falar com o fundador"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 5H4a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h3v4l4.8-4H20a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1z"/></svg></a>
           <a href="#produto" title="Produto">◆</a>
         </div>
       </div>
@@ -604,7 +604,7 @@
       <div class="footer-col">
         <h4>Contato</h4>
         <ul>
-          <li class="footer-location"><span aria-hidden="true">📍</span> Ribeirão Preto — SP, Brasil</li>
+          <li class="footer-location"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-7.2 7-12.2a7 7 0 1 0-14 0C5 13.8 12 21 12 21z"/><circle cx="12" cy="9" r="2.3"/></svg></span> Ribeirão Preto — SP, Brasil</li>
           <li><a href="mailto:giovanniaa052@gmail.com">giovanniaa052@gmail.com</a></li>
           <li><a href="contato.html#painel-parceria">Falar sobre investimento</a></li>
           <li><a href="contato.html#painel-duvidas">Tirar uma dúvida</a></li>
