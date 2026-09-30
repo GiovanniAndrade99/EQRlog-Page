@@ -1,6 +1,5 @@
 import { IExpenseRepository } from "@domain/repositories/IExpenseRepository";
 import { ExpenseNotFoundError } from "@domain/errors/DomainErrors";
-import { ForbiddenError } from "@shared/errors/AppError";
 import { Role } from "@domain/entities/User";
 import { logger } from "@shared/logging/logger";
 
@@ -20,7 +19,9 @@ export class DeleteExpenseUseCase {
     const isOwner = expense.requesterId === input.callerId;
     const isAdmin = input.callerRole === "ADMIN";
     if (!isOwner && !isAdmin) {
-      throw new ForbiddenError("Voce so pode remover as proprias despesas");
+      // 404, nao 403: um 403 confirmaria que o id existe e e de outra pessoa.
+      logger.audit("expense.delete_denied", { expenseId: expense.id, callerId: input.callerId });
+      throw new ExpenseNotFoundError();
     }
 
     // assertEditable garante que despesas ja aprovadas/pagas nao sejam apagadas

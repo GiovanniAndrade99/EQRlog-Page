@@ -75,6 +75,6 @@ export class Container {
       deleteExpenseUseCase,
     );
     this.healthController = new HealthController(prisma);
-    this.authMiddleware = makeAuthMiddleware(tokenService);
+    this.authMiddleware = makeAuthMiddleware(tokenService, userRepository);
   }
 }

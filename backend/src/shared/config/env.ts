@@ -80,6 +80,19 @@ const envSchema = z.object({
       message: "Em producao, TRUST_PROXY_HOPS deve ser definido explicitamente (0 = API exposta direto, 1 = atras de um proxy/load balancer, etc.)",
     });
   }
+
+  // Sem sslmode, o Prisma conecta sem TLS: senha do banco e dados trafegam em
+  // texto puro ate um Postgres gerenciado. Mesma logica do TRUST_PROXY_HOPS:
+  // sem default silencioso — "sslmode=require" (ou verify-full) na nuvem;
+  // "sslmode=disable" so se o banco estiver na mesma rede privada, e escrito
+  // de proposito.
+  if (data.NODE_ENV === "production" && !/[?&]sslmode=/.test(data.DATABASE_URL)) {
+    ctx.addIssue({
+      code: z.ZodIssueCode.custom,
+      path: ["DATABASE_URL"],
+      message: "Em producao, DATABASE_URL deve definir sslmode explicitamente (ex.: sslmode=require para banco gerenciado)",
+    });
+  }
 });
 
 function loadEnv() {
