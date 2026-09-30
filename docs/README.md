@@ -34,8 +34,7 @@ Plataforma de gestão e rastreamento de cargas para transportadoras. Este reposi
 │                                contexto de build do Docker; contem dados pessoais)
 │
 └── docs/
-    ├── README.md               → este arquivo
-    └── RESUMO-PROJETO-E-CONVERSA.md → histórico de decisões do projeto
+    └── README.md               → este arquivo
 ```
 
 Hoje o repositório reúne **duas partes independentes**: o site institucional (material de marketing estático, sem login) e o backend (API/arquitetura técnica usada como prova de conceito). Não há um painel/frontend autenticado publicado neste material de apresentação.

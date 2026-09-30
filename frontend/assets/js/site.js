@@ -400,23 +400,8 @@
     }
   }
 
-  // --------------------------------------------------------------------
-  // Parallax sutil no fundo do hero conforme a pagina rola
-  // --------------------------------------------------------------------
-  var heroBg = document.querySelector('.hero-bg');
-  if(heroBg && !REDUCE_MOTION){
-    var parallaxTicking = false;
-    function updateParallax(){
-      var y = window.scrollY || window.pageYOffset;
-      heroBg.style.transform = 'translateY(' + Math.min(y * 0.15, 60) + 'px)';
-      parallaxTicking = false;
-    }
-    window.addEventListener('scroll', function(){
-      if(!parallaxTicking){ requestAnimationFrame(updateParallax); parallaxTicking = true; }
-    }, { passive: true });
-  }
-  /* .story-zone-img usa background-attachment:fixed (puro CSS) pro parallax
-     por tras de Problema/Produto/Galeria/Como funciona/Perfis — sem JS. */
+  /* .story-zone-img (frota, carreiras, privacidade) usa background-attachment:fixed
+     — parallax em CSS puro, sem JS. */
 
   // --------------------------------------------------------------------
   // Botoes "magneticos": deslocam levemente em direcao ao cursor no hover

@@ -154,14 +154,9 @@ nav{display:flex; align-items:center; justify-content:space-between; padding:14p
 .hero .btn-ghost, .cta-box .btn-ghost, .cookie-consent .btn-ghost, .notfound-hero .btn-ghost{ color:#fff; border-color:rgba(255,255,255,.35); }
 .hero .btn-ghost:hover, .cta-box .btn-ghost:hover, .cookie-consent .btn-ghost:hover, .notfound-hero .btn-ghost:hover{ background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.55); }
 
-/* HERO — fotografico em tela cheia; a mesma foto segue pela primeira faixa (.story-zone-img). */
+/* HERO — so o layout: a foto de fundo vem do body (ver body.landing-page::before). */
 .hero{min-height:calc(100svh - 76px); padding:72px 0 56px; display:flex; align-items:center; position:relative; overflow:hidden;}
 .hero .wrap{width:100%;}
-.hero-bg{
-  position:absolute; inset:0; z-index:0; will-change:transform;
-  background:linear-gradient(90deg,rgba(7,19,31,.86) 0%,rgba(7,19,31,.66) 35%,rgba(7,19,31,.12) 76%),linear-gradient(180deg,rgba(7,19,31,.12),rgba(7,19,31,.28)),url('../img/bg-home-truck.png') center center / cover no-repeat;
-  background-attachment:fixed;
-}
 .hero-grid{display:grid; grid-template-columns:minmax(0,1fr); max-width:680px; margin-right:auto; gap:56px; align-items:center; position:relative; z-index:2;}
 .hero h1{font-size:clamp(2.4rem,5vw,3.6rem); line-height:1.08; margin-bottom:22px; color:#fff;}
 .hero p.lead{color:#c3cdd6; font-size:1.08rem; max-width:520px; margin-bottom:32px;}
@@ -307,7 +302,6 @@ nav{display:flex; align-items:center; justify-content:space-between; padding:14p
 .story-zone-bg{ position:absolute; inset:0; z-index:0; pointer-events:none; overflow:hidden; }
 .story-zone-img{
   position:absolute; inset:0;
-  background-image:url('../img/bg-hero-road.png');
   background-position:center center; background-size:cover; background-repeat:no-repeat; background-attachment:fixed;
 }
 .story-zone-duo{
@@ -1004,7 +998,6 @@ footer .logo-sub{ color:var(--gold); }
 
 @media (max-width:860px){
   .hero{min-height:calc(100svh - 68px); padding:56px 0 44px;}
-  .hero-bg{background-attachment:scroll; background-position:58% center;}
   .grid3, .grid2, .market-box{grid-template-columns:1fr;}
   .nav-toggle{display:flex;}
   nav{flex-wrap:wrap;}
@@ -1163,7 +1156,6 @@ body.landing-page::before{
   content:''; position:fixed; inset:0; z-index:-1; pointer-events:none;
   background:linear-gradient(rgba(7,19,31,.18),rgba(7,19,31,.18)),linear-gradient(90deg,#07131f 0%,#07131f 30%,rgba(7,19,31,.92) 37%,rgba(7,19,31,.42) 47%,rgba(7,19,31,.10) 60%,rgba(7,19,31,.05) 100%),url('../img/bg-home-truck.png') center center / cover no-repeat;
 }
-.landing-page .hero-bg{display:none;}
 .landing-page .trust{background:transparent; border:0; color:#c3cdd6;}
 .landing-page .trust p{color:inherit;}
 .landing-page section:not(.hero){background:transparent; color:#f3ede0;}
@@ -1176,7 +1168,7 @@ body.landing-page::before{
    da pagina) — precisa vencer a regra escura acima, entao repete a mesma
    especificidade e vem depois. */
 .landing-page section:not(.hero) .card-spin-border h3{color:#fff;}
-.landing-page .story-zone-bg,.landing-page .story-zone::after{display:none;}
+.landing-page .story-zone::after{display:none;}
 .landing-page section.ticker-section{background:rgba(7,19,31,.72); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); border-color:rgba(255,255,255,.18);}
 .landing-page .ticker-chip{border-color:rgba(255,255,255,.2);}
 .landing-page .ticker-chip .tv{color:var(--gold-soft);}
