@@ -25,6 +25,24 @@ interface ErrorResponseBody {
 export function errorHandlerMiddleware(err: unknown, req: Request, res: Response, _next: NextFunction): void {
   const requestId = req.requestId;
 
+  // Erros do express.json() (body-parser): JSON malformado ou corpo acima do
+  // limite de 1mb sao culpa do cliente — sem isso caiam no 500 generico
+  // abaixo e poluiam o log/alerta como se fossem falha do servidor.
+  const bodyErrorType = (err as { type?: string } | null)?.type;
+  if (bodyErrorType === "entity.parse.failed" || bodyErrorType === "entity.too.large") {
+    const tooLarge = bodyErrorType === "entity.too.large";
+    const body: ErrorResponseBody = {
+      error: {
+        code: tooLarge ? "PAYLOAD_TOO_LARGE" : "INVALID_JSON",
+        message: tooLarge ? "Corpo da requisicao excede o tamanho permitido" : "Corpo da requisicao nao e um JSON valido",
+        requestId,
+      },
+    };
+    logger.warn("http.body_parse_error", { requestId, type: bodyErrorType });
+    res.status(tooLarge ? 413 : 400).json(body);
+    return;
+  }
+
   if (err instanceof ZodError) {
     const body: ErrorResponseBody = {
       error: {

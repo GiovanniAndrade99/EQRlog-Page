@@ -62,6 +62,26 @@ describe("HTTP routes and access control", () => {
     expect(updateStatus).toHaveBeenCalledOnce();
   });
 
+  it("rejects malformed JSON as a 400 client error, not a 500", async () => {
+    const response = await fetch(`${baseUrl}/api/v1/auth/login`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: '{"email":',
+    });
+    expect(response.status).toBe(400);
+    expect((await response.json()).error.code).toBe("INVALID_JSON");
+  });
+
+  it("rejects bodies above the 1mb limit with 413", async () => {
+    const response = await fetch(`${baseUrl}/api/v1/auth/login`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ email: "a".repeat(1_100_000) }),
+    });
+    expect(response.status).toBe(413);
+    expect((await response.json()).error.code).toBe("PAYLOAD_TOO_LARGE");
+  });
+
   it("returns a request id and a consistent JSON 404 for unknown routes", async () => {
     const response = await fetch(`${baseUrl}/missing`);
     const body = await response.json();
