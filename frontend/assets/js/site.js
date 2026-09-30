@@ -138,16 +138,81 @@
   })();
 
   // --------------------------------------------------------------------
-  // Scroll reveal via IntersectionObserver (.reveal, .step-card) — bidirecional:
-  // entra na tela = aparece, sai da tela (pra cima OU pra baixo) = some de
-  // novo, e reaparece quando o usuario rolar ate ali outra vez.
+  // Scroll reveal em SEQUENCIA via IntersectionObserver (.reveal) —
+  // bidirecional: entra na tela = aparece, sai (pra cima OU pra baixo) = some
+  // de novo e reaparece quando o usuario rolar ate ali outra vez.
+  //
+  // Dentro de cada secao, primeiro entra a ESCRITA (eyebrow, titulo,
+  // subtitulo, paragrafos), uma depois da outra; so depois entram os
+  // CARDS/BLOCOS, tambem um a um. O JS so classifica e numera os filhos
+  // (.seq-text / .seq-card + --seq-i / --seq-j); visual e tempos ficam no CSS
+  // (variaveis --seq-* em :root).
   // --------------------------------------------------------------------
-  var revealEls = document.querySelectorAll('.reveal, .step-card');
+  var SEQ_TEXT = '.eyebrow, h1, h2, h3, h4, p, ul, ol, .stage-badge, .notfound-code, .feature-text, .glossary-term, .section-sub, .lead';
+  // ja tem efeito proprio de texto (blur-text, scramble, wipe): conta na
+  // ordem, mas nao recebe a animacao daqui
+  var SEQ_OWN_EFFECT = '[data-blur-text], [data-scramble-text], [data-text-reveal]';
+  // containers cujos filhos sao os cards (cada filho entra separado)
+  var SEQ_GROUPS = '.reveal-stagger, .grid2, .grid3, .steps-grid, .gallery-grid, .values-list, .fleet-grid, .path-grid, .partners-grid, .investor-thesis, .problem-list';
+  // envoltorios sem visual proprio: desce neles em vez de animar o bloco todo
+  var SEQ_WRAPPERS = '.about-grid, .about-copy, .glossary-hero-copy';
+
+  function seqCollect(root, text, cards){
+    Array.prototype.forEach.call(root.children, function(el){
+      if(el.tagName === 'SCRIPT' || el.tagName === 'STYLE') return;
+      if(el.classList.contains('reveal')) return; // secao aninhada: tem a propria sequencia
+      if(el.matches(SEQ_TEXT)){ text.push(el); return; }
+      if(el.matches(SEQ_GROUPS)){
+        Array.prototype.forEach.call(el.children, function(c){ if(!c.classList.contains('reveal')) cards.push(c); });
+        return;
+      }
+      if((el.tagName === 'DIV' && !el.className) || el.matches(SEQ_WRAPPERS) || el.querySelector('.reveal')){
+        seqCollect(el, text, cards);
+        return;
+      }
+      cards.push(el);
+    });
+  }
+
+  // Devolve a lista de itens animados da secao (ou null se nao achou nada).
+  function seqSetup(root){
+    var text = [], cards = [], items = [];
+    seqCollect(root, text, cards);
+    if(!text.length && !cards.length) return null;
+
+    text.forEach(function(el, i){
+      if(el.matches(SEQ_OWN_EFFECT)) return;
+      el.classList.add('seq-item', 'seq-text');
+      el.style.setProperty('--seq-i', Math.min(i, 5));
+      items.push(el);
+    });
+    cards.forEach(function(el, j){
+      el.classList.add('seq-item', 'seq-card');
+      if(el.classList.contains('step-card')) el.classList.add('seq-blur');
+      // ja tem animation propria (ex.: mapa flutuante): so o fade, sem sobrescreve-la
+      if(getComputedStyle(el).animationName !== 'none') el.classList.add('seq-keepanim');
+      el.style.setProperty('--seq-j', Math.min(j, 6));
+      items.push(el);
+    });
+    root.style.setProperty('--seq-tn', Math.min(text.length, 4));
+    root.style.setProperty('--seq-has-text', text.length ? 1 : 0);
+    root.classList.add('seq-ready');
+    return items;
+  }
+
+  var revealEls = document.querySelectorAll('.reveal');
   if(revealEls.length){
     if('IntersectionObserver' in window){
+      if(!REDUCE_MOTION){
+        revealEls.forEach(function(el){ el._seqItems = seqSetup(el); });
+      }
       var obs = new IntersectionObserver(function(entries){
         entries.forEach(function(entry){
-          entry.target.classList.toggle('in-view', entry.isIntersecting);
+          var on = entry.isIntersecting;
+          entry.target.classList.toggle('in-view', on);
+          if(entry.target._seqItems){
+            entry.target._seqItems.forEach(function(el){ el.classList.toggle('seq-in', on); });
+          }
         });
       }, { threshold: 0.15 });
       revealEls.forEach(function(el){ obs.observe(el); });

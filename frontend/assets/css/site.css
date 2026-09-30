@@ -446,11 +446,9 @@ nav{display:flex; align-items:center; justify-content:space-between; padding:14p
 .step-card{
   grid-column:span 4; background:var(--navy-gold); border-radius:8px; padding:28px 26px;
   box-shadow:0 10px 26px rgba(15,28,42,.28); border-top:1px solid rgba(231,214,173,.5);
-  opacity:0; filter:blur(8px); transform:translateY(34px) scale(.96);
-  transition:opacity .9s cubic-bezier(.2,.7,.2,1), filter .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1), box-shadow .3s ease, transform .3s ease;
+  transition:box-shadow .3s ease, transform .3s ease;
 }
-.step-card.in-view{ opacity:1; filter:blur(0); transform:translateY(0) scale(1); }
-.step-card.in-view:hover{ box-shadow:0 16px 34px rgba(15,28,42,.34); transform:translateY(-3px); }
+.step-card:hover{ box-shadow:0 16px 34px rgba(15,28,42,.34); transform:translateY(-3px); }
 .step-card.step-card-wide{ grid-column:span 8; }
 .step-card.step-card-full{ grid-column:span 12; display:flex; align-items:center; gap:28px; }
 .step-card.step-card-full .sn{ margin-bottom:0; flex-shrink:0; }
@@ -469,13 +467,6 @@ nav{display:flex; align-items:center; justify-content:space-between; padding:14p
 }
 .step-card h4{ font-size:1.05rem; margin-bottom:6px; color:#f3ede0; }
 .step-card p{ color:#a9bacb; font-size:0.9rem; }
-.steps-grid .step-card:nth-child(1){ transition-delay:0s; }
-.steps-grid .step-card:nth-child(2){ transition-delay:.08s; }
-.steps-grid .step-card:nth-child(3){ transition-delay:.16s; }
-.steps-grid .step-card:nth-child(4){ transition-delay:.06s; }
-.steps-grid .step-card:nth-child(5){ transition-delay:.12s; }
-.steps-grid .step-card:nth-child(6){ transition-delay:.18s; }
-.steps-grid .step-card:nth-child(7){ transition-delay:.1s; }
 @media (max-width:860px){
   .steps-grid{ grid-template-columns:1fr; }
   .step-card, .step-card.step-card-wide, .step-card.step-card-full{ grid-column:span 1; }
@@ -591,22 +582,6 @@ nav{display:flex; align-items:center; justify-content:space-between; padding:14p
 .value-row:hover .vnum{ color:var(--gold-dark); }
 .value-row h3{ font-size:1.1rem; margin-bottom:6px; }
 .value-row p{ color:var(--muted); font-size:0.92rem; max-width:600px; }
-.reveal-stagger.in-view .value-row:nth-child(1),
-.reveal-stagger.in-view .card:nth-child(1),
-.reveal-stagger.in-view .role-card:nth-child(1),
-.reveal-stagger.in-view .partner-slot:nth-child(1),
-.reveal-stagger.in-view .gphoto:nth-child(1){ transition-delay:.05s; }
-.reveal-stagger.in-view .value-row:nth-child(2),
-.reveal-stagger.in-view .card:nth-child(2),
-.reveal-stagger.in-view .role-card:nth-child(2),
-.reveal-stagger.in-view .partner-slot:nth-child(2),
-.reveal-stagger.in-view .gphoto:nth-child(2){ transition-delay:.15s; }
-.reveal-stagger.in-view .value-row:nth-child(3),
-.reveal-stagger.in-view .card:nth-child(3),
-.reveal-stagger.in-view .role-card:nth-child(3),
-.reveal-stagger.in-view .partner-slot:nth-child(3),
-.reveal-stagger.in-view .gphoto:nth-child(3){ transition-delay:.25s; }
-.reveal-stagger.in-view .value-row:nth-child(4){ transition-delay:.35s; }
 
 /* SOCIOS & INVESTIDORES — painel escuro full-bleed, quebra o ritmo claro da
    pagina pra sinalizar "isto e a parte serie da conversa". Mesma formula de
@@ -978,9 +953,61 @@ footer .logo-sub{ color:var(--gold); }
   .footer-bottom{ flex-direction:column; align-items:flex-start; }
 }
 
-/* scroll reveal */
+/* SCROLL REVEAL EM SEQUENCIA — cada secao (.reveal) revela primeiro a escrita
+   (eyebrow, titulo, subtitulo...) e, so depois, os cards/blocos, um a um.
+   O site.js classifica os filhos de cada secao e marca com .seq-text ou
+   .seq-card; aqui so ficam o visual e o tempo. Tudo em animation (nao em
+   transition) e com translate/scale individuais, pra nao brigar com o
+   transform/transition do hover dos cards. Quem tem animation propria (ex.:
+   o mapa flutuante) usa .seq-keepanim: so fade de opacidade.
+
+   VELOCIDADE: e so mexer nas variaveis abaixo (maiores = mais devagar). */
+:root{
+  --seq-ease:cubic-bezier(.22,.61,.36,1);
+  --seq-text-dur:1s;     /* quanto cada texto leva pra aparecer */
+  --seq-text-step:.3s;   /* intervalo entre um texto e o proximo */
+  --seq-card-dur:1.15s;  /* quanto cada card leva pra aparecer */
+  --seq-card-step:.22s;  /* intervalo entre um card e o proximo */
+  --seq-gap:.3s;         /* pausa entre o ultimo texto e o primeiro card */
+}
+
+/* a secao em si nao some mais: quem aparece em sequencia sao os filhos */
 .reveal{ opacity:0; transform:translateY(26px); transition:opacity .7s ease, transform .7s ease; }
 .reveal.in-view{ opacity:1; transform:translateY(0); }
+.reveal.seq-ready{ opacity:1; transform:none; transition:none; }
+
+.seq-item{ opacity:0; }
+.seq-item.seq-in{ opacity:1; }
+.seq-item.seq-in:not(.seq-keepanim){ animation-fill-mode:backwards; animation-timing-function:var(--seq-ease); }
+.seq-text.seq-in:not(.seq-keepanim){
+  animation-name:seqText; animation-duration:var(--seq-text-dur);
+  animation-delay:calc(var(--seq-i, 0) * var(--seq-text-step));
+}
+.seq-card.seq-in:not(.seq-keepanim){
+  animation-name:seqCard; animation-duration:var(--seq-card-dur);
+  animation-delay:calc(var(--seq-tn, 0) * var(--seq-text-step) + var(--seq-has-text, 0) * var(--seq-gap) + var(--seq-j, 0) * var(--seq-card-step));
+}
+.seq-card.seq-blur.seq-in:not(.seq-keepanim){ animation-name:seqCardBlur; }
+/* ja tem animation propria (ex.: floatMock): NAO se mexe nela — so o fade de
+   opacidade, por transition (a saida e instantanea). */
+.seq-item.seq-keepanim.seq-in{
+  transition:opacity var(--seq-card-dur) var(--seq-ease) calc(var(--seq-tn, 0) * var(--seq-text-step) + var(--seq-has-text, 0) * var(--seq-gap) + var(--seq-j, 0) * var(--seq-card-step));
+}
+@keyframes seqText{
+  from{ opacity:0; translate:0 22px; filter:blur(6px); }
+  to{ opacity:1; translate:0 0; filter:blur(0); }
+}
+@keyframes seqCard{
+  from{ opacity:0; translate:0 34px; scale:.965; }
+  to{ opacity:1; translate:0 0; scale:1; }
+}
+@keyframes seqCardBlur{
+  from{ opacity:0; translate:0 34px; scale:.96; filter:blur(8px); }
+  to{ opacity:1; translate:0 0; scale:1; filter:blur(0); }
+}
+@media (prefers-reduced-motion: reduce){
+  .seq-item{ opacity:1 !important; animation:none !important; transition:none !important; }
+}
 
 /* BLUR TEXT — porta em CSS de assets/js/blur-text.js: cada palavra comeca
    borrada, deslocada e transparente, revelando em cascata quando entra na
