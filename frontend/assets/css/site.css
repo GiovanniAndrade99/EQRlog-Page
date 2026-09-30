@@ -328,7 +328,7 @@ nav{display:flex; align-items:center; justify-content:space-between; padding:14p
 /* frota.html: mesma receita, foto do caminhao futurista/skyline usada no
    hero da pagina — colorida, sem o grayscale padrao do story-zone. */
 .story-zone-img.frota-photo{
-  background-image:url('../img/bg-frota-hero.png');
+  background-image:url('../img/bg-frota-hero.webp');
   filter:saturate(0.95) contrast(1.05) brightness(1.02);
 }
 /* .story-zone-full: quando o story-zone comeca no topo da pagina (envolve
@@ -1154,7 +1154,7 @@ html:has(.landing-page){background:#07131f;}
 body.landing-page{background:transparent; isolation:isolate;}
 body.landing-page::before{
   content:''; position:fixed; inset:0; z-index:-1; pointer-events:none;
-  background:linear-gradient(rgba(7,19,31,.18),rgba(7,19,31,.18)),linear-gradient(90deg,#07131f 0%,#07131f 30%,rgba(7,19,31,.92) 37%,rgba(7,19,31,.42) 47%,rgba(7,19,31,.10) 60%,rgba(7,19,31,.05) 100%),url('../img/bg-home-truck.png') center center / cover no-repeat;
+  background:linear-gradient(rgba(7,19,31,.18),rgba(7,19,31,.18)),linear-gradient(90deg,#07131f 0%,#07131f 30%,rgba(7,19,31,.92) 37%,rgba(7,19,31,.42) 47%,rgba(7,19,31,.10) 60%,rgba(7,19,31,.05) 100%),url('../img/bg-home-truck.webp') center center / cover no-repeat;
 }
 .landing-page .trust{background:transparent; border:0; color:#c3cdd6;}
 .landing-page .trust p{color:inherit;}
@@ -1179,7 +1179,7 @@ body.landing-page::before{
 .landing-page footer{background:var(--navy);}
 @media (max-width:860px){
   body.landing-page::before{
-    background:linear-gradient(rgba(7,19,31,.20),rgba(7,19,31,.20)),linear-gradient(90deg,#07131f 0%,#07131f 30%,rgba(7,19,31,.92) 39%,rgba(7,19,31,.42) 54%,rgba(7,19,31,.08) 100%),url('../img/bg-home-truck.png') 58% center / cover no-repeat;
+    background:linear-gradient(rgba(7,19,31,.20),rgba(7,19,31,.20)),linear-gradient(90deg,#07131f 0%,#07131f 30%,rgba(7,19,31,.92) 39%,rgba(7,19,31,.42) 54%,rgba(7,19,31,.08) 100%),url('../img/bg-home-truck.webp') 58% center / cover no-repeat;
   }
 }
 
