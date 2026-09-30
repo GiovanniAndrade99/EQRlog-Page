@@ -9,7 +9,3 @@ coverage/
 .DS_Store
 Thumbs.db
 prisma/dev.db
-*.tsbuildinfo
-
-# backups do banco (contem dados pessoais — nunca versionar)
-backups/

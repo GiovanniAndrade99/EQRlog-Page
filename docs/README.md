@@ -28,6 +28,11 @@ Plataforma de gestão e rastreamento de cargas para transportadoras. Este reposi
 ├── docker/
 │   └── docker-compose.yml    → sobe o Postgres local usado pelo backend
 │
+├── .github/workflows/        → CI do backend (typecheck + testes + build a cada push)
+│
+├── backups/                  → dumps do banco (so na sua maquina — ignorado pelo git e fora do
+│                                contexto de build do Docker; contem dados pessoais)
+│
 └── docs/
     ├── README.md               → este arquivo
     └── RESUMO-PROJETO-E-CONVERSA.md → histórico de decisões do projeto
@@ -50,7 +55,7 @@ Node.js + TypeScript + Express + Prisma + PostgreSQL, seguindo Clean Architectur
 ```bash
 # Backend
 cd backend
-cp .env.example .env   # edite os segredos JWT
+cp .env.example .env   # edite os segredos JWT e gere DATA_ENCRYPTION_KEY / BLIND_INDEX_KEY (comandos no proprio .env.example)
 cp ../docker/.env.example ../docker/.env   # gere POSTGRES_PASSWORD com openssl rand -hex 32
 # use a mesma senha no DATABASE_URL do backend/.env
 docker compose --env-file ../docker/.env -f ../docker/docker-compose.yml up -d postgres

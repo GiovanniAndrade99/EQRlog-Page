@@ -13,6 +13,9 @@ coverage/
 prisma/dev.db
 *.db
 
+# Backups do banco (contem dados pessoais — nunca versionar)
+backups/
+
 # Logs
 *.log
 npm-debug.log*
