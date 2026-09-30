@@ -65,6 +65,12 @@
   // Efeito "decrypt" (text scramble) no headline do hero — so existe na home
   // --------------------------------------------------------------------
   var SCRAMBLE_CHARS = '!<>-_\\/[]{}=+*^?#0101';
+  // update() monta HTML (precisa do <span class="dchar">), entao todo
+  // caractere de texto passa por aqui — senao um "<" sorteado vira inicio
+  // de tag e quebra o titulo no meio da animacao.
+  function escapeChar(ch){
+    return ch === '<' ? '&lt;' : ch === '>' ? '&gt;' : ch === '&' ? '&amp;' : ch;
+  }
 
   function TextScramble(el){
     this.el = el;
@@ -98,14 +104,14 @@
       var item = this.queue[i];
       if(this.frame >= item.end){
         complete++;
-        output += item.to;
+        output += escapeChar(item.to);
       } else if(this.frame >= item.start){
         if(!item.char || Math.random() < 0.3){
           item.char = SCRAMBLE_CHARS[Math.floor(Math.random() * SCRAMBLE_CHARS.length)];
         }
-        output += '<span class="dchar">' + item.char + '</span>';
+        output += '<span class="dchar">' + escapeChar(item.char) + '</span>';
       } else {
-        output += item.from;
+        output += escapeChar(item.from);
       }
     }
     this.el.innerHTML = output;
@@ -235,6 +241,23 @@
     });
     return lines.join('\n');
   }
+
+  // Curriculo: o atributo accept so filtra o seletor do sistema (da pra
+  // trocar pra "Todos os arquivos"), entao a extensao e o tamanho sao
+  // conferidos de novo aqui. setCustomValidity faz o checkValidity() do
+  // submit abaixo barrar o envio com a mensagem nativa do navegador.
+  var CV_MAX_BYTES = 5 * 1024 * 1024;
+  var CV_EXTENSIONS = /\.(pdf|docx?)$/i;
+  document.querySelectorAll('input[type="file"][name="cv"]').forEach(function(input){
+    input.addEventListener('change', function(){
+      var file = input.files && input.files[0];
+      var message = '';
+      if(file && !CV_EXTENSIONS.test(file.name)) message = 'Envie o currículo em PDF, DOC ou DOCX.';
+      else if(file && file.size > CV_MAX_BYTES) message = 'O currículo precisa ter no máximo 5 MB.';
+      input.setCustomValidity(message);
+      if(message){ input.reportValidity(); }
+    });
+  });
 
   contactPanels.forEach(function(form){
     form.addEventListener('submit', function(event){
