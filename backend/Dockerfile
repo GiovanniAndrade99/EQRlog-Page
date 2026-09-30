@@ -1,4 +1,8 @@
 FROM node:20-bookworm-slim AS build
+# sem isso, "prisma generate" nao detecta o openssl 3.x do bookworm e cai no
+# default openssl-1.1.x — gera um engine que da "libssl.so.1.1: cannot open
+# shared object file" ao rodar, porque o bookworm so tem openssl 3.
+RUN apt-get update && apt-get install -y --no-install-recommends openssl && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 COPY package*.json ./
 COPY prisma ./prisma
@@ -15,6 +19,8 @@ FROM build AS runtime-deps
 RUN npm prune --omit=dev
 
 FROM node:20-bookworm-slim AS runtime
+# o engine do Prisma carrega libssl em tempo de execucao, nao so no generate
+RUN apt-get update && apt-get install -y --no-install-recommends openssl && rm -rf /var/lib/apt/lists/*
 ENV NODE_ENV=production
 WORKDIR /app
 COPY --from=runtime-deps --chown=node:node /app/node_modules ./node_modules

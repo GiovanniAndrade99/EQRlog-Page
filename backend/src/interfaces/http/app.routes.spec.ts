@@ -9,7 +9,7 @@ import { UnauthorizedError } from "@shared/errors/AppError";
 describe("HTTP routes and access control", () => {
   let server: Server;
   let baseUrl: string;
-  const updateStatus = vi.fn((_req: Request, res: Response) => res.status(200).json({ data: "updated" }));
+  const updateStatus = vi.fn(async (_req: Request, res: Response) => res.status(200).json({ data: "updated" }));
 
   beforeEach(async () => {
     updateStatus.mockClear();
@@ -19,7 +19,7 @@ describe("HTTP routes and access control", () => {
       req.user = { id: "test-user", role, email: "test@example.com" };
       next();
     };
-    const emptyHandler = (_req: Request, res: Response) => res.status(200).json({ data: [] });
+    const emptyHandler = async (_req: Request, res: Response) => res.status(200).json({ data: [] });
     const container = {
       authMiddleware,
       authController: { register: emptyHandler, login: emptyHandler, refresh: emptyHandler, logout: emptyHandler, me: emptyHandler },
