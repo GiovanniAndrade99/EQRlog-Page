@@ -26,6 +26,12 @@ const REDACT_PATHS = [
   "req.headers.cookie",
   "*.headers.authorization",
   "*.headers.cookie",
+  // dado pessoal: cifrado no banco, entao tambem nao pode vazar pelo log.
+  // ("name" fica de fora de proposito: o pino usa "name" pro nome do
+  // servico e erros tem err.name — nome de usuario nao e logado.)
+  "email",
+  "*.email",
+  "*.*.email",
 ];
 
 const base = pino({

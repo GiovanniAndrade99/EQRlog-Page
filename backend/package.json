@@ -19,7 +19,8 @@
     "prisma:deploy": "prisma migrate deploy",
     "prisma:studio": "prisma studio",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "db:encrypt-pii": "tsx src/scripts/encryptUserPii.ts"
   },
   "dependencies": {
     "@prisma/client": "^5.19.1",

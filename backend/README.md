@@ -150,3 +150,32 @@ docker run -d --name eqrlog-backend --restart unless-stopped --env-file backend/
 ```
 
 No provedor escolhido, armazene os segredos fora da imagem, habilite TLS, configure o health check para `GET /health/ready` e execute o alvo `migrate` como etapa de release antes de trocar o trafego. Use PostgreSQL gerenciado com backup automatico e teste de restauracao. O comando de exemplo pressupoe que `backend/.env.production` foi provisionado diretamente no host; nao o adicione ao repositorio.
+
+## 10. Criptografia de dados pessoais e retencao
+
+Nome e e-mail dos usuarios ficam cifrados no banco (AES-256-GCM, com o valor amarrado a linha e a coluna); o login busca pelo `emailHash`, um indice cego HMAC com chave propria. A cifragem acontece so em `PrismaUserRepository` — o resto do codigo trabalha com texto puro em memoria. Isso protege contra dump do banco, backup vazado e acesso direto ao Postgres; nao protege contra quem controla o servidor da API, que precisa da chave pra funcionar.
+
+Variaveis obrigatorias: `DATA_ENCRYPTION_KEY` e `BLIND_INDEX_KEY` (32 bytes em base64, diferentes entre si — ver `.env.example`). **Perder a `DATA_ENCRYPTION_KEY` e perder o nome e o e-mail de todos os usuarios.** Guarde uma copia num cofre de segredos separado do backup do banco.
+
+### Primeiro deploy em um banco que ja tem usuarios
+
+A migracao e dividida em tres etapas, porque cifrar exige a chave, que nao pode estar em SQL versionado:
+
+```bash
+# 0. Backup antes de qualquer coisa
+pg_dump -Fc "$DATABASE_URL" > backup-pre-cifragem.dump
+
+# 1. Cria as colunas cifradas; a etapa 3 vai FALHAR de proposito (trava de seguranca)
+docker run --rm --env-file backend/.env.production eqrlog-backend-migrate
+# 2. Libera a etapa 3 e cifra os usuarios existentes (idempotente)
+docker run --rm --env-file backend/.env.production eqrlog-backend-migrate npx prisma migrate resolve --rolled-back 20260930120100_encrypt_user_pii_drop_plaintext
+docker run --rm --env-file backend/.env.production eqrlog-backend:release node dist/scripts/encryptUserPii.js
+# 3. Remove as colunas em texto puro (so passa se todo usuario ja estiver cifrado)
+docker run --rm --env-file backend/.env.production eqrlog-backend-migrate
+```
+
+Em banco novo, sem usuarios, as tres etapas passam direto no `migrate` normal.
+
+### Retencao de sessoes (LGPD)
+
+Cada sessao guarda IP e navegador. A API apaga as sessoes expiradas ha mais de `SESSION_RETENTION_DAYS` dias (padrao 7) ao subir e a cada 6 horas. Sessoes revogadas que ainda nao expiraram sao mantidas de proposito: sao elas que detectam o reuso de um refresh token roubado.

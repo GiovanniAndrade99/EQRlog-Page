@@ -1,6 +1,7 @@
 import { RequestHandler } from "express";
 import { prisma } from "@infrastructure/database/prismaClient";
 import { PrismaUserRepository } from "@infrastructure/database/PrismaUserRepository";
+import { FieldEncryption } from "@infrastructure/security/FieldEncryption";
 import { PrismaRefreshTokenRepository } from "@infrastructure/database/PrismaRefreshTokenRepository";
 import { PrismaExpenseRepository } from "@infrastructure/database/PrismaExpenseRepository";
 import { BcryptHasher } from "@infrastructure/security/BcryptHasher";
@@ -9,6 +10,7 @@ import { JwtTokenService } from "@infrastructure/security/JwtTokenService";
 import { RegisterUserUseCase } from "@application/use-cases/auth/RegisterUserUseCase";
 import { LoginUseCase } from "@application/use-cases/auth/LoginUseCase";
 import { RefreshTokenUseCase } from "@application/use-cases/auth/RefreshTokenUseCase";
+import { PurgeExpiredSessionsUseCase } from "@application/use-cases/auth/PurgeExpiredSessionsUseCase";
 import { LogoutUseCase } from "@application/use-cases/auth/LogoutUseCase";
 import { GetCurrentUserUseCase } from "@application/use-cases/auth/GetCurrentUserUseCase";
 import { CreateExpenseUseCase } from "@application/use-cases/expenses/CreateExpenseUseCase";
@@ -36,10 +38,12 @@ export class Container {
   readonly expenseController: ExpenseController;
   readonly healthController: HealthController;
   readonly authMiddleware: RequestHandler;
+  readonly purgeExpiredSessions: PurgeExpiredSessionsUseCase;
 
   constructor() {
     // --- infraestrutura ---
-    const userRepository = new PrismaUserRepository(prisma);
+    const fieldEncryption = new FieldEncryption(env.DATA_ENCRYPTION_KEY, env.BLIND_INDEX_KEY);
+    const userRepository = new PrismaUserRepository(prisma, fieldEncryption);
     const refreshTokenRepository = new PrismaRefreshTokenRepository(prisma);
     const expenseRepository = new PrismaExpenseRepository(prisma);
     const hasher = new BcryptHasher(env.BCRYPT_SALT_ROUNDS);
@@ -76,5 +80,6 @@ export class Container {
     );
     this.healthController = new HealthController(prisma);
     this.authMiddleware = makeAuthMiddleware(tokenService, userRepository);
+    this.purgeExpiredSessions = new PurgeExpiredSessionsUseCase(refreshTokenRepository, env.SESSION_RETENTION_DAYS);
   }
 }

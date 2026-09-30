@@ -64,6 +64,12 @@ class InMemoryRefreshTokenRepository implements IRefreshTokenRepository {
   async revokeAllForUser(userId: string) {
     for (const t of this.tokens) if (t.userId === userId && !t.revokedAt) t.revokedAt = new Date();
   }
+
+  async deleteExpiredBefore(cutoff: Date) {
+    const before = this.tokens.length;
+    this.tokens = this.tokens.filter((t) => t.expiresAt >= cutoff);
+    return before - this.tokens.length;
+  }
 }
 
 /** Hasher fake: senha valida e sempre "correct-password". */

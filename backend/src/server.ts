@@ -14,6 +14,17 @@ async function main(): Promise<void> {
     logger.info("server.started", { port: env.PORT, env: env.NODE_ENV });
   });
 
+  // --- retencao de dados: apaga sessoes expiradas (IP/navegador) na
+  // subida e a cada 6h. Idempotente, entao varias instancias rodando ao
+  // mesmo tempo nao atrapalham. Falha aqui so vira log, nunca derruba a API. ---
+  const runPurge = () =>
+    container.purgeExpiredSessions.execute().catch((err) => {
+      logger.error("retention.purge_failed", { message: err instanceof Error ? err.message : String(err) });
+    });
+  void runPurge();
+  const purgeTimer = setInterval(runPurge, 6 * 60 * 60 * 1000);
+  purgeTimer.unref();
+
   // --- desligamento gracioso: para de aceitar novas conexoes, deixa as
   // requisicoes em andamento terminarem, depois fecha o banco. Essencial
   // em deploys (Docker/Kubernetes mandam SIGTERM antes de matar o processo). ---
@@ -21,6 +32,7 @@ async function main(): Promise<void> {
   async function shutdown(signal: string): Promise<void> {
     if (shuttingDown) return;
     shuttingDown = true;
+    clearInterval(purgeTimer);
     logger.info("server.shutting_down", { signal });
 
     server.close(async (err) => {

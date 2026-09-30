@@ -4,6 +4,9 @@ import { z } from "zod";
 /** Trata "VAR=" (valor vazio no .env) como ausente, em vez de valor invalido. */
 const emptyAsUndefined = (value: unknown) => (value === "" ? undefined : value);
 
+const isBase64Key32 = (value: string) =>
+  /^[A-Za-z0-9+/]{43}=$/.test(value) && Buffer.from(value, "base64").length === 32;
+
 /**
  * Validacao estrita das variaveis de ambiente na inicializacao.
  * Se algo obrigatorio estiver ausente ou invalido, o processo falha
@@ -55,7 +58,27 @@ const envSchema = z.object({
 
   LOG_LEVEL: z.enum(["fatal", "error", "warn", "info", "debug", "trace", "silent"]).default("info"),
   LOG_FORMAT: z.enum(["json", "pretty"]).default("json"),
+
+  // Criptografia de dados pessoais (nome/e-mail) na tabela users — ver
+  // infrastructure/security/FieldEncryption.ts. Duas chaves de 32 bytes em
+  // base64, obrigatoriamente diferentes: uma cifra (AES-256-GCM), a outra
+  // so gera o indice cego do e-mail (HMAC-SHA256) pra busca no login.
+  // Perder DATA_ENCRYPTION_KEY = perder nome/e-mail de todos os usuarios.
+  DATA_ENCRYPTION_KEY: z.string().refine((v) => isBase64Key32(v), "DATA_ENCRYPTION_KEY deve ser 32 bytes em base64"),
+  BLIND_INDEX_KEY: z.string().refine((v) => isBase64Key32(v), "BLIND_INDEX_KEY deve ser 32 bytes em base64"),
+
+  // Retencao (LGPD, minimizacao): sessoes com IP/navegador sao apagadas
+  // esse numero de dias depois de expirarem. 0 = apaga assim que expira.
+  SESSION_RETENTION_DAYS: z.coerce.number().int().min(0).max(365).default(7),
 }).superRefine((data, ctx) => {
+  if (data.DATA_ENCRYPTION_KEY === data.BLIND_INDEX_KEY) {
+    ctx.addIssue({
+      code: z.ZodIssueCode.custom,
+      path: ["BLIND_INDEX_KEY"],
+      message: "BLIND_INDEX_KEY deve ser diferente de DATA_ENCRYPTION_KEY (nunca reusar chave entre finalidades)",
+    });
+  }
+
   // Protege o cookie de refresh token contra um erro de configuracao em
   // producao: "lax" ainda deixa o cookie ir em navegacao top-level vinda de
   // outro site (ex.: clicar num link), o que "strict" bloqueia por completo.

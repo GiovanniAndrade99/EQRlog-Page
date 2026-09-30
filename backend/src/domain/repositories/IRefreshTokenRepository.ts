@@ -22,4 +22,10 @@ export interface IRefreshTokenRepository {
   revoke(tokenHash: string, replacedByTokenHash?: string): Promise<boolean>;
   /** Revoga TODAS as sessoes de um usuario — usado ao detectar reuso de refresh token (indicio de roubo). */
   revokeAllForUser(userId: string): Promise<void>;
+  /**
+   * Apaga sessoes (com IP e navegador) que expiraram antes de `cutoff`.
+   * So as EXPIRADAS: revogada-mas-ainda-no-prazo precisa ficar, e ela que
+   * detecta reuso de token roubado (ver RefreshTokenUseCase). Retorna quantas apagou.
+   */
+  deleteExpiredBefore(cutoff: Date): Promise<number>;
 }

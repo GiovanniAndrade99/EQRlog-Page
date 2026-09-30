@@ -36,10 +36,14 @@ enum ExpenseStatus {
 }
 
 model User {
-  id           String   @id @default(uuid())
-  name         String
-  email        String   @unique
-  passwordHash String
+  id             String   @id @default(uuid())
+  // Nome e e-mail NUNCA ficam em texto puro no banco: AES-256-GCM na camada
+  // de infraestrutura (FieldEncryption). emailHash e o indice cego (HMAC)
+  // usado pra buscar no login e garantir e-mail unico.
+  nameEncrypted  String
+  emailEncrypted String
+  emailHash      String   @unique
+  passwordHash   String
   role         Role     @default(USER)
   isActive     Boolean  @default(true)
   createdAt    DateTime @default(now())
@@ -73,6 +77,7 @@ model RefreshToken {
   createdAt           DateTime  @default(now())
 
   @@index([userId])
+  @@index([expiresAt]) // limpeza de retencao (PurgeExpiredSessionsUseCase)
   @@map("refresh_tokens")
 }
 
