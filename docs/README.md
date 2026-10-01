@@ -26,7 +26,10 @@ Plataforma de gestão e rastreamento de cargas para transportadoras. Este reposi
 │                                  os comandos `npx prisma ...` dependem disso)
 │
 ├── docker/
-│   └── docker-compose.yml    → sobe o Postgres local usado pelo backend
+│   ├── docker-compose.yml    → sobe o Postgres local usado pelo backend (dia a dia)
+│   ├── docker-compose.tls.yml → pilha HTTPS: Caddy + API + Postgres com TLS (ver docker/README.md)
+│   ├── Caddyfile             → configuração do Caddy (certificado, redirect, cabeçalhos, proxy)
+│   └── pg_hba.tls.conf       → faz o Postgres recusar conexão sem TLS
 │
 ├── .github/workflows/        → CI do backend (typecheck + testes + build a cada push)
 │

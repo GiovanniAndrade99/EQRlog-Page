@@ -1,0 +1,161 @@
+# ==============================================================================
+# EqrLog — pilha com HTTPS/TLS ponta a ponta (producao, ou teste local dela)
+#
+#   navegador --TLS--> Caddy --http (rede interna)--> API --TLS--> Postgres
+#
+# E um arquivo SOMADO ao docker-compose.yml (nao o substitui), assim o dia a dia
+# de desenvolvimento (so o Postgres) continua exatamente como era:
+#
+#   # dev normal, sem TLS:
+#   docker compose up -d postgres
+#
+#   # pilha completa com TLS:
+#   docker compose -f docker-compose.yml -f docker-compose.tls.yml up -d --build
+#
+# Passo a passo, variaveis e o que fazer pra emitir o certificado de verdade:
+# docker/README.md
+# ==============================================================================
+
+services:
+  # --- 1) gera, uma unica vez, os certificados do Postgres -------------------
+  # CA propria + certificado do servidor (SAN "postgres"). A chave da CA e
+  # apagada logo depois de assinar: ninguem consegue emitir outro certificado
+  # "valido" pro banco. Fica tudo no volume pg_certs (so re-gera se ele sumir).
+  pg-cert-init:
+    image: alpine/openssl
+    container_name: eqrlog-pg-cert-init
+    restart: "no"
+    entrypoint: ["sh", "-c"]
+    command:
+      - |
+        set -e
+        cd /certs
+        if [ -f ca.crt ] && [ -f server.crt ] && [ -f server.key ]; then
+          echo "certificados do Postgres ja existem — nada a fazer"; exit 0
+        fi
+        openssl req -x509 -newkey rsa:4096 -nodes -days 3650 \
+          -subj "/CN=EqrLog Postgres CA" -keyout ca.key -out ca.crt
+        openssl req -newkey rsa:2048 -nodes -subj "/CN=postgres" \
+          -keyout server.key -out server.csr
+        printf 'subjectAltName=DNS:postgres,DNS:localhost\nbasicConstraints=CA:FALSE\nkeyUsage=digitalSignature,keyEncipherment\nextendedKeyUsage=serverAuth\n' > ext.cnf
+        openssl x509 -req -in server.csr -CA ca.crt -CAkey ca.key -CAcreateserial \
+          -days 3650 -extfile ext.cnf -out server.crt
+        rm -f ca.key ca.srl server.csr ext.cnf
+        chmod 644 ca.crt server.crt
+        chmod 600 server.key
+        echo "certificados do Postgres gerados (CA + servidor, validos por 10 anos)"
+    volumes:
+      - pg_certs:/certs
+
+  # --- 2) Postgres falando TLS ----------------------------------------------
+  # O Postgres exige que a chave privada pertenca ao usuario "postgres" com
+  # permissao 0600 — algo que um volume montado nao garante. Entao o comando
+  # copia os arquivos pra dentro do container, ajusta dono/permissao e so
+  # entao chama o entrypoint oficial. O pg_hba.tls.conf faz o banco RECUSAR
+  # qualquer conexao de rede sem TLS (ssl=on sozinho so oferece TLS, nao exige).
+  postgres:
+    depends_on:
+      pg-cert-init:
+        condition: service_completed_successfully
+    volumes:
+      - eqrlog_pg_data:/var/lib/postgresql/data
+      - pg_certs:/pg-certs:ro
+      - ./pg_hba.tls.conf:/etc/postgresql/pg_hba.conf:ro
+    command:
+      - sh
+      - -c
+      - |
+        set -e
+        cp /pg-certs/server.crt /pg-certs/server.key /var/lib/postgresql/
+        chown postgres:postgres /var/lib/postgresql/server.crt /var/lib/postgresql/server.key
+        chmod 600 /var/lib/postgresql/server.key
+        exec docker-entrypoint.sh postgres \
+          -c max_connections=200 -c shared_buffers=256MB \
+          -c ssl=on \
+          -c ssl_cert_file=/var/lib/postgresql/server.crt \
+          -c ssl_key_file=/var/lib/postgresql/server.key \
+          -c ssl_min_protocol_version=TLSv1.2 \
+          -c hba_file=/etc/postgresql/pg_hba.conf
+
+  # --- 3) migracoes (uma vez por deploy) --------------------------------------
+  migrate:
+    build:
+      context: ../backend
+      target: migrate
+    image: eqrlog-backend-migrate:local
+    container_name: eqrlog-migrate
+    restart: "no"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    env_file:
+      - ${API_ENV_FILE:-../backend/.env.production}
+    environment:
+      DATABASE_URL: &database_url "postgresql://eqrlog:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in docker/.env}@postgres:5432/eqrlog?schema=public&connection_limit=20&pool_timeout=10&sslmode=require&sslcert=/pg-certs/ca.crt&sslaccept=strict"
+    volumes:
+      - pg_certs:/pg-certs:ro
+
+  # --- 4) API ----------------------------------------------------------------
+  # Segredos (JWT, chaves de criptografia, reCAPTCHA...) vem do arquivo
+  # backend/.env.production (nunca commitado). O que depende da topologia
+  # (banco, proxy, cookie, CORS) e fixado AQUI e vence o arquivo: assim uma
+  # linha esquecida no .env.production nao desliga TLS nem o cookie estrito.
+  api:
+    build:
+      context: ../backend
+      target: runtime
+    image: eqrlog-backend:local
+    container_name: eqrlog-api
+    restart: unless-stopped
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    env_file:
+      - ${API_ENV_FILE:-../backend/.env.production}
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      DATABASE_URL: *database_url
+      # um unico proxy (o Caddy) na frente: o IP real vem do X-Forwarded-For
+      TRUST_PROXY_HOPS: "1"
+      COOKIE_SAME_SITE: strict
+      # mesma origem do site: o POST de login do navegador manda "Origin"
+      CORS_ORIGINS: "https://${SITE_ADDRESS:-eqrlog.localhost}"
+      LOG_FORMAT: json
+    volumes:
+      - pg_certs:/pg-certs:ro
+    # nao publica porta nenhuma: so o Caddy (na rede interna) chega na API
+
+  # --- 5) Caddy: TLS, redirect HTTP->HTTPS, site estatico, proxy da API -----
+  caddy:
+    image: caddy:2-alpine
+    container_name: eqrlog-caddy
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "80:80"        # HTTP: so redireciona pra HTTPS e atende o desafio do Let's Encrypt
+      - "443:443"
+      - "443:443/udp"  # HTTP/3
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:-eqrlog.localhost}
+      TLS_MODE: ${TLS_MODE:-internal}
+      HSTS_MAX_AGE: ${HSTS_MAX_AGE:-0}
+      ACME_CA: ${ACME_CA:-https://acme-v02.api.letsencrypt.org/directory}
+      API_UPSTREAM: ${API_UPSTREAM:-api:3000}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ../frontend:/srv:ro
+      # certificados + conta no Let's Encrypt. NAO apague em producao: perder
+      # esse volume = pedir tudo de novo (e o Let's Encrypt limita emissoes)
+      - caddy_data:/data
+      - caddy_config:/config
+    extra_hosts:
+      # deixa apontar API_UPSTREAM pra um backend rodando no host (npm run dev)
+      - "host.docker.internal:host-gateway"
+
+volumes:
+  pg_certs:
+  caddy_data:
+  caddy_config:

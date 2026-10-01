@@ -1,0 +1,94 @@
+# ==============================================================================
+# EqrLog — borda HTTPS (TLS) com Caddy
+#
+# Uma unica porta publica (443) para o site estatico E a API:
+#     https://SEU-DOMINIO/            -> frontend/ (HTML/CSS/JS)
+#     https://SEU-DOMINIO/api/v1/...  -> backend (API)
+#     https://SEU-DOMINIO/health/...  -> backend (health checks)
+# Mesma origem = o cookie SameSite=strict do refresh token funciona e nao
+# precisa de CORS.
+#
+# O Caddy cuida sozinho do certificado:
+#   - dominio publico  -> pede o certificado ao Let's Encrypt, valida o dominio
+#                         e RENOVA antes de vencer (nenhum cron/certbot);
+#   - *.localhost      -> usa uma autoridade interna (so pra testar local).
+# Redireciona HTTP (80) -> HTTPS (443) automaticamente, fala so TLS 1.2/1.3 com
+# suites modernas (sem RC4/3DES/CBC) e oferece HTTP/2 e HTTP/3.
+#
+# Tudo e configurado por variaveis de ambiente (ver docker/.env.example).
+# ==============================================================================
+{
+	# CA do ACME. Padrao = Let's Encrypt de producao. Ao testar com um dominio
+	# real pela primeira vez, use o STAGING (nao tem o limite estrito de
+	# emissoes, mas o certificado nao e confiavel nos navegadores):
+	#   ACME_CA=https://acme-staging-v02.api.letsencrypt.org/directory
+	acme_ca {$ACME_CA:https://acme-v02.api.letsencrypt.org/directory}
+
+	# Limites de tempo contra conexoes lentas (slowloris): cabecalho e corpo
+	# precisam chegar rapido, e conexao ociosa e derrubada.
+	servers {
+		timeouts {
+			read_header 10s
+			read_body 30s
+			idle 2m
+		}
+	}
+}
+
+{$SITE_ADDRESS:eqrlog.localhost} {
+	# "internal" = CA local (desenvolvimento). Em producao, coloque aqui o SEU
+	# E-MAIL (ex.: TLS_MODE=voce@empresa.com): vira a conta no Let's Encrypt,
+	# que avisa se a renovacao falhar.
+	tls {$TLS_MODE:internal}
+
+	encode zstd gzip
+
+	header {
+		# HSTS: depois que o navegador visita uma vez por HTTPS, ele se recusa a
+		# falar HTTP com este dominio. Comeca em 0 (desligado) de proposito —
+		# uma vez ligado com valor alto nao tem como "desfazer" nos navegadores
+		# ja visitados. Em producao suba aos poucos (ver docker/README.md).
+		Strict-Transport-Security "max-age={$HSTS_MAX_AGE:0}; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "SAMEORIGIN"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+
+	# /health/metrics (Prometheus) nunca sai pela internet: o scrape deve ser
+	# feito pela rede interna do Docker. Alem do METRICS_TOKEN, nem chega la.
+	@metrics path /health/metrics /health/metrics/*
+	respond @metrics 404
+
+	# ---- API ----
+	@api path /api/* /health/*
+	handle @api {
+		# o backend ja limita o JSON a 1 MB; aqui corta antes de chegar nele
+		request_body {
+			max_size 2MB
+		}
+		reverse_proxy {$API_UPSTREAM:api:3000}
+	}
+
+	# ---- site estatico ----
+	handle {
+		root * /srv
+
+		# Nada de dependencias, manifestos nem arquivos ocultos sendo servidos.
+		@private path /node_modules/* /package.json /package-lock.json /.*
+		respond @private 404
+
+		rewrite / /eqrlog-landing.html
+		file_server
+	}
+
+	handle_errors {
+		@notfound expression {err.status_code} == 404
+		handle @notfound {
+			rewrite * /404.html
+			file_server {
+				root /srv
+			}
+		}
+	}
+}
