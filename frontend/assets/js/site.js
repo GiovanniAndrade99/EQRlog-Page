@@ -286,60 +286,127 @@
   window.addEventListener('hashchange', function(){ activateContactPanel(window.location.hash.slice(1)); });
 
   // --------------------------------------------------------------------
-  // Envio dos formularios via mailto (sem backend): monta assunto/corpo
-  // a partir dos campos preenchidos, usando o texto do <label> de cada um.
+  // Envio dos formularios para a API (POST /api/v1/contact). Protecao
+  // contra robo: reCAPTCHA v3 (invisivel) + campo-armadilha "website".
+  // O script do Google so e carregado quando a pessoa comeca a preencher.
+  // Se o envio falhar, o aviso oferece o e-mail como plano B.
   // --------------------------------------------------------------------
+  var RECAPTCHA_SITE_KEY = '6Ld-n9ktAAAAADDImRRfS223Hg6u4PCRY5JU4e5N'; // chave publica
+  // Em desenvolvimento o site (Live Server, porta 5500) e a API (3000) ficam em
+  // portas diferentes; em producao a API responde na mesma origem (/api).
+  var API_BASE = ((location.hostname === 'localhost' || location.hostname === '127.0.0.1') && location.port !== '3000')
+    ? 'http://localhost:3000' : '';
+  var FORM_KINDS = { 'painel-parceria': 'PARTNERSHIP', 'painel-duvidas': 'QUESTION', 'painel-carreiras': 'CAREER' };
+
+  var recaptchaPromise = null;
+  function loadRecaptcha(){
+    if(recaptchaPromise) return recaptchaPromise;
+    recaptchaPromise = new Promise(function(resolve, reject){
+      var script = document.createElement('script');
+      script.src = 'https://www.google.com/recaptcha/api.js?render=' + RECAPTCHA_SITE_KEY;
+      script.async = true;
+      script.onload = function(){ window.grecaptcha.ready(function(){ resolve(window.grecaptcha); }); };
+      script.onerror = function(){ recaptchaPromise = null; reject(new Error('recaptcha')); };
+      document.head.appendChild(script);
+    });
+    return recaptchaPromise;
+  }
+
+  // Texto de apoio para o plano B (mailto) — usa o texto do <label> de cada campo.
   function buildMailBody(form){
     var lines = [];
-    // input[type=checkbox] (ex: consentimento da Política de Privacidade) é so
-    // uma confirmacao pra habilitar o envio, nao um dado do candidato/contato —
-    // por isso fica fora do corpo do e-mail.
-    form.querySelectorAll('input[name]:not([type="checkbox"]), select[name], textarea[name]').forEach(function(field){
+    form.querySelectorAll('input[name]:not([type="checkbox"]):not([name="website"]), select[name], textarea[name]').forEach(function(field){
       var label = form.querySelector('label[for="' + field.id + '"]');
       var text = (label ? label.textContent : field.name).trim();
-      // input[type=file] nao expõe o caminho real (o navegador retorna "C:\fakepath\...");
-      // usamos so o nome do arquivo escolhido, so pra lembrar o candidato de anexa-lo.
-      var value = field.type === 'file'
-        ? (field.files && field.files[0] ? field.files[0].name + ' (anexar manualmente)' : '')
-        : field.value.trim();
+      var value = field.value.trim();
       if(value) lines.push(text + ': ' + value);
     });
     return lines.join('\n');
   }
 
-  // Curriculo: o atributo accept so filtra o seletor do sistema (da pra
-  // trocar pra "Todos os arquivos"), entao a extensao e o tamanho sao
-  // conferidos de novo aqui. setCustomValidity faz o checkValidity() do
-  // submit abaixo barrar o envio com a mensagem nativa do navegador.
-  var CV_MAX_BYTES = 5 * 1024 * 1024;
-  var CV_EXTENSIONS = /\.(pdf|docx?)$/i;
-  document.querySelectorAll('input[type="file"][name="cv"]').forEach(function(input){
-    input.addEventListener('change', function(){
-      var file = input.files && input.files[0];
-      var message = '';
-      if(file && !CV_EXTENSIONS.test(file.name)) message = 'Envie o currículo em PDF, DOC ou DOCX.';
-      else if(file && file.size > CV_MAX_BYTES) message = 'O currículo precisa ter no máximo 5 MB.';
-      input.setCustomValidity(message);
-      if(message){ input.reportValidity(); }
-    });
-  });
+  function fieldValue(form, name){
+    var field = form.elements[name];
+    return field ? field.value.trim() : '';
+  }
+
+  function buildPayload(form){
+    return {
+      kind: FORM_KINDS[form.id],
+      name: fieldValue(form, 'nome'),
+      email: fieldValue(form, 'email'),
+      message: fieldValue(form, 'mensagem'),
+      consent: !!(form.elements.consentimento && form.elements.consentimento.checked),
+      extra: {
+        company: fieldValue(form, 'empresa'),
+        profile: fieldValue(form, 'perfil'),
+        area: fieldValue(form, 'area'),
+        link: fieldValue(form, 'link')
+      },
+      website: fieldValue(form, 'website')
+    };
+  }
+
+  function showToast(form, text, isError){
+    var toast = form.querySelector('.form-toast');
+    if(!toast) return;
+    toast.textContent = text;
+    toast.classList.toggle('error', !!isError);
+    if(isError){
+      var subject = form.getAttribute('data-subject') || 'EqrLog — Contato pelo site';
+      var link = document.createElement('a');
+      link.href = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(buildMailBody(form));
+      link.textContent = 'Enviar por e-mail';
+      toast.appendChild(document.createTextNode(' '));
+      toast.appendChild(link);
+    }
+    toast.classList.add('visible');
+    clearTimeout(toast._hideTimer);
+    toast._hideTimer = setTimeout(function(){ toast.classList.remove('visible'); }, isError ? 15000 : 7000);
+  }
 
   contactPanels.forEach(function(form){
+    form.addEventListener('focusin', function(){ loadRecaptcha().catch(function(){}); }, { once: true });
+
     form.addEventListener('submit', function(event){
       event.preventDefault();
       if(!form.checkValidity()){ form.reportValidity(); return; }
 
-      var subject = form.getAttribute('data-subject') || 'EqrLog — Contato pelo site';
-      var body = buildMailBody(form);
-      var mailtoUrl = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-      window.location.href = mailtoUrl;
+      var button = form.querySelector('button[type="submit"]');
+      if(button.disabled) return;
+      var originalLabel = button.textContent;
+      button.disabled = true;
+      button.textContent = 'Enviando…';
 
-      var toast = form.querySelector('.form-toast');
-      if(toast){
-        toast.classList.add('visible');
-        clearTimeout(toast._hideTimer);
-        toast._hideTimer = setTimeout(function(){ toast.classList.remove('visible'); }, 7000);
-      }
+      loadRecaptcha()
+        .then(function(grecaptcha){ return grecaptcha.execute(RECAPTCHA_SITE_KEY, { action: 'contact' }); })
+        .then(function(token){
+          var payload = buildPayload(form);
+          payload.captchaToken = token;
+          return fetch(API_BASE + '/api/v1/contact', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+        })
+        .then(function(response){
+          if(response.status === 201){
+            form.reset();
+            showToast(form, 'Mensagem enviada! Obrigado — respondo em breve no e-mail informado.', false);
+          } else if(response.status === 429){
+            showToast(form, 'Você já enviou algumas mensagens. Tente de novo mais tarde.', true);
+          } else if(response.status === 403){
+            showToast(form, 'Não foi possível confirmar que você não é um robô.', true);
+          } else {
+            showToast(form, 'Não foi possível enviar agora.', true);
+          }
+        })
+        .catch(function(){
+          showToast(form, 'Não foi possível enviar agora.', true);
+        })
+        .then(function(){
+          button.disabled = false;
+          button.textContent = originalLabel;
+        });
     });
   });
 

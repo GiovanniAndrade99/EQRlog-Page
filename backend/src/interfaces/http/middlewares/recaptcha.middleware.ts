@@ -10,7 +10,7 @@ type SiteVerifyResponse = {
   hostname?: string;
 };
 
-export function recaptchaMiddleware(action: "login" | "register") {
+export function recaptchaMiddleware(action: "login" | "register" | "contact") {
   return async function verifyRecaptcha(req: Request, _res: Response, next: NextFunction): Promise<void> {
     if (!env.RECAPTCHA_SECRET_KEY) {
       next();

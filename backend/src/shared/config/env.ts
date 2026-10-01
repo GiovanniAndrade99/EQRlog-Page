@@ -40,6 +40,8 @@ const envSchema = z.object({
   // de senha. Ainda bloqueia abuso automatizado.
   REGISTER_RATE_LIMIT_MAX: z.coerce.number().int().positive().default(20),
   REGISTER_RATE_LIMIT_WINDOW_MINUTES: z.coerce.number().int().positive().default(60),
+  CONTACT_RATE_LIMIT_MAX: z.coerce.number().int().positive().default(5),
+  CONTACT_RATE_LIMIT_WINDOW_MINUTES: z.coerce.number().int().positive().default(60),
   GLOBAL_RATE_LIMIT_MAX: z.coerce.number().int().positive().default(300),
   GLOBAL_RATE_LIMIT_WINDOW_MINUTES: z.coerce.number().int().positive().default(15),
   RECAPTCHA_SECRET_KEY: z.preprocess(emptyAsUndefined, z.string().min(1).optional()),

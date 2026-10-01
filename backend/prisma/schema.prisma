@@ -35,6 +35,12 @@ enum ExpenseStatus {
   PAID
 }
 
+enum ContactKind {
+  PARTNERSHIP // parceria / investimento
+  QUESTION // duvida sobre o produto
+  CAREER // candidatura espontanea
+}
+
 model User {
   id             String   @id @default(uuid())
   // Nome e e-mail NUNCA ficam em texto puro no banco: AES-256-GCM na camada
@@ -44,10 +50,10 @@ model User {
   emailEncrypted String
   emailHash      String   @unique
   passwordHash   String
-  role         Role     @default(USER)
-  isActive     Boolean  @default(true)
-  createdAt    DateTime @default(now())
-  updatedAt    DateTime @updatedAt
+  role           Role     @default(USER)
+  isActive       Boolean  @default(true)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
 
   // controle de forca bruta / bloqueio de conta
   failedLoginAttempts    Int       @default(0)
@@ -103,4 +109,21 @@ model Expense {
   @@index([category])
   @@index([requesterId])
   @@map("expenses")
+}
+
+// Mensagens dos formularios do site (contato/carreiras). Tudo que identifica
+// ou descreve a pessoa fica cifrado (AES-256-GCM, FieldEncryption); nao se
+// guarda IP nem navegador (minimizacao). Leitura: npm run contact:list.
+model ContactMessage {
+  id               String      @id @default(uuid())
+  kind             ContactKind
+  nameEncrypted    String
+  emailEncrypted   String
+  messageEncrypted String
+  extraEncrypted   String? // JSON cifrado: empresa, perfil, area, link, nome do curriculo
+  consentAt        DateTime
+  createdAt        DateTime    @default(now())
+
+  @@index([createdAt])
+  @@map("contact_messages")
 }

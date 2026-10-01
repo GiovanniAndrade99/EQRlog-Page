@@ -232,19 +232,15 @@
             <label for="c-msg">Por que você quer fazer parte do EqrLog agora?</label>
             <textarea id="c-msg" name="mensagem" required placeholder="Conte sobre sua experiência e por que essa fase (protótipo, sem time ainda) te interessa."></textarea>
           </div>
-          <div class="field">
-            <label for="c-cv">Currículo (PDF, DOC ou DOCX até 5 MB, opcional)</label>
-            <div class="file-drop">
-              <input type="file" id="c-cv" name="cv" accept=".pdf,.doc,.docx">
-              <span class="file-drop-hint"><svg class="inline-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 2.5 20h19L12 3.5z"/><path d="M12 10v4.2"/><circle cx="12" cy="17" r="0.9" fill="currentColor" stroke="none"/></svg>O e-mail que vai abrir não anexa o arquivo sozinho — depois de escolher, anexe-o manualmente antes de enviar (ou cole o link do currículo no campo acima).</span>
-            </div>
-          </div>
+          <p class="field-note">Currículo: cole o link no campo acima ou, depois de enviar, mande o arquivo (PDF ou DOC) para <a href="mailto:giovanniaa052@gmail.com">giovanniaa052@gmail.com</a>. Este formulário não envia arquivos.</p>
           <div class="field-consent">
             <input type="checkbox" id="c-consent" name="consentimento" required>
-            <label for="c-consent">Li e concordo com a <a href="privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>, e autorizo o uso dos meus dados (incluindo currículo, se enviado) para avaliação desta candidatura.</label>
+            <label for="c-consent">Li e concordo com a <a href="privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>, e autorizo o uso dos meus dados para avaliação desta candidatura.</label>
           </div>
+          <div class="hp-field" aria-hidden="true"><label for="hp-1">Não preencha este campo</label><input type="text" id="hp-1" name="website" tabindex="-1" autocomplete="off"></div>
+          <p class="recaptcha-note">Protegido por reCAPTCHA — valem a <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Política de Privacidade</a> e os <a href="https://policies.google.com/terms" target="_blank" rel="noopener">Termos de Serviço</a> do Google.</p>
           <button type="submit" class="btn btn-primary magnetic">Enviar candidatura →</button>
-          <div class="form-toast">Abrindo seu app de e-mail com a candidatura pronta — é só revisar e enviar.</div>
+          <div class="form-toast" role="status" aria-live="polite"></div>
         </form>
       </div>
       <p class="contact-hint">Prefere direto? Escreva para <a href="mailto:giovanniaa052@gmail.com">giovanniaa052@gmail.com</a> · Quer falar sobre parceria/investimento? <a href="contato.html">veja contato →</a></p>

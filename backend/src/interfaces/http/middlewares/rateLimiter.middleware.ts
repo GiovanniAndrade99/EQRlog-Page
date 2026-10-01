@@ -50,3 +50,16 @@ export const registerRateLimiter = rateLimit({
   legacyHeaders: false,
   handler: tooManyRequestsHandler,
 });
+
+/**
+ * Formulario de contato do site: publico, sem login, e grava no banco —
+ * alvo natural de spam. Poucas mensagens por IP por hora (uma pessoa de
+ * verdade manda uma ou duas).
+ */
+export const contactRateLimiter = rateLimit({
+  windowMs: env.CONTACT_RATE_LIMIT_WINDOW_MINUTES * 60_000,
+  limit: env.CONTACT_RATE_LIMIT_MAX,
+  standardHeaders: true,
+  legacyHeaders: false,
+  handler: tooManyRequestsHandler,
+});

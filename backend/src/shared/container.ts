@@ -4,6 +4,7 @@ import { PrismaUserRepository } from "@infrastructure/database/PrismaUserReposit
 import { FieldEncryption } from "@infrastructure/security/FieldEncryption";
 import { PrismaRefreshTokenRepository } from "@infrastructure/database/PrismaRefreshTokenRepository";
 import { PrismaExpenseRepository } from "@infrastructure/database/PrismaExpenseRepository";
+import { PrismaContactMessageRepository } from "@infrastructure/database/PrismaContactMessageRepository";
 import { BcryptHasher } from "@infrastructure/security/BcryptHasher";
 import { JwtTokenService } from "@infrastructure/security/JwtTokenService";
 
@@ -18,10 +19,12 @@ import { ListExpensesUseCase } from "@application/use-cases/expenses/ListExpense
 import { GetExpenseSummaryUseCase } from "@application/use-cases/expenses/GetExpenseSummaryUseCase";
 import { UpdateExpenseStatusUseCase } from "@application/use-cases/expenses/UpdateExpenseStatusUseCase";
 import { DeleteExpenseUseCase } from "@application/use-cases/expenses/DeleteExpenseUseCase";
+import { SubmitContactMessageUseCase } from "@application/use-cases/contact/SubmitContactMessageUseCase";
 
 import { AuthController } from "@interfaces/http/controllers/AuthController";
 import { ExpenseController } from "@interfaces/http/controllers/ExpenseController";
 import { HealthController } from "@interfaces/http/controllers/HealthController";
+import { ContactController } from "@interfaces/http/controllers/ContactController";
 import { makeAuthMiddleware } from "@interfaces/http/middlewares/auth.middleware";
 
 import { env } from "@shared/config/env";
@@ -37,6 +40,7 @@ export class Container {
   readonly authController: AuthController;
   readonly expenseController: ExpenseController;
   readonly healthController: HealthController;
+  readonly contactController: ContactController;
   readonly authMiddleware: RequestHandler;
   readonly purgeExpiredSessions: PurgeExpiredSessionsUseCase;
 
@@ -79,6 +83,7 @@ export class Container {
       deleteExpenseUseCase,
     );
     this.healthController = new HealthController(prisma);
+    this.contactController = new ContactController(new SubmitContactMessageUseCase(new PrismaContactMessageRepository(prisma, fieldEncryption)));
     this.authMiddleware = makeAuthMiddleware(tokenService, userRepository);
     this.purgeExpiredSessions = new PurgeExpiredSessionsUseCase(refreshTokenRepository, env.SESSION_RETENTION_DAYS);
   }

@@ -20,7 +20,8 @@
     "prisma:studio": "prisma studio",
     "test": "vitest run",
     "test:watch": "vitest",
-    "db:encrypt-pii": "tsx src/scripts/encryptUserPii.ts"
+    "db:encrypt-pii": "tsx src/scripts/encryptUserPii.ts",
+    "contact:list": "tsx src/scripts/listContactMessages.ts"
   },
   "dependencies": {
     "@prisma/client": "^5.19.1",

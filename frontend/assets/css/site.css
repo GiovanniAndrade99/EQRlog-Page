@@ -858,6 +858,13 @@ nav{display:flex; align-items:center; justify-content:space-between; padding:14p
   background:rgba(31,122,77,0.08); border:1px solid rgba(31,122,77,0.3); color:#155c39;
 }
 .form-toast.visible{ display:block; animation:panelIn .3s ease; }
+.form-toast.error{ background:rgba(176,52,52,0.08); border-color:rgba(176,52,52,0.3); color:#8a2323; }
+.form-toast a{ color:inherit; font-weight:600; text-decoration:underline; }
+/* campo-armadilha anti-robo: fora da tela (nao usar display:none, que robos simples ignoram) */
+.hp-field{ position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
+.recaptcha-note, .field-note{ font-size:0.74rem; color:var(--muted); line-height:1.45; margin:0 0 12px; text-align:left; }
+.field-note{ font-size:0.8rem; margin-bottom:16px; }
+.recaptcha-note a, .field-note a{ color:var(--gold-ink); }
 .field-consent{ display:flex; align-items:flex-start; gap:9px; margin-bottom:16px; text-align:left; }
 .field-consent input[type="checkbox"]{ margin-top:3px; width:16px; height:16px; accent-color:var(--gold); flex-shrink:0; cursor:pointer; }
 .field-consent label{ font-size:0.82rem; color:var(--muted); line-height:1.4; cursor:pointer; }

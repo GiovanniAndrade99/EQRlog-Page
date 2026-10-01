@@ -25,6 +25,7 @@ describe("HTTP routes and access control", () => {
       authController: { register: emptyHandler, login: emptyHandler, refresh: emptyHandler, logout: emptyHandler, me: emptyHandler },
       expenseController: { create: emptyHandler, list: emptyHandler, summary: emptyHandler, updateStatus, remove: emptyHandler },
       healthController: { live: emptyHandler, ready: emptyHandler, metrics: emptyHandler },
+      contactController: { submit: emptyHandler },
     } as unknown as Container;
     const app = createApp(container);
     server = app.listen(0);
