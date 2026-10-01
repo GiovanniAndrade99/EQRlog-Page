@@ -943,8 +943,9 @@ footer .logo-sub{ color:var(--gold); }
 }
 .footer-bottom p{ color:#8fa2b1; font-size:0.78rem; }
 .footer-bottom .legal{ display:flex; gap:20px; flex-wrap:wrap; }
-.footer-bottom .legal a{ color:#8fa2b1; font-size:0.78rem; }
+.footer-bottom .legal a{ color:#8fa2b1; font-size:0.88rem; text-decoration:underline; text-underline-offset:0.2em; }
 .footer-bottom .legal a:hover{ color:var(--gold); }
+.footer-bottom .legal a:focus-visible{ color:#fff; outline:2px solid var(--gold-soft); outline-offset:4px; border-radius:2px; }
 @media (max-width:860px){
   .footer-top{ grid-template-columns:1fr 1fr; }
 }
