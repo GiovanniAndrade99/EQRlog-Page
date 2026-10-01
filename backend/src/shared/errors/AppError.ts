@@ -39,6 +39,14 @@ export class ForbiddenError extends AppError {
   }
 }
 
+export class ServiceUnavailableError extends AppError {
+  readonly statusCode = 503;
+  readonly code = "SERVICE_UNAVAILABLE";
+  constructor(message = "Servico temporariamente indisponivel") {
+    super(message);
+  }
+}
+
 export class NotFoundError extends AppError {
   readonly statusCode = 404;
   readonly code = "NOT_FOUND";

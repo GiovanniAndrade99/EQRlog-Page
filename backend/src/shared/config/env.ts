@@ -42,6 +42,9 @@ const envSchema = z.object({
   REGISTER_RATE_LIMIT_WINDOW_MINUTES: z.coerce.number().int().positive().default(60),
   GLOBAL_RATE_LIMIT_MAX: z.coerce.number().int().positive().default(300),
   GLOBAL_RATE_LIMIT_WINDOW_MINUTES: z.coerce.number().int().positive().default(15),
+  RECAPTCHA_SECRET_KEY: z.preprocess(emptyAsUndefined, z.string().min(1).optional()),
+  RECAPTCHA_MIN_SCORE: z.coerce.number().min(0).max(1).default(0.5),
+  RECAPTCHA_ALLOWED_HOSTNAMES: z.string().default(""),
   // Quantos proxies na frente da API sao confiaveis pra ler o IP real do
   // X-Forwarded-For. Padrao 0 (nao confia): se a API ficar exposta direto e
   // confiar nesse header, qualquer cliente forja um IP novo por requisicao e
@@ -104,6 +107,21 @@ const envSchema = z.object({
     });
   }
 
+  if (data.NODE_ENV === "production" && !data.RECAPTCHA_SECRET_KEY) {
+    ctx.addIssue({
+      code: z.ZodIssueCode.custom,
+      path: ["RECAPTCHA_SECRET_KEY"],
+      message: "RECAPTCHA_SECRET_KEY e obrigatoria em producao",
+    });
+  }
+  if (data.NODE_ENV === "production" && !data.RECAPTCHA_ALLOWED_HOSTNAMES.trim()) {
+    ctx.addIssue({
+      code: z.ZodIssueCode.custom,
+      path: ["RECAPTCHA_ALLOWED_HOSTNAMES"],
+      message: "RECAPTCHA_ALLOWED_HOSTNAMES deve listar os dominios autorizados em producao",
+    });
+  }
+
   // Sem sslmode, o Prisma conecta sem TLS: senha do banco e dados trafegam em
   // texto puro ate um Postgres gerenciado. Mesma logica do TRUST_PROXY_HOPS:
   // sem default silencioso — "sslmode=require" (ou verify-full) na nuvem;
@@ -140,6 +158,7 @@ export const env = {
   isDevelopment: rawEnv.NODE_ENV === "development",
   trustProxyHops: rawEnv.TRUST_PROXY_HOPS ?? 0,
   corsOrigins: rawEnv.CORS_ORIGINS.split(",").map((o) => o.trim()).filter(Boolean),
+  recaptchaAllowedHostnames: rawEnv.RECAPTCHA_ALLOWED_HOSTNAMES.split(",").map((host) => host.trim().toLowerCase()).filter(Boolean),
 };
 
 export type Env = typeof env;

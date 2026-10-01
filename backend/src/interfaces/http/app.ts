@@ -10,6 +10,7 @@ import { requestIdMiddleware } from "@interfaces/http/middlewares/requestId.midd
 import { httpLoggerMiddleware } from "@interfaces/http/middlewares/httpLogger.middleware";
 import { metricsMiddleware } from "@interfaces/http/middlewares/metrics.middleware";
 import { globalRateLimiter } from "@interfaces/http/middlewares/rateLimiter.middleware";
+import { requestFirewallMiddleware } from "@interfaces/http/middlewares/requestFirewall.middleware";
 import { errorHandlerMiddleware, notFoundMiddleware } from "@interfaces/http/middlewares/errorHandler.middleware";
 import { buildRouter } from "@interfaces/http/routes";
 
@@ -54,10 +55,11 @@ export function createApp(container: Container): Express {
       exposedHeaders: ["X-Request-Id"],
     }),
   );
+  app.use(globalRateLimiter);
+  app.use(requestFirewallMiddleware);
   app.use(hpp()); // protege contra HTTP Parameter Pollution (?role=USER&role=ADMIN)
   app.use(express.json({ limit: "1mb" })); // limite evita payloads gigantes (DoS simples)
   app.use(cookieParser());
-  app.use(globalRateLimiter);
 
   // --- rotas ---
   const { api, health } = buildRouter(container);

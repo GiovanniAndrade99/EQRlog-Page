@@ -72,6 +72,13 @@ describe("HTTP routes and access control", () => {
     expect((await response.json()).error.code).toBe("INVALID_JSON");
   });
 
+  it("blocks HTTP methods outside the firewall allowlist", async () => {
+    const response = await fetch(`${baseUrl}/api/v1/expenses`, { method: "PROPFIND" });
+    expect(response.status).toBe(405);
+    expect(response.headers.get("allow")).toContain("GET");
+    expect((await response.json()).error.code).toBe("METHOD_NOT_ALLOWED");
+  });
+
   it("rejects bodies above the 1mb limit with 413", async () => {
     const response = await fetch(`${baseUrl}/api/v1/auth/login`, {
       method: "POST",

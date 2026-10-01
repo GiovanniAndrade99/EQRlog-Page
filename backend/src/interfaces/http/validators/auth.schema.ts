@@ -24,11 +24,13 @@ export const registerSchema = z.object({
   // vier com valor, o controller finge sucesso sem criar nada de verdade —
   // ver AuthController.register.
   website: z.string().max(200).optional(),
+  captchaToken: z.string().min(1).max(4096).optional(),
 });
 
 export const loginSchema = z.object({
   email: z.string().trim().max(254),
   password: z.string().min(1, "Senha obrigatoria").max(128),
+  captchaToken: z.string().min(1).max(4096).optional(),
 });
 
 export type RegisterInput = z.infer<typeof registerSchema>;

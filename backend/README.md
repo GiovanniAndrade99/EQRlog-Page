@@ -59,6 +59,8 @@ Via [pino](https://getpino.io/), sempre em JSON em produção (`LOG_FORMAT=json`
 | Mensagem de erro **genérica** em login (não revela se o e-mail existe) + comparação de senha em "tempo constante" mesmo quando o e-mail não existe | `LoginUseCase` |
 | RBAC (ADMIN / MANAGER / USER) em rotas sensíveis (aprovar/rejeitar/pagar despesa) | `requireRole` middleware |
 | Rate limiting: global + limite mais agressivo em `/auth` | `rateLimiter.middleware.ts` |
+| Firewall HTTP: rate limit antes de analisar o corpo e allowlist de metodos | `app.ts` e `requestFirewall.middleware.ts` |
+| reCAPTCHA v3 em login/cadastro: valida token, action, score e hostname | `recaptcha.middleware.ts` |
 | Helmet (cabeçalhos de segurança, HSTS, no-sniff) | `app.ts` |
 | CORS por **allowlist** explícita (`CORS_ORIGINS`) | `app.ts` |
 | Proteção contra HTTP Parameter Pollution | `hpp` em `app.ts` |
@@ -125,7 +127,7 @@ DELETE /api/v1/expenses/:id           remove despesa PENDING (dono ou ADMIN)
 GET    /health/live | /health/ready | /health/metrics
 ```
 
-Toda resposta de sucesso tem o formato `{ data, requestId }` (listas incluem `meta: { total, page, pageSize }`); todo erro tem o formato `{ error: { code, message, requestId, details? } }`.
+Toda resposta de sucesso tem o formato `{ data, requestId }` (listas incluem `meta: { total, page, pageSize }`); todo erro tem o formato `{ error: { code, message, requestId, details? } }`. Quando reCAPTCHA estiver habilitado, `/login` e `/register` exigem `captchaToken` no corpo. O cliente deve gerar o token com a action correspondente (`login` ou `register`); o segredo nunca deve sair do backend. Em desenvolvimento, sem segredo configurado, a verificacao e ignorada. Em producao, o backend nao inicia sem `RECAPTCHA_SECRET_KEY` e `RECAPTCHA_ALLOWED_HOSTNAMES`.
 
 ## 9. Validacao e deploy
 
@@ -149,7 +151,7 @@ docker run --rm --env-file backend/.env.production eqrlog-backend-migrate
 docker run -d --name eqrlog-backend --restart unless-stopped --env-file backend/.env.production -p 3000:3000 eqrlog-backend:release
 ```
 
-No provedor escolhido, armazene os segredos fora da imagem, habilite TLS, configure o health check para `GET /health/ready` e execute o alvo `migrate` como etapa de release antes de trocar o trafego. Use PostgreSQL gerenciado com backup automatico e teste de restauracao. O comando de exemplo pressupoe que `backend/.env.production` foi provisionado diretamente no host; nao o adicione ao repositorio.
+Armazene os segredos fora da imagem, configure o health check para `GET /health/ready` e execute o alvo `migrate` como etapa de release antes de trocar o trafego. Defina `RECAPTCHA_SECRET_KEY` e os hostnames publicos em `RECAPTCHA_ALLOWED_HOSTNAMES`. O Caddy do perfil `tls` no Compose fornece TLS e proxy reverso, mas nao e um WAF; esse perfil espera um upstream em `API_UPSTREAM` (por padrao, `api:3000`), e o Compose atual ainda nao define o servico da API. O firewall HTTP da API tambem nao substitui regras de rede/WAF de borda; configure-as no provedor de hospedagem. Use PostgreSQL gerenciado com backup automatico e teste de restauracao. O comando de exemplo pressupoe que `backend/.env.production` foi provisionado diretamente no host; nao o adicione ao repositorio.
 
 ## 10. Criptografia de dados pessoais e retencao
 
