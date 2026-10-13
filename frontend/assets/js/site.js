@@ -15,21 +15,28 @@
   // o hover ja funciona so com CSS, isso aqui garante clique/toque em
   // telas sem mouse — e fecha ao clicar fora ou apertar Escape.
   // --------------------------------------------------------------------
+  var closeDropdowns = function(){
+    document.querySelectorAll('.nav-dropdown.open').forEach(function(dd){ dd.classList.remove('open'); });
+  };
   document.querySelectorAll('.nav-dropdown').forEach(function(dd){
     var trigger = dd.querySelector('.nav-dropdown-trigger');
     if(!trigger) return;
     trigger.addEventListener('click', function(event){
       event.stopPropagation();
-      dd.classList.toggle('open');
+      if(dd.classList.contains('open')){
+        // ja fixado aberto por clique: novo clique fecha (mesmo com mouse em cima)
+        dd.classList.remove('open');
+        dd.classList.add('dismissed');
+      } else {
+        dd.classList.remove('dismissed');
+        dd.classList.add('open');
+      }
     });
+    dd.addEventListener('mouseleave', function(){ dd.classList.remove('dismissed'); });
   });
-  document.addEventListener('click', function(){
-    document.querySelectorAll('.nav-dropdown.open').forEach(function(dd){ dd.classList.remove('open'); });
-  });
+  document.addEventListener('click', closeDropdowns);
   document.addEventListener('keydown', function(event){
-    if(event.key === 'Escape'){
-      document.querySelectorAll('.nav-dropdown.open').forEach(function(dd){ dd.classList.remove('open'); });
-    }
+    if(event.key === 'Escape') closeDropdowns();
   });
 
   // --------------------------------------------------------------------

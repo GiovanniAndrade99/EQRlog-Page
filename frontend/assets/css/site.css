@@ -125,13 +125,17 @@ nav{display:flex; align-items:center; justify-content:space-between; padding:14p
   display:block; padding:10px 12px; border-radius:6px; font-size:0.86rem; color:var(--ink);
 }
 .nav-dropdown-menu a:hover{ background:var(--cream2); color:var(--gold-ink); }
-.nav-dropdown:hover .nav-dropdown-menu,
-.nav-dropdown:focus-within .nav-dropdown-menu,
+/* hover so em dispositivos com mouse; clique/toque usa .open (JS).
+   .dismissed = usuario clicou pra fechar enquanto o mouse ainda esta em cima */
+@media (hover:hover) and (pointer:fine){
+  .nav-dropdown:not(.dismissed):hover .nav-dropdown-menu{
+    opacity:1; visibility:visible; transform:translateY(0); pointer-events:auto;
+  }
+  .nav-dropdown:not(.dismissed):hover .nav-dropdown-caret{ transform:rotate(180deg); }
+}
 .nav-dropdown.open .nav-dropdown-menu{
   opacity:1; visibility:visible; transform:translateY(0); pointer-events:auto;
 }
-.nav-dropdown:hover .nav-dropdown-caret,
-.nav-dropdown:focus-within .nav-dropdown-caret,
 .nav-dropdown.open .nav-dropdown-caret{ transform:rotate(180deg); }
 
 /* BUTTONS */
@@ -492,11 +496,14 @@ nav{display:flex; align-items:center; justify-content:space-between; padding:14p
   display:inline-flex; align-items:center; gap:8px; font-family:'Space Mono',monospace; font-size:0.72rem;
   color:var(--gold-ink); border:1px solid rgba(195,161,91,0.4); background:rgba(195,161,91,0.1);
   padding:6px 14px; border-radius:20px; margin-bottom:18px;
+  max-width:100%; flex-wrap:wrap; line-height:1.4;
 }
 .stage-badge .pulse{width:7px; height:7px; border-radius:50%; background:var(--gold); animation:pulse 1.6s ease-in-out infinite;}
 @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.35;}}
 .checklist{list-style:none; display:flex; flex-direction:column; gap:10px;}
-.checklist li{display:flex; gap:10px; align-items:center; font-size:0.9rem; color:var(--text);}
+.checklist li{display:flex; gap:10px; align-items:flex-start; font-size:0.9rem; color:var(--text); overflow-wrap:anywhere;}
+.checklist li .c{flex-shrink:0;}
+.grid2 > .card{min-width:0;}
 .checklist li .c{color:var(--green);}
 .checklist.next li .c{color:var(--muted);}
 
@@ -803,18 +810,6 @@ nav{display:flex; align-items:center; justify-content:space-between; padding:14p
   .path-tile, .path-ic, .path-name, .path-desc{ transition:none; }
 }
 
-/* upload de curriculo — sem backend, mailto nao anexa arquivo, entao o campo
-   avisa a pessoa que precisa anexar manualmente no e-mail que abre */
-.file-drop{
-  border:1.5px dashed var(--line); border-radius:9px; padding:14px; background:var(--bg2);
-  display:flex; flex-direction:column; gap:8px; transition:border-color .15s;
-}
-.file-drop:focus-within{ border-color:var(--gold-soft); }
-.file-drop input[type="file"]{
-  width:100%; border:none; background:none; padding:0; font-family:inherit; font-size:0.85rem; color:var(--muted);
-}
-.file-drop-hint{ font-size:0.74rem; color:var(--gold-ink); line-height:1.4; }
-
 /* CONTACT / CAREERS FORM HUB */
 .contact-hub{ max-width:720px; margin:0 auto; text-align:left; }
 /* so em contato.html: a secao com .contact-hero vem logo antes, entao o hub
@@ -1045,6 +1040,12 @@ footer .logo-sub{ color:var(--gold); }
   .nav-links a::after{display:none;}
   .nav-actions{flex-wrap:wrap; justify-content:flex-end; row-gap:8px;}
   .nav-actions .btn:not(.btn-sm){padding:10px 16px; font-size:0.84rem;}
+  /* dropdown "Mais": ancora no <nav> (largura do conteudo) em vez do botao,
+     senao o menu de 190px estoura a borda da tela quando o botao cai na
+     esquerda da linha quebrada */
+  nav{position:relative;}
+  .nav-dropdown{position:static;}
+  .nav-dropdown-menu{left:0; right:0; min-width:0; max-width:100%;}
   .cta-box{padding:36px 22px;}
 }
 
@@ -1240,4 +1241,20 @@ body.cargas-page::before{
   body.cargas-page::before{
     background:linear-gradient(rgba(7,19,31,.26),rgba(7,19,31,.26)),linear-gradient(90deg,#07131f 0%,#07131f 28%,rgba(7,19,31,.88) 40%,rgba(7,19,31,.4) 58%,rgba(7,19,31,.06) 100%),url('../img/bg-cargas-full.webp') 55% center / cover no-repeat;
   }
+}
+
+/* ONDE ESTAMOS (#estagio) — ajustes so para tablet/mobile; desktop intacto */
+@media (max-width:860px){
+  #estagio{ padding:64px 0; }
+  #estagio .section-sub{ margin-bottom:32px; }
+  #estagio .grid2{ gap:16px; }
+}
+@media (max-width:560px){
+  #estagio{ padding:48px 0; }
+  #estagio h2{ font-size:1.5rem; line-height:1.25; }
+  #estagio .section-sub{ font-size:0.94rem; margin-bottom:24px; }
+  #estagio .stage-badge{ font-size:0.66rem; padding:6px 12px; }
+  #estagio .card{ padding:20px 18px; }
+  #estagio .checklist{ gap:12px; }
+  #estagio .checklist li{ font-size:0.88rem; line-height:1.5; }
 }
