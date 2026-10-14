@@ -21,7 +21,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "db:encrypt-pii": "tsx src/scripts/encryptUserPii.ts",
-    "contact:list": "tsx src/scripts/listContactMessages.ts"
+    "contact:list": "tsx src/scripts/listContactMessages.ts",
+    "contact:test-email": "tsx src/scripts/sendTestContactEmail.ts"
   },
   "dependencies": {
     "@prisma/client": "^5.19.1",
@@ -34,6 +35,7 @@
     "helmet": "^7.1.0",
     "hpp": "^0.2.3",
     "jsonwebtoken": "^9.0.2",
+    "nodemailer": "^6.10.1",
     "pino": "^9.4.0",
     "prom-client": "^15.1.3",
     "zod": "^3.23.8"
@@ -46,6 +48,7 @@
     "@types/hpp": "^0.2.6",
     "@types/jsonwebtoken": "^9.0.7",
     "@types/node": "^20.14.15",
+    "@types/nodemailer": "^6.4.24",
     "pino-pretty": "^11.2.2",
     "prisma": "^5.19.1",
     "tsc-alias": "^1.8.10",

@@ -8,7 +8,7 @@
 (function(){
   var REDUCE_MOTION = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var FINE_POINTER = window.matchMedia && window.matchMedia('(hover:hover) and (pointer:fine)').matches;
-  var CONTACT_EMAIL = 'giovanniaa052@gmail.com';
+  var CONTACT_EMAIL = 'comercial@eqrlog.com.br';
 
   // --------------------------------------------------------------------
   // Dropdown do menu (Carreiras / Glossario / Fale conosco) no header:
@@ -160,9 +160,9 @@
   // ordem, mas nao recebe a animacao daqui
   var SEQ_OWN_EFFECT = '[data-blur-text], [data-scramble-text], [data-text-reveal]';
   // containers cujos filhos sao os cards (cada filho entra separado)
-  var SEQ_GROUPS = '.reveal-stagger, .grid2, .grid3, .steps-grid, .gallery-grid, .values-list, .fleet-grid, .path-grid, .partners-grid, .investor-thesis, .problem-list';
+  var SEQ_GROUPS = '.reveal-stagger, .grid3, .steps-grid, .gallery-grid, .values-list, .fleet-grid, .path-grid, .partners-grid, .investor-thesis, .problem-list';
   // envoltorios sem visual proprio: desce neles em vez de animar o bloco todo
-  var SEQ_WRAPPERS = '.about-grid, .about-copy, .glossary-hero-copy';
+  var SEQ_WRAPPERS = '.glossary-hero-copy';
 
   function seqCollect(root, text, cards){
     Array.prototype.forEach.call(root.children, function(el){
@@ -502,64 +502,6 @@
       });
     }, { rootMargin: '-40% 0px -55% 0px', threshold: 0 });
     spySections.forEach(function(el){ spyObs.observe(el); });
-  }
-
-  // --------------------------------------------------------------------
-  // Terminal com efeito de "digitação" — usado na secao Empresa. So roda
-  // quando a secao entra na tela (mesma logica de scroll-reveal).
-  // --------------------------------------------------------------------
-  function typeTerminal(container){
-    var lines = container.querySelectorAll('.terminal-line');
-    var idx = 0;
-    function typeLine(){
-      if(idx >= lines.length) return;
-      var line = lines[idx];
-      var isCmd = line.hasAttribute('data-cmd');
-      var text = line.getAttribute(isCmd ? 'data-cmd' : 'data-out') || '';
-      var promptHtml = isCmd
-        ? '<span class="prompt">$</span> '
-        : '<span class="prompt" style="color:var(--muted)">&gt;</span> ';
-      line.innerHTML = promptHtml + '<span class="out"></span><span class="terminal-cursor"></span>';
-      var outEl = line.querySelector('.out');
-      var cursorEl = line.querySelector('.terminal-cursor');
-      var charIdx = 0;
-      var speed = isCmd ? 42 : 10;
-      (function step(){
-        if(charIdx <= text.length){
-          outEl.textContent = text.slice(0, charIdx);
-          charIdx++;
-          setTimeout(step, speed);
-        } else {
-          if(cursorEl) cursorEl.remove();
-          idx++;
-          setTimeout(typeLine, isCmd ? 240 : 380);
-        }
-      })();
-    }
-    typeLine();
-  }
-
-  var terminals = document.querySelectorAll('.terminal-body[data-typewriter]');
-  if(terminals.length){
-    if(REDUCE_MOTION || !('IntersectionObserver' in window)){
-      terminals.forEach(function(el){
-        el.querySelectorAll('.terminal-line').forEach(function(line){
-          var isCmd = line.hasAttribute('data-cmd');
-          var text = line.getAttribute(isCmd ? 'data-cmd' : 'data-out') || '';
-          line.innerHTML = (isCmd ? '<span class="prompt">$</span> ' : '<span class="prompt" style="color:var(--muted)">&gt;</span> ') + '<span class="out">' + text + '</span>';
-        });
-      });
-    } else {
-      var termObs = new IntersectionObserver(function(entries){
-        entries.forEach(function(entry){
-          if(entry.isIntersecting){
-            typeTerminal(entry.target);
-            termObs.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.4 });
-      terminals.forEach(function(el){ termObs.observe(el); });
-    }
   }
 
   /* .story-zone-img (frota, carreiras, privacidade) usa background-attachment:fixed

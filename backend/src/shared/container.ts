@@ -20,6 +20,8 @@ import { GetExpenseSummaryUseCase } from "@application/use-cases/expenses/GetExp
 import { UpdateExpenseStatusUseCase } from "@application/use-cases/expenses/UpdateExpenseStatusUseCase";
 import { DeleteExpenseUseCase } from "@application/use-cases/expenses/DeleteExpenseUseCase";
 import { SubmitContactMessageUseCase } from "@application/use-cases/contact/SubmitContactMessageUseCase";
+import { IContactNotifier } from "@application/interfaces/IContactNotifier";
+import { NoopContactNotifier, SmtpContactNotifier } from "@infrastructure/notifications/SmtpContactNotifier";
 
 import { AuthController } from "@interfaces/http/controllers/AuthController";
 import { ExpenseController } from "@interfaces/http/controllers/ExpenseController";
@@ -28,6 +30,7 @@ import { ContactController } from "@interfaces/http/controllers/ContactControlle
 import { makeAuthMiddleware } from "@interfaces/http/middlewares/auth.middleware";
 
 import { env } from "@shared/config/env";
+import { logger } from "@shared/logging/logger";
 import { parseDurationToMs } from "@shared/config/duration";
 
 /**
@@ -83,7 +86,26 @@ export class Container {
       deleteExpenseUseCase,
     );
     this.healthController = new HealthController(prisma);
-    this.contactController = new ContactController(new SubmitContactMessageUseCase(new PrismaContactMessageRepository(prisma, fieldEncryption)));
+    // Usuario sem senha = configuracao incompleta: desliga o aviso em vez de
+    // tentar autenticar (e falhar) a cada mensagem recebida.
+    const smtpReady = Boolean(env.SMTP_HOST && (!env.SMTP_USER || env.SMTP_PASS));
+    const contactNotifier: IContactNotifier = smtpReady && env.SMTP_HOST
+      ? new SmtpContactNotifier({
+          host: env.SMTP_HOST,
+          port: env.SMTP_PORT,
+          secure: env.SMTP_SECURE,
+          user: env.SMTP_USER,
+          pass: env.SMTP_PASS,
+          from: env.CONTACT_NOTIFY_FROM ?? env.SMTP_USER ?? env.CONTACT_NOTIFY_TO,
+          to: env.CONTACT_NOTIFY_TO,
+        })
+      : new NoopContactNotifier();
+    if (!smtpReady) {
+      logger.warn("contact.notify_disabled", { reason: env.SMTP_HOST ? "SMTP_PASS nao configurado" : "SMTP_HOST nao configurado" });
+    }
+    this.contactController = new ContactController(
+      new SubmitContactMessageUseCase(new PrismaContactMessageRepository(prisma, fieldEncryption), contactNotifier),
+    );
     this.authMiddleware = makeAuthMiddleware(tokenService, userRepository);
     this.purgeExpiredSessions = new PurgeExpiredSessionsUseCase(refreshTokenRepository, env.SESSION_RETENTION_DAYS);
   }

@@ -72,6 +72,17 @@ const envSchema = z.object({
   DATA_ENCRYPTION_KEY: z.string().refine((v) => isBase64Key32(v), "DATA_ENCRYPTION_KEY deve ser 32 bytes em base64"),
   BLIND_INDEX_KEY: z.string().refine((v) => isBase64Key32(v), "BLIND_INDEX_KEY deve ser 32 bytes em base64"),
 
+  // Aviso por e-mail de cada mensagem enviada pelo site (cotacao, parceria,
+  // duvida, candidatura). Sem SMTP_HOST o aviso fica desligado e as mensagens
+  // ficam so no banco (leitura via `npm run contact:list`).
+  SMTP_HOST: z.preprocess(emptyAsUndefined, z.string().min(1).optional()),
+  SMTP_PORT: z.coerce.number().int().positive().default(587),
+  SMTP_SECURE: z.preprocess((v) => v === "true" || v === "1", z.boolean()).default(false),
+  SMTP_USER: z.preprocess(emptyAsUndefined, z.string().min(1).optional()),
+  SMTP_PASS: z.preprocess(emptyAsUndefined, z.string().min(1).optional()),
+  CONTACT_NOTIFY_TO: z.string().email().default("comercial@eqrlog.com.br"),
+  CONTACT_NOTIFY_FROM: z.preprocess(emptyAsUndefined, z.string().min(3).optional()),
+
   // Retencao (LGPD, minimizacao): sessoes com IP/navegador sao apagadas
   // esse numero de dias depois de expirarem. 0 = apaga assim que expira.
   SESSION_RETENTION_DAYS: z.coerce.number().int().min(0).max(365).default(7),
