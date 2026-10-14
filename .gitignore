@@ -8,6 +8,8 @@ coverage/
 .env
 .env.*
 !.env.example
+# credenciais do rclone (copia off-site dos backups)
+docker/backup.env
 
 # Banco de dados local (Prisma dev)
 prisma/dev.db

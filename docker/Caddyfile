@@ -67,6 +67,8 @@
 		request_body {
 			max_size 2MB
 		}
+		# respostas da API nunca ficam em cache (dados pessoais, tokens)
+		header Cache-Control "no-store"
 		reverse_proxy {$API_UPSTREAM:api:3000}
 	}
 
@@ -74,9 +76,32 @@
 	handle {
 		root * /srv
 
-		# Nada de dependencias, manifestos nem arquivos ocultos sendo servidos.
-		@private path /node_modules/* /package.json /package-lock.json /.*
+		# Nada de dependencias, manifestos, scripts de build nem arquivos ocultos sendo servidos.
+		@private path /node_modules/* /scripts/* /package.json /package-lock.json /.*
 		respond @private 404
+
+		# ---- cache no navegador ----
+		# HTML: sempre revalida (ETag/Last-Modified, resposta 304 barata) pra
+		# que um deploy apareca na hora.
+		@html path / *.html
+		header @html Cache-Control "no-cache"
+		# CSS/JS versionados (?v=<hash>, ver frontend/scripts/version-assets.mjs):
+		# o conteudo de uma URL nunca muda, entao o navegador guarda por 1 ano.
+		@versioned {
+			path *.css *.js
+			query v=*
+		}
+		header @versioned Cache-Control "public, max-age=31536000, immutable"
+		# CSS/JS sem versao (ex.: chamados por outro arquivo): 1 dia.
+		@assets_unversioned {
+			path *.css *.js
+			not query v=*
+		}
+		header @assets_unversioned Cache-Control "public, max-age=86400"
+		# Imagens e fontes: 30 dias; depois disso usa a copia antiga enquanto
+		# busca a nova em segundo plano. Trocar uma imagem = trocar o nome.
+		@media path *.webp *.png *.jpg *.jpeg *.svg *.ico *.gif *.avif *.woff2
+		header @media Cache-Control "public, max-age=2592000, stale-while-revalidate=86400"
 
 		rewrite / /eqrlog-landing.html
 		file_server

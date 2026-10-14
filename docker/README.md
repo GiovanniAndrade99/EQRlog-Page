@@ -130,7 +130,71 @@ de preload dos navegadores é praticamente irreversível.
   docker compose -f docker-compose.yml -f docker-compose.tls.yml up -d
   ```
 
-## 6. Conferir de fora
+## 6. Cache, backup e monitoramento
+
+### Cache do site
+O `Caddyfile` define quanto tempo o navegador guarda cada arquivo:
+
+| Arquivo | Cache | Por quê |
+|---|---|---|
+| HTML | `no-cache` (revalida sempre, resposta 304 barata) | deploy aparece na hora |
+| CSS/JS com `?v=<hash>` | 1 ano, `immutable` | a URL muda quando o arquivo muda |
+| Imagens e fontes | 30 dias | trocar uma imagem = trocar o nome do arquivo |
+| API (`/api`, `/health`) | `no-store` | dados pessoais e tokens |
+
+**Ao alterar qualquer CSS/JS do site, rode antes de commitar:**
+```bash
+cd frontend && npm run assets:version
+```
+Ele recalcula o `?v=` em todos os HTML. O CI (`frontend-ci.yml`) falha se você esquecer.
+
+### Backup automático do banco
+O serviço `backup` sobe junto com a pilha e, a cada `BACKUP_INTERVAL_HOURS` (padrão 24h):
+1. faz `pg_dump` pela rede interna, com TLS verificado;
+2. confere se o arquivo abre (`pg_restore --list`) e grava o `sha256` ao lado;
+3. guarda em `backups/daily/` (14 dias) e, no dia 1 de cada mês, em `backups/monthly/` (12 meses);
+4. **opcional, mas recomendado:** copia para fora do servidor (`BACKUP_OFFSITE`, via rclone,
+   credenciais em `docker/backup.env`, modelo em `backup.env.example`). Backup que só existe no
+   servidor some junto com ele;
+5. **opcional:** avisa o monitor (`BACKUP_HEARTBEAT_URL`). Se um backup falhar ou parar de rodar,
+   chega alerta.
+
+Acompanhar: `docker logs eqrlog-backup`. Os backups contêm dados pessoais (nome e e-mail ficam
+cifrados, mas o resto não): guarde-os com o mesmo cuidado do banco e **guarde também a
+`DATA_ENCRYPTION_KEY`** em lugar seguro e separado. Sem ela, os dados cifrados do backup não voltam.
+
+**Restaurar** (num banco vazio; teste isso de vez em quando):
+```bash
+docker cp backups/daily/eqrlog-AAAAMMDD-HHMMSS.dump eqrlog-postgres:/tmp/restore.dump
+docker exec eqrlog-postgres pg_restore -U eqrlog -d eqrlog --clean --if-exists --no-owner /tmp/restore.dump
+docker exec eqrlog-postgres rm /tmp/restore.dump
+```
+`--clean` apaga o conteúdo atual antes de restaurar: confira o arquivo antes (`sha256sum -c`).
+
+### Monitoramento e alertas
+O serviço `monitor` confere a cada minuto: o site pelo HTTPS, a API com o banco
+(`/health/ready`) e o espaço em disco. Tudo certo, ele manda um "sinal de vida" para um serviço
+externo. Se algo falhar duas vezes seguidas, manda o alerta com o motivo. **Se o servidor inteiro
+cair**, os sinais param de chegar e o alerta dispara do mesmo jeito.
+
+Configuração (uma vez, grátis no plano básico):
+1. Crie uma conta em [healthchecks.io](https://healthchecks.io).
+2. Crie dois *checks*:
+   * **Site** — período `1 minuto`, tolerância `5 minutos` → copie a URL para `MONITOR_PING_URL`;
+   * **Backup** — período `1 dia`, tolerância `2 horas` → copie a URL para `BACKUP_HEARTBEAT_URL`.
+3. Em *Integrations*, ligue os canais de alerta: e-mail (comercial@eqrlog.com.br), WhatsApp,
+   Telegram ou SMS.
+4. Preencha as duas URLs no `docker/.env` e rode `docker compose ... up -d` de novo.
+
+Recomendado também: um monitor **de fora** que acesse o site pela internet (ex.: UptimeRobot,
+HTTP a cada 5 minutos em `https://seu-dominio/health/ready`). Ele pega problemas que o monitor
+interno não vê, como DNS, firewall ou certificado vencido.
+
+Os containers usam `restart: unless-stopped`: se algum cair, o Docker o sobe de novo. Para
+voltarem sozinhos depois de um reboot do servidor, deixe o serviço do Docker habilitado
+(`sudo systemctl enable docker`).
+
+## 7. Conferir de fora
 
 ```bash
 # certificado, cadeia e protocolo
@@ -143,7 +207,7 @@ openssl s_client -connect seu-dominio:443 -tls1_2 </dev/null 2>&1 | grep "Protoc
 
 Para uma avaliação pública e independente, rode o seu domínio em <https://www.ssllabs.com/ssltest/>.
 
-## 7. Problemas comuns
+## 8. Problemas comuns
 
 | Sintoma | Causa provável |
 |---|---|

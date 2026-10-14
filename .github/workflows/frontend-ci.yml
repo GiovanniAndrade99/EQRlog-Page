@@ -1,0 +1,26 @@
+name: Frontend CI
+
+on:
+  push:
+    paths:
+      - "frontend/**"
+      - ".github/workflows/frontend-ci.yml"
+  pull_request:
+    paths:
+      - "frontend/**"
+      - ".github/workflows/frontend-ci.yml"
+
+jobs:
+  assets-version:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      # CSS/JS ficam 1 ano em cache no navegador: se um arquivo mudou e o ?v=
+      # nos HTML nao, os visitantes continuariam com a versao antiga.
+      - run: npm run assets:check
