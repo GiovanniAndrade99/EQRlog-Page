@@ -35,6 +35,16 @@ describe("contactSchema", () => {
     expect(contactSchema.safeParse(valid).success).toBe(true);
   });
 
+  it("accepts a freight quote with its extra fields", () => {
+    const quote = {
+      ...valid,
+      kind: "QUOTE",
+      message: "Origem: Campinas / SP\nDestino: Curitiba / PR",
+      extra: { origin: "Campinas / SP", destination: "Curitiba / PR", cargoType: "Lotação (FTL)", pickupDate: "2026-11-03", weightKg: "12000", phone: "11 90000-0000", volume: "18 pallets" },
+    };
+    expect(contactSchema.safeParse(quote).success).toBe(true);
+  });
+
   it("requires explicit consent", () => {
     expect(contactSchema.safeParse({ ...valid, consent: false }).success).toBe(false);
     expect(contactSchema.safeParse({ ...valid, consent: undefined }).success).toBe(false);

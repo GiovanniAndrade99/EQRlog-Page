@@ -11,7 +11,7 @@ import { prisma } from "@infrastructure/database/prismaClient";
 import { FieldEncryption } from "@infrastructure/security/FieldEncryption";
 import { PrismaContactMessageRepository } from "@infrastructure/database/PrismaContactMessageRepository";
 
-const LABELS = { PARTNERSHIP: "Parceria/investimento", QUESTION: "Duvida", CAREER: "Candidatura" } as const;
+const LABELS = { PARTNERSHIP: "Parceria/investimento", QUESTION: "Duvida", CAREER: "Candidatura", QUOTE: "Cotacao de frete" } as const;
 
 async function main(): Promise<void> {
   const limit = Math.min(Math.max(Number(process.argv[2]) || 50, 1), 1000);

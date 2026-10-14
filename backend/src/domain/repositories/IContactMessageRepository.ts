@@ -1,4 +1,4 @@
-export type ContactKind = "PARTNERSHIP" | "QUESTION" | "CAREER";
+export type ContactKind = "PARTNERSHIP" | "QUESTION" | "CAREER" | "QUOTE";
 
 export interface ContactMessageData {
   id: string;

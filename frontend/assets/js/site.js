@@ -303,7 +303,7 @@
   // portas diferentes; em producao a API responde na mesma origem (/api).
   var API_BASE = ((location.hostname === 'localhost' || location.hostname === '127.0.0.1') && location.port !== '3000')
     ? 'http://localhost:3000' : '';
-  var FORM_KINDS = { 'painel-parceria': 'PARTNERSHIP', 'painel-duvidas': 'QUESTION', 'painel-carreiras': 'CAREER' };
+  var FORM_KINDS = { 'painel-parceria': 'PARTNERSHIP', 'painel-cotacao': 'QUOTE', 'painel-duvidas': 'QUESTION', 'painel-carreiras': 'CAREER' };
 
   var recaptchaPromise = null;
   function loadRecaptcha(){
@@ -336,18 +336,41 @@
     return field ? field.value.trim() : '';
   }
 
+  // Cotacao: observacoes sao opcionais, entao a mensagem gravada e um resumo
+  // dos dados do frete (+ observacoes, se houver) — a API exige mensagem.
+  function buildQuoteMessage(form){
+    var lines = [
+      'Origem: ' + fieldValue(form, 'origem'),
+      'Destino: ' + fieldValue(form, 'destino'),
+      'Carga: ' + fieldValue(form, 'carga'),
+      'Coleta: ' + fieldValue(form, 'data'),
+      'Peso: ' + fieldValue(form, 'peso') + ' kg'
+    ];
+    if(fieldValue(form, 'volume')) lines.push('Volume: ' + fieldValue(form, 'volume'));
+    if(fieldValue(form, 'mensagem')) lines.push('', fieldValue(form, 'mensagem'));
+    return lines.join('\n');
+  }
+
   function buildPayload(form){
+    var isQuote = FORM_KINDS[form.id] === 'QUOTE';
     return {
       kind: FORM_KINDS[form.id],
       name: fieldValue(form, 'nome'),
       email: fieldValue(form, 'email'),
-      message: fieldValue(form, 'mensagem'),
+      message: isQuote ? buildQuoteMessage(form) : fieldValue(form, 'mensagem'),
       consent: !!(form.elements.consentimento && form.elements.consentimento.checked),
       extra: {
         company: fieldValue(form, 'empresa'),
         profile: fieldValue(form, 'perfil'),
         area: fieldValue(form, 'area'),
-        link: fieldValue(form, 'link')
+        link: fieldValue(form, 'link'),
+        phone: fieldValue(form, 'telefone'),
+        origin: fieldValue(form, 'origem'),
+        destination: fieldValue(form, 'destino'),
+        cargoType: fieldValue(form, 'carga'),
+        pickupDate: fieldValue(form, 'data'),
+        weightKg: fieldValue(form, 'peso'),
+        volume: fieldValue(form, 'volume')
       },
       website: fieldValue(form, 'website')
     };

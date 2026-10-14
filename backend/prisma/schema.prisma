@@ -39,6 +39,7 @@ enum ContactKind {
   PARTNERSHIP // parceria / investimento
   QUESTION // duvida sobre o produto
   CAREER // candidatura espontanea
+  QUOTE // pedido de cotacao de frete
 }
 
 model User {
@@ -120,7 +121,7 @@ model ContactMessage {
   nameEncrypted    String
   emailEncrypted   String
   messageEncrypted String
-  extraEncrypted   String? // JSON cifrado: empresa, perfil, area, link, nome do curriculo
+  extraEncrypted   String? // JSON cifrado: empresa, perfil, area, link, nome do curriculo, dados da cotacao
   consentAt        DateTime
   createdAt        DateTime    @default(now())
 

@@ -75,16 +75,21 @@ section{padding:96px 0;}
 /* NAV */
 header{
   position:sticky; top:0; z-index:50; backdrop-filter:blur(10px);
-  background:rgba(247,248,246,0.86); border-bottom:1px solid var(--line);
+  background:rgba(15,28,42,0.92); border-bottom:1px solid rgba(255,255,255,.08);
+}
+/* header navy: a logo definitiva tem "EQR" em branco, entao precisa de fundo escuro */
+header .nav-links{color:#b9c6d1;}
+header .nav-links a:hover, header .nav-links a.active{color:#fff;}
+header .btn-ghost{color:#e8eef3; border-color:rgba(255,255,255,.28);}
+header .btn-ghost:hover{background:rgba(255,255,255,.08); border-color:var(--gold); color:var(--gold-soft);}
+header .nav-toggle{color:#fff; border-color:rgba(255,255,255,.28);}
+@media (max-width:860px){
+  header .nav-links{border-top-color:rgba(255,255,255,.12);}
+  header .nav-links a{border-bottom-color:rgba(255,255,255,.12);}
 }
 nav{display:flex; align-items:center; justify-content:space-between; padding:14px 0; gap:20px;}
 .logo{display:flex; align-items:center; gap:12px;}
-.logo-img{height:30px; width:auto; display:block;}
-.logo-divider{width:1px; height:22px; background:var(--line);}
-.logo-sub{
-  font-family:'Space Mono', monospace; font-size:0.76rem; letter-spacing:0.14em; text-transform:uppercase;
-  font-weight:700; color:var(--gold-dark);
-}
+.logo-img{height:42px; width:auto; display:block;}
 .nav-links{display:flex; gap:28px; font-size:0.9rem; color:var(--muted);}
 .nav-links a{position:relative; transition:color .2s;}
 .nav-links a::after{
@@ -436,8 +441,8 @@ nav{display:flex; align-items:center; justify-content:space-between; padding:14p
   .gphoto-tall{ grid-row:span 2; }
 }
 @media (max-width:560px){
-  .gallery-grid{ grid-template-columns:1fr; }
-  .gphoto-tall{ grid-row:auto; height:220px; }
+  .gallery-grid{ grid-template-columns:1fr; grid-auto-rows:200px; }
+  .gphoto-tall{ grid-row:auto; }
 }
 
 /* COMO FUNCIONA — grid assimetrico de cards numerados, no espirito do bloco
@@ -828,6 +833,11 @@ nav{display:flex; align-items:center; justify-content:space-between; padding:14p
 }
 .contact-tab svg{ width:16px; height:16px; flex-shrink:0; }
 .contact-tab:hover{ color:var(--ink); }
+.quote-intro{ font-size:0.9rem; color:var(--muted); margin:0 0 18px; text-align:left; }
+@media (max-width:560px){
+  .contact-tab{ min-width:0; padding:10px 6px; font-size:0.8rem; white-space:nowrap; }
+  .contact-tab svg{ display:none; }
+}
 .contact-tab.active{ background:var(--cream2); border-color:var(--gold-soft); color:var(--gold-ink); }
 .contact-panel{ display:none; }
 .contact-panel.active{ display:block; animation:panelIn .35s ease; }
@@ -918,8 +928,6 @@ footer::before{
   background:linear-gradient(90deg, transparent, var(--gold-dark), var(--gold), var(--gold-soft), transparent);
   opacity:.7;
 }
-footer .logo-divider{ background:rgba(255,255,255,.22); }
-footer .logo-sub{ color:var(--gold); }
 .footer-top{ padding:64px 0 40px; display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:40px; }
 .footer-brand .logo{ margin-bottom:14px; }
 .footer-brand p{ color:#8fa2b1; font-size:0.88rem; max-width:280px; margin-bottom:18px; }

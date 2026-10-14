@@ -44,7 +44,7 @@ Hoje o repositório reúne **duas partes independentes**: o site institucional (
 
 ## Site institucional
 
-HTML/CSS/JS puro, sem build. Identidade "EQR see.trust" — navy/dourado/creme, tipografia Montserrat + Space Mono. Banner de consentimento de cookies (LGPD) antes de carregar o Google Analytics.
+HTML/CSS/JS puro, sem build. Identidade "EQR.log" — navy/dourado/creme, tipografia Montserrat + Space Mono. Banner de consentimento de cookies (LGPD) antes de carregar o Google Analytics.
 
 Para publicar (Vercel/Netlify/GitHub Pages), aponte o **diretório raiz do deploy para `frontend/`**.
 

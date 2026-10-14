@@ -14,20 +14,20 @@
 <meta property="og:url" content="https://eqrlog.app/contato.html">
 <meta property="og:title" content="Contato — EqrLog">
 <meta property="og:description" content="Fale com o fundador da EqrLog sobre parceria, investimento ou tire suas dúvidas sobre o produto.">
-<meta property="og:image" content="https://eqrlog.app/assets/img/logo-eqr-see-trust.webp">
-<meta property="og:image:width" content="275">
-<meta property="og:image:height" content="99">
+<meta property="og:image" content="https://eqrlog.app/assets/img/og-eqr-log.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Contato — EqrLog">
 <meta name="twitter:description" content="Fale com o fundador da EqrLog sobre parceria, investimento ou tire suas dúvidas sobre o produto.">
-<meta name="twitter:image" content="https://eqrlog.app/assets/img/logo-eqr-see-trust.webp">
+<meta name="twitter:image" content="https://eqrlog.app/assets/img/og-eqr-log.png">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
   "name": "EqrLog",
   "url": "https://eqrlog.app/",
-  "logo": "https://eqrlog.app/assets/img/logo-eqr-see-trust.webp",
+  "logo": "https://eqrlog.app/assets/img/og-eqr-log.png",
   "email": "giovanniaa052@gmail.com",
   "address": {
     "@type": "PostalAddress",
@@ -53,9 +53,7 @@
   <div class="wrap">
     <nav>
       <a href="eqrlog-landing.html" class="logo">
-        <img src="assets/img/logo-eqr-see-trust.webp" alt="EQR see.trust" class="logo-img">
-        <span class="logo-divider" aria-hidden="true"></span>
-        <span class="logo-sub">Log</span>
+        <img src="assets/img/logo-eqr-log.webp" alt="EQR.log" class="logo-img" width="132" height="42">
       </a>
       <div class="nav-links">
         <a href="eqrlog-landing.html#produto">Produto</a>
@@ -102,7 +100,11 @@
       <div class="contact-tabs" role="tablist">
         <button type="button" class="contact-tab active" data-panel="painel-parceria">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14 4 9.5 8.5 5"></path><path d="M4 9.5h9a4 4 0 0 1 4 4v.5"></path><path d="M15.5 10 20 14.5 15.5 19"></path><path d="M20 14.5h-9a4 4 0 0 1-4-4V10"></path></svg>
-          Parceria &amp; investimento
+          Parceria
+        </button>
+        <button type="button" class="contact-tab" data-panel="painel-cotacao">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3z"></path><path d="M14 10h4l3 3v3h-7"></path><circle cx="7" cy="17.5" r="1.8"></circle><circle cx="17" cy="17.5" r="1.8"></circle></svg>
+          Cotação
         </button>
         <button type="button" class="contact-tab" data-panel="painel-duvidas">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.2a2.5 2.5 0 0 1 4.9.8c0 1.7-2.4 1.9-2.4 3.5"></path><circle cx="12" cy="16.6" r="0.9" fill="currentColor" stroke="none"></circle></svg>
@@ -151,6 +153,82 @@
           <div class="form-toast" role="status" aria-live="polite"></div>
         </form>
 
+        <!-- ---- Cotacao de frete ---- -->
+        <form class="contact-panel" id="painel-cotacao" data-subject="EqrLog — Pedido de cotação de frete" novalidate>
+          <p class="quote-intro">Conte pra onde, o quê, quando e quanto pesa. A gente devolve a cotação no seu e-mail.</p>
+          <div class="field-row">
+            <div class="field">
+              <label for="c-nome">Nome</label>
+              <input type="text" id="c-nome" name="nome" required placeholder="Seu nome">
+            </div>
+            <div class="field">
+              <label for="c-email">E-mail</label>
+              <input type="email" id="c-email" name="email" required placeholder="voce@empresa.com">
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="c-empresa">Empresa (opcional)</label>
+              <input type="text" id="c-empresa" name="empresa" placeholder="Nome da empresa">
+            </div>
+            <div class="field">
+              <label for="c-telefone">Telefone / WhatsApp (opcional)</label>
+              <input type="tel" id="c-telefone" name="telefone" placeholder="(11) 90000-0000">
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="c-origem">Origem (cidade / UF)</label>
+              <input type="text" id="c-origem" name="origem" required placeholder="Ex.: Campinas / SP">
+            </div>
+            <div class="field">
+              <label for="c-destino">Destino (cidade / UF)</label>
+              <input type="text" id="c-destino" name="destino" required placeholder="Ex.: Curitiba / PR">
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="c-carga">Tipo de carga</label>
+              <select id="c-carga" name="carga" required>
+                <option value="" disabled selected>Selecione</option>
+                <option value="Fracionada (LTL)">Fracionada (LTL)</option>
+                <option value="Lotação (FTL)">Lotação (FTL)</option>
+                <option value="Granel">Granel</option>
+                <option value="Carga indivisível / especial">Carga indivisível / especial</option>
+                <option value="Refrigerada">Refrigerada</option>
+                <option value="Perigosa">Perigosa</option>
+                <option value="Outra">Outra</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="c-data">Data da coleta</label>
+              <input type="date" id="c-data" name="data" required>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="c-peso">Peso total (kg)</label>
+              <input type="number" id="c-peso" name="peso" required min="1" step="any" inputmode="decimal" placeholder="Ex.: 12000">
+            </div>
+            <div class="field">
+              <label for="c-volume">Volume / dimensões (opcional)</label>
+              <input type="text" id="c-volume" name="volume" placeholder="Ex.: 18 pallets, 2,4 × 1,2 × 1,5 m">
+            </div>
+          </div>
+          <div class="field">
+            <label for="c-msg">Observações (opcional)</label>
+            <textarea id="c-msg" name="mensagem" placeholder="Valor da mercadoria, janela de entrega, ajudante, seguro — o que ajudar no preço."></textarea>
+          </div>
+          <div class="field-consent">
+            <input type="checkbox" id="c-consent" name="consentimento" required>
+            <label for="c-consent">Li e concordo com a <a href="privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>, e autorizo o uso dos meus dados para responder este contato.</label>
+          </div>
+          <div class="hp-field" aria-hidden="true"><label for="hp-3">Não preencha este campo</label><input type="text" id="hp-3" name="website" tabindex="-1" autocomplete="off"></div>
+          <p class="recaptcha-note">Protegido por reCAPTCHA — valem a <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Política de Privacidade</a> e os <a href="https://policies.google.com/terms" target="_blank" rel="noopener">Termos de Serviço</a> do Google.</p>
+          <button type="submit" class="btn btn-primary magnetic">Pedir cotação →</button>
+          <div class="form-toast" role="status" aria-live="polite"></div>
+        </form>
+
         <!-- ---- Duvidas ---- -->
         <form class="contact-panel" id="painel-duvidas" data-subject="EqrLog — Dúvida sobre o produto" novalidate>
           <div class="faq-block">
@@ -162,7 +240,7 @@
               </details>
               <details class="faq-item">
                 <summary>Quanto custa usar o EqrLog?</summary>
-                <p>Ainda não temos um preço fechado — o produto está em fase de validação com o primeiro cliente-piloto antes de definir planos e valores. Se quiser conversar sobre isso, use a aba <a href="#painel-parceria" data-panel="painel-parceria">Parceria &amp; investimento</a>.</p>
+                <p>Ainda não temos um preço fechado — o produto está em fase de validação com o primeiro cliente-piloto antes de definir planos e valores. Se quiser conversar sobre isso, use a aba <a href="#painel-parceria" data-panel="painel-parceria">Parceria</a>.</p>
               </details>
               <details class="faq-item">
                 <summary>Quais tipos de carga o sistema já cobre?</summary>
@@ -223,11 +301,11 @@
         <figcaption>Onde a carga começa</figcaption>
       </figure>
       <figure class="gphoto">
-        <img src="assets/img/contato-container.webp" width="900" height="1475" alt="Caminhão carregando um grande container" loading="lazy">
+        <img src="assets/img/eqrlog-carreta-campo.webp" width="1200" height="606" alt="Carreta EQR.log rodando numa estrada entre plantações" loading="lazy">
         <figcaption>Cada container, uma viagem</figcaption>
       </figure>
       <figure class="gphoto">
-        <img src="assets/img/frota-carga-especial.webp" width="900" height="505" alt="Caminhões transportando carga especial na rodovia" loading="lazy">
+        <img src="assets/img/eqrlog-carreta-por-do-sol-2.webp" width="1200" height="900" alt="Carreta EQR.log na rodovia ao pôr do sol" loading="lazy">
         <figcaption>Toda carga, o mesmo rigor</figcaption>
       </figure>
     </div>
@@ -239,9 +317,7 @@
     <div class="footer-top">
       <div class="footer-brand">
         <div class="logo">
-          <img src="assets/img/logo-eqr-see-trust.webp" alt="EQR see.trust" class="logo-img">
-          <span class="logo-divider" aria-hidden="true"></span>
-          <span class="logo-sub">Log</span>
+          <img src="assets/img/logo-eqr-log.webp" alt="EQR.log" class="logo-img" width="132" height="42">
         </div>
         <p>Plataforma de gestão e rastreamento de cargas para transportadoras. Documento de apresentação — dados de produto sujeitos a evolução.</p>
         <div class="footer-social">
@@ -277,6 +353,7 @@
           <li><a href="mailto:giovanniaa052@gmail.com">giovanniaa052@gmail.com</a></li>
           <li><a href="#painel-parceria">Falar sobre investimento</a></li>
           <li><a href="#painel-duvidas">Tirar uma dúvida</a></li>
+          <li><a href="#painel-cotacao">Pedir cotação</a></li>
         </ul>
       </div>
     </div>
