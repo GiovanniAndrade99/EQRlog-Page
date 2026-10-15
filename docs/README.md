@@ -2,8 +2,7 @@
 
 Plataforma de gestão e rastreamento de cargas para transportadoras. Este repositório reúne o material de apresentação do produto (site institucional) e a implementação técnica (backend), usados como base para conversas com **parceiros, investidores e o primeiro cliente-piloto**.
 
-> **Estágio atual:** protótipo funcional, pré-operação. Ainda não há cliente em produção — o objetivo deste material é justamente validar a tese e encontrar o primeiro parceiro fundador.
-
+> 
 ## Estrutura do repositório
 
 ```
