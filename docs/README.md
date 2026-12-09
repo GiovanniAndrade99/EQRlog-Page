@@ -1,6 +1,6 @@
 # EqrLog
 
-Site da **EQR.log**, transportadora de cargas com matriz em Ribeirão Preto (SP) e filial em Uberaba (MG) (CNPJ 57.039.604/0001-69, RNTRC 059365000). Domínio: [eqrlog.com.br](https://eqrlog.com.br).
+Site da **EQR.log**, transportadora de cargas com matriz em Ribeirão Preto (SP) e filial em Uberaba (MG) 
 
 Este repositório reúne o site institucional (frontend) e a API que recebe os formulários de cotação, parceria, dúvidas e carreiras (backend). O sistema próprio de acompanhamento de cargas da empresa está em desenvolvimento e **não faz parte deste repositório**; o site o cita uma única vez, na seção "Como trabalhamos".
 
