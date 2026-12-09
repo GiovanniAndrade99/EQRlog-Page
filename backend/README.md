@@ -39,6 +39,7 @@ Toda requisição recebe um **UUID único** (`req.requestId`):
 Via [pino](https://getpino.io/), em JSON em produção (`LOG_FORMAT=json`).
 
 - **Redação automática**: `password`, `token`, `authorization`, `cookie` nunca aparecem em texto puro nos logs (`shared/logging/logger.ts`).
+- **IP anonimizado**: qualquer campo `ip` é reduzido antes de ir para o log (IPv4 /24, IPv6 /48), em `shared/logging/anonymizeIp.ts`.
 - **Log de auditoria** (`logger.audit(...)`): eventos de segurança (rate limit excedido, reCAPTCHA recusado, honeypot acionado).
 - Em desenvolvimento (`LOG_FORMAT=pretty`), os logs saem legíveis via `pino-pretty`.
 

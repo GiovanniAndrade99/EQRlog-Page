@@ -1,8 +1,9 @@
 # EqrLog
 
-Plataforma de gestão e rastreamento de cargas para transportadoras. Este repositório reúne o material de apresentação do produto (site institucional) e a implementação técnica (backend), usados como base para conversas com **parceiros, investidores e o primeiro cliente-piloto**.
+Site da **EQR.log**, transportadora de cargas com matriz em Ribeirão Preto (SP) e filial em Uberaba (MG) (CNPJ 57.039.604/0001-69, RNTRC 059365000). Domínio: [eqrlog.com.br](https://eqrlog.com.br).
 
-> 
+Este repositório reúne o site institucional (frontend) e a API que recebe os formulários de cotação, parceria, dúvidas e carreiras (backend). O sistema próprio de acompanhamento de cargas da empresa está em desenvolvimento e **não faz parte deste repositório**; o site o cita uma única vez, na seção "Como trabalhamos".
+
 ## Estrutura do repositório
 
 ```
@@ -11,7 +12,7 @@ Plataforma de gestão e rastreamento de cargas para transportadoras. Este reposi
 │   ├── eqrlog-landing.html   → página principal
 │   ├── cargas.html           → tipos de carga
 │   ├── frota.html            → tipos de veículo
-│   ├── contato.html          → contato (parceria/investimento, dúvidas)
+│   ├── contato.html          → contato (cotação, parceria, dúvidas)
 │   ├── carreiras.html        → carreiras
 │   ├── glossario.html        → glossário de logística
 │   ├── privacidade.html      → política de privacidade (LGPD)
@@ -33,13 +34,15 @@ Plataforma de gestão e rastreamento de cargas para transportadoras. Este reposi
     └── DEPLOY-VERCEL.md        → publicação do site e da API na Vercel
 ```
 
-Hoje o repositório reúne **duas partes independentes**: o site institucional (material de marketing estático, sem login) e o backend (API que recebe os formulários do site).
+Hoje o repositório reúne **duas partes independentes**: o site institucional (estático, sem login) e o backend (API que recebe os formulários do site).
 
 ## Site institucional
 
 HTML/CSS/JS puro, sem build. Identidade "EQR.log" — navy/dourado/creme, tipografia Montserrat + Space Mono. Banner de consentimento de cookies (LGPD) antes de carregar o Google Analytics.
 
-Para publicar (Vercel/Netlify/GitHub Pages), aponte o **diretório raiz do deploy para `frontend/`**.
+Ao alterar CSS/JS, rode `npm run assets:version` dentro de `frontend/` para atualizar o `?v=` (cache busting) em todas as páginas; `npm run assets:check` confere se está tudo em dia.
+
+Publicação na Vercel com o **diretório raiz do projeto em `frontend/`**; os cabeçalhos de segurança (CSP, HSTS etc.) ficam em `frontend/vercel.json`. Passo a passo em [DEPLOY-VERCEL.md](DEPLOY-VERCEL.md).
 
 ## Backend
 
@@ -63,4 +66,4 @@ npx serve -l 5000 .
 
 ## Licença / uso
 
-Repositório privado. Conteúdo institucional é material de apresentação para fins de captação — não constitui oferta de investimento.
+Repositório privado. Conteúdo institucional da EQR.log.
