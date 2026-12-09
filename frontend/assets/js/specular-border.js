@@ -10,9 +10,9 @@
 // borda existente (border-glow.js) e do glow interno (magic-bento.js) —
 // as tres camadas sao independentes, sem conflito de z-index.
 //
-// OGL vem via CDN em ESM; se o navegador nao suportar WebGL2 ou o import
-// falhar, o card so fica sem o traco de luz extra (sem quebrar nada).
-import { Renderer, Program, Mesh, Triangle, Color } from 'https://cdn.jsdelivr.net/npm/ogl@1.0.11/+esm';
+// OGL fica copiado em assets/js/vendor (sem CDN de terceiros). Se o navegador
+// nao suportar WebGL2, o card so fica sem o traco de luz extra (sem quebrar nada).
+import { Renderer, Program, Mesh, Triangle, Color } from './vendor/ogl.min.js';
 
 const PAD = 20;
 
