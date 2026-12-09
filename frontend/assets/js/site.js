@@ -300,9 +300,9 @@
   // --------------------------------------------------------------------
   var RECAPTCHA_SITE_KEY = '6Ld-n9ktAAAAADDImRRfS223Hg6u4PCRY5JU4e5N'; // chave publica
   // Em desenvolvimento o site (Live Server, porta 5500) e a API (3000) ficam em
-  // portas diferentes. Em producao a API fica no Render (hospedagem gratuita);
+  // portas diferentes. Em producao a API fica na Vercel (projeto eqrlog-api);
   // se o site e a API passarem a responder no mesmo dominio, use ''.
-  var API_PRODUCTION = 'https://eqrlog-api.onrender.com';
+  var API_PRODUCTION = 'https://eqrlog-api.vercel.app';
   var API_BASE = (location.hostname === 'localhost' || location.hostname === '127.0.0.1')
     ? (location.port === '3000' ? '' : 'http://localhost:3000')
     : API_PRODUCTION;
