@@ -8,7 +8,7 @@
 (function(){
   var REDUCE_MOTION = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var FINE_POINTER = window.matchMedia && window.matchMedia('(hover:hover) and (pointer:fine)').matches;
-  var CONTACT_EMAIL = 'comercial@eqrlog.com.br';
+  var CONTACT_EMAIL = 'luiz.flavio@eqrlog.com.br';
 
   // --------------------------------------------------------------------
   // Dropdown do menu (Carreiras / Glossario / Fale conosco) no header:
@@ -302,7 +302,7 @@
   // Em desenvolvimento o site (Live Server, porta 5500) e a API (3000) ficam em
   // portas diferentes. Em producao a API fica na Vercel (projeto eqrlog-api);
   // se o site e a API passarem a responder no mesmo dominio, use ''.
-  var API_PRODUCTION = 'https://eqrlog-api.vercel.app';
+  var API_PRODUCTION = 'https://api.eqrlog.com.br';
   var API_BASE = (location.hostname === 'localhost' || location.hostname === '127.0.0.1')
     ? (location.port === '3000' ? '' : 'http://localhost:3000')
     : API_PRODUCTION;
