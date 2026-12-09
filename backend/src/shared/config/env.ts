@@ -34,13 +34,6 @@ const envSchema = z.object({
   // producao e obrigatorio declarar — ver superRefine abaixo.
   TRUST_PROXY_HOPS: z.preprocess(emptyAsUndefined, z.coerce.number().int().min(0).max(10).optional()),
 
-  // Token exigido (Authorization: Bearer ...) pra ler /health/metrics.
-  // Sem ele, a rota de metricas fica desligada (404).
-  METRICS_TOKEN: z.preprocess(
-    emptyAsUndefined,
-    z.string().min(32, "METRICS_TOKEN deve ter pelo menos 32 caracteres").optional(),
-  ),
-
   LOG_LEVEL: z.enum(["fatal", "error", "warn", "info", "debug", "trace", "silent"]).default("info"),
   LOG_FORMAT: z.enum(["json", "pretty"]).default("json"),
 
@@ -57,7 +50,7 @@ const envSchema = z.object({
   SMTP_SECURE: z.preprocess((v) => v === "true" || v === "1", z.boolean()).default(false),
   SMTP_USER: z.preprocess(emptyAsUndefined, z.string().min(1).optional()),
   SMTP_PASS: z.preprocess(emptyAsUndefined, z.string().min(1).optional()),
-  CONTACT_NOTIFY_TO: z.string().email().default("comercial@eqrlog.com.br"),
+  CONTACT_NOTIFY_TO: z.string().email().default("luiz.flavio@eqrlog.com.br"),
   CONTACT_NOTIFY_FROM: z.preprocess(emptyAsUndefined, z.string().min(3).optional()),
 }).superRefine((data, ctx) => {
   // Errar pra qualquer lado em producao e ruim: confiar em hops demais abre
@@ -66,7 +59,7 @@ const envSchema = z.object({
   // Por isso nao existe default silencioso aqui — quem faz o deploy decide.
   if (data.NODE_ENV === "production" && data.TRUST_PROXY_HOPS === undefined) {
     ctx.addIssue({
-      code: z.ZodIssueCode.custom,
+      code: "custom",
       path: ["TRUST_PROXY_HOPS"],
       message: "Em producao, TRUST_PROXY_HOPS deve ser definido explicitamente (0 = API exposta direto, 1 = atras de um proxy/load balancer, etc.)",
     });
@@ -74,14 +67,14 @@ const envSchema = z.object({
 
   if (data.NODE_ENV === "production" && !data.RECAPTCHA_SECRET_KEY) {
     ctx.addIssue({
-      code: z.ZodIssueCode.custom,
+      code: "custom",
       path: ["RECAPTCHA_SECRET_KEY"],
       message: "RECAPTCHA_SECRET_KEY e obrigatoria em producao",
     });
   }
   if (data.NODE_ENV === "production" && !data.RECAPTCHA_ALLOWED_HOSTNAMES.trim()) {
     ctx.addIssue({
-      code: z.ZodIssueCode.custom,
+      code: "custom",
       path: ["RECAPTCHA_ALLOWED_HOSTNAMES"],
       message: "RECAPTCHA_ALLOWED_HOSTNAMES deve listar os dominios autorizados em producao",
     });
@@ -94,7 +87,7 @@ const envSchema = z.object({
   // de proposito.
   if (data.NODE_ENV === "production" && !/[?&]sslmode=/.test(data.DATABASE_URL)) {
     ctx.addIssue({
-      code: z.ZodIssueCode.custom,
+      code: "custom",
       path: ["DATABASE_URL"],
       message: "Em producao, DATABASE_URL deve definir sslmode explicitamente (ex.: sslmode=require para banco gerenciado)",
     });

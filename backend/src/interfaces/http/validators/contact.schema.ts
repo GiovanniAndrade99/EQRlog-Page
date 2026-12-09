@@ -8,7 +8,7 @@ export const contactSchema = z.object({
   email: z.string().trim().email("E-mail invalido").max(254),
   message: z.string().trim().min(5, "Mensagem muito curta").max(4000),
   // LGPD: sem consentimento explicito, nada e gravado.
-  consent: z.literal(true, { errorMap: () => ({ message: "E necessario aceitar a Politica de Privacidade" }) }),
+  consent: z.literal(true, { error: "E necessario aceitar a Politica de Privacidade" }),
   // Campos especificos de cada formulario (todos opcionais, tamanho limitado).
   extra: z
     .object({

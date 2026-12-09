@@ -1,7 +1,7 @@
 import { NextFunction, Request, Response } from "express";
-import { AnyZodObject, ZodEffects } from "zod";
+import { ZodType } from "zod";
 
-type Schema = AnyZodObject | ZodEffects<AnyZodObject>;
+type Schema = ZodType;
 
 export interface ValidationSchemas {
   body?: Schema;
