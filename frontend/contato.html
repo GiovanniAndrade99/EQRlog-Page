@@ -5,26 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!-- Google Analytics so carrega depois que o visitante aceita o banner
      de cookies (LGPD) — ver assets/js/cookie-consent.js. -->
-<title>Contato — EqrLog</title>
-<meta name="description" content="Fale com o fundador da EqrLog sobre parceria ou tire suas dúvidas sobre o produto.">
+<title>Contato | EqrLog</title>
+<meta name="description" content="Peça uma cotação de frete, fale sobre parceria ou tire suas dúvidas com a equipe da EQR.log.">
 <link rel="canonical" href="https://eqrlog.com.br/contato.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="EqrLog">
 <meta property="og:url" content="https://eqrlog.com.br/contato.html">
-<meta property="og:title" content="Contato — EqrLog">
-<meta property="og:description" content="Fale com o fundador da EqrLog sobre parceria ou tire suas dúvidas sobre o produto.">
+<meta property="og:title" content="Contato | EqrLog">
+<meta property="og:description" content="Peça uma cotação de frete, fale sobre parceria ou tire suas dúvidas com a equipe da EQR.log.">
 <meta property="og:image" content="https://eqrlog.com.br/assets/img/og-eqr-log.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Contato — EqrLog">
-<meta name="twitter:description" content="Fale com o fundador da EqrLog sobre parceria ou tire suas dúvidas sobre o produto.">
+<meta name="twitter:title" content="Contato | EqrLog">
+<meta name="twitter:description" content="Peça uma cotação de frete, fale sobre parceria ou tire suas dúvidas com a equipe da EQR.log.">
 <meta name="twitter:image" content="https://eqrlog.com.br/assets/img/og-eqr-log.png">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
+  "taxID": "57.039.604/0001-69",
   "name": "EqrLog",
   "url": "https://eqrlog.com.br/",
   "logo": "https://eqrlog.com.br/assets/img/og-eqr-log.png",
@@ -46,7 +47,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=d3a2b25889">
+<link rel="stylesheet" href="assets/css/site.css?v=bfcf85efac">
 </head>
 <body>
 
@@ -57,9 +58,9 @@
         <img src="assets/img/logo-eqr-log.webp" alt="EQR.log" class="logo-img" width="132" height="42">
       </a>
       <div class="nav-links">
-        <a href="eqrlog-landing.html#produto">Produto</a>
-        <a href="eqrlog-landing.html#mercado">Mercado</a>
-        <a href="eqrlog-landing.html#estagio">Plataforma</a>
+        <a href="eqrlog-landing.html#produto">Soluções</a>
+        <a href="eqrlog-landing.html#mercado">O setor</a>
+        <a href="eqrlog-landing.html#estagio">Como trabalhamos</a>
       </div>
       <div class="nav-actions">
         <div class="nav-dropdown">
@@ -89,8 +90,8 @@
   <div class="contact-hero-bg" aria-hidden="true"></div>
   <div class="wrap reveal">
     <div class="eyebrow"><span class="dot"></span> Fale com a gente</div>
-    <h1 data-scramble-text data-duration="1000">Parceiros, clientes e gente com dúvidas — a conversa começa aqui</h1>
-    <p class="lead" data-scramble-text data-duration="1400">Escolha abaixo o motivo do seu contato. A mensagem já sai formatada, pronta pra revisar e enviar pro nosso e-mail — sem formulário indo pra lugar nenhum sem você conferir antes.</p>
+    <h1 data-scramble-text data-duration="1000">Parceiros, clientes e gente com dúvidas: a conversa começa aqui</h1>
+    <p class="lead" data-scramble-text data-duration="1400">Escolha abaixo o motivo do seu contato e preencha o formulário. A mensagem chega direto à nossa equipe e respondemos no e-mail que você informar.</p>
   </div>
 </section>
 
@@ -114,7 +115,7 @@
 
       <div>
         <!-- ---- Parceria / investimento ---- -->
-        <form class="contact-panel active" id="painel-parceria" data-subject="EqrLog — Interesse em parceria/investimento" novalidate>
+        <form class="contact-panel active" id="painel-parceria" data-subject="EqrLog: Interesse em parceria/investimento" novalidate>
           <div class="field-row">
             <div class="field">
               <label for="p-nome">Nome</label>
@@ -127,34 +128,35 @@
           </div>
           <div class="field-row">
             <div class="field">
-              <label for="p-empresa">Empresa / fundo (opcional)</label>
+              <label for="p-empresa">Empresa (opcional)</label>
               <input type="text" id="p-empresa" name="empresa" placeholder="Nome da organização">
             </div>
             <div class="field">
               <label for="p-perfil">Seu perfil</label>
               <select id="p-perfil" name="perfil">
-                <option value="Investidor">Investidor</option>
-                <option value="Transportadora interessada em piloto">Transportadora interessada em piloto</option>
+                <option value="Transportadora parceira">Transportadora parceira</option>
+                <option value="Cliente">Cliente</option>
+                <option value="Fornecedor">Fornecedor</option>
                 <option value="Outro tipo de parceria">Outro tipo de parceria</option>
               </select>
             </div>
           </div>
           <div class="field">
             <label for="p-msg">Mensagem</label>
-            <textarea id="p-msg" name="mensagem" required placeholder="Conte um pouco sobre o interesse — tese, operação, prazo, o que for relevante."></textarea>
+            <textarea id="p-msg" name="mensagem" required placeholder="Conte um pouco sobre o interesse: operação, prazo, o que for relevante."></textarea>
           </div>
           <div class="field-consent">
             <input type="checkbox" id="p-consent" name="consentimento" required>
             <label for="p-consent">Li e concordo com a <a href="privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>, e autorizo o uso dos meus dados para responder este contato.</label>
           </div>
           <div class="hp-field" aria-hidden="true"><label for="hp-1">Não preencha este campo</label><input type="text" id="hp-1" name="website" tabindex="-1" autocomplete="off"></div>
-          <p class="recaptcha-note">Protegido por reCAPTCHA — valem a <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Política de Privacidade</a> e os <a href="https://policies.google.com/terms" target="_blank" rel="noopener">Termos de Serviço</a> do Google.</p>
-          <button type="submit" class="btn btn-primary magnetic">Enviar para o fundador →</button>
+          <p class="recaptcha-note">Protegido por reCAPTCHA. Valem a <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Política de Privacidade</a> e os <a href="https://policies.google.com/terms" target="_blank" rel="noopener">Termos de Serviço</a> do Google.</p>
+          <button type="submit" class="btn btn-primary magnetic">Enviar mensagem →</button>
           <div class="form-toast" role="status" aria-live="polite"></div>
         </form>
 
         <!-- ---- Cotacao de frete ---- -->
-        <form class="contact-panel" id="painel-cotacao" data-subject="EqrLog — Pedido de cotação de frete" novalidate>
+        <form class="contact-panel" id="painel-cotacao" data-subject="EqrLog: Pedido de cotação de frete" novalidate>
           <p class="quote-intro">Conte pra onde, o quê, quando e quanto pesa. A gente devolve a cotação no seu e-mail.</p>
           <div class="field-row">
             <div class="field">
@@ -217,46 +219,46 @@
           </div>
           <div class="field">
             <label for="c-msg">Observações (opcional)</label>
-            <textarea id="c-msg" name="mensagem" placeholder="Valor da mercadoria, janela de entrega, ajudante, seguro — o que ajudar no preço."></textarea>
+            <textarea id="c-msg" name="mensagem" placeholder="Valor da mercadoria, horário de entrega, ajudante, seguro: o que ajudar no preço."></textarea>
           </div>
           <div class="field-consent">
             <input type="checkbox" id="c-consent" name="consentimento" required>
             <label for="c-consent">Li e concordo com a <a href="privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>, e autorizo o uso dos meus dados para responder este contato.</label>
           </div>
           <div class="hp-field" aria-hidden="true"><label for="hp-3">Não preencha este campo</label><input type="text" id="hp-3" name="website" tabindex="-1" autocomplete="off"></div>
-          <p class="recaptcha-note">Protegido por reCAPTCHA — valem a <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Política de Privacidade</a> e os <a href="https://policies.google.com/terms" target="_blank" rel="noopener">Termos de Serviço</a> do Google.</p>
+          <p class="recaptcha-note">Protegido por reCAPTCHA. Valem a <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Política de Privacidade</a> e os <a href="https://policies.google.com/terms" target="_blank" rel="noopener">Termos de Serviço</a> do Google.</p>
           <button type="submit" class="btn btn-primary magnetic">Pedir cotação →</button>
           <div class="form-toast" role="status" aria-live="polite"></div>
         </form>
 
         <!-- ---- Duvidas ---- -->
-        <form class="contact-panel" id="painel-duvidas" data-subject="EqrLog — Dúvida sobre o produto" novalidate>
+        <form class="contact-panel" id="painel-duvidas" data-subject="EqrLog: Dúvida pelo site" novalidate>
           <div class="faq-block">
             <h3 class="faq-title">Antes de escrever, veja se a resposta já está aqui</h3>
             <div class="faq-list">
               <details class="faq-item">
-                <summary>O EqrLog já está em operação com clientes?</summary>
-                <p>Sim. A EQR.log já está em operação e já tem clientes. A plataforma própria de rastreamento ainda é um protótipo em desenvolvimento, e hoje a operação usa outro sistema. Para saber como ela evolui, veja a seção <a href="eqrlog-landing.html#estagio">Onde estamos</a>.</p>
+                <summary>A EQR.log já está em operação com clientes?</summary>
+                <p>Sim. A EQR.log funciona normalmente e atende clientes com coletas, transferências e entregas intermunicipais e interestaduais. Veja mais em <a href="eqrlog-landing.html#estagio">Como trabalhamos</a>.</p>
               </details>
               <details class="faq-item">
-                <summary>Quanto custa usar o EqrLog?</summary>
-                <p>Ainda não temos um preço fechado — a plataforma própria está em desenvolvimento, então planos e valores ainda serão definidos. Se quiser conversar sobre isso, use a aba <a href="#painel-parceria" data-panel="painel-parceria">Parceria</a>.</p>
+                <summary>Quanto custa um frete?</summary>
+                <p>Cada frete é cotado individualmente, de acordo com o tipo de carga, a rota e o prazo. Para receber um valor, use a aba <a href="#painel-cotacao" data-panel="painel-cotacao">Cotação</a>.</p>
               </details>
               <details class="faq-item">
-                <summary>Quais tipos de carga o sistema já cobre?</summary>
-                <p>Fracionada (LTL), lotação (FTL) e granel/indivisível são as três categorias centrais do desenho atual. Carga seca, refrigerada e perigosa também têm regra própria mapeada. Detalhes em <a href="cargas.html">Tipos de carga</a>.</p>
+                <summary>Que tipos de carga vocês consideram?</summary>
+                <p>Cada carga é avaliada no pedido de cotação. Na página <a href="cargas.html">Tipos de carga</a> explicamos as principais categorias e os cuidados de cada uma.</p>
               </details>
               <details class="faq-item">
-                <summary>O motorista usa o EqrLog pelo celular?</summary>
-                <p>Sim. O sistema do motorista é pensado em torno das tecnologias que já citamos: checklist de saída, ponto de partida, previsão de chegada pelo Google Maps e registro de ocorrências. Ele é desenhado para o celular, para uso na estrada, e não só para o dashboard do escritório.</p>
+                <summary>Quais regiões vocês atendem?</summary>
+                <p>Temos matriz em Ribeirão Preto (SP) e filial em Uberaba (MG), e fazemos transporte entre cidades e estados. Conte a origem e o destino da sua carga na aba <a href="#painel-cotacao" data-panel="painel-cotacao">Cotação</a>.</p>
               </details>
               <details class="faq-item">
                 <summary>Como fica a segurança dos dados?</summary>
-                <p>Cuidamos bem dos seus dados: o que você envia pelos formulários do site fica guardado de forma protegida e só é usado para responder ao seu contato. Isso já funciona hoje, não é promessa para o futuro.</p>
+                <p>Cuidamos bem dos seus dados: o que você envia pelos formulários do site fica guardado de forma protegida e só é usado para responder ao seu contato.</p>
               </details>
               <details class="faq-item">
-                <summary>Não achei minha resposta — e agora?</summary>
-                <p>Escreva pra gente pelo formulário logo abaixo, ou direto pra <a href="mailto:luiz.flavio@eqrlog.com.br">luiz.flavio@eqrlog.com.br</a>. A mensagem já sai formatada com o motivo do contato.</p>
+                <summary>Não achei minha resposta. E agora?</summary>
+                <p>Escreva pra gente pelo formulário logo abaixo, ou direto pra <a href="mailto:luiz.flavio@eqrlog.com.br">luiz.flavio@eqrlog.com.br</a>. Respondemos no e-mail que você informar.</p>
               </details>
             </div>
           </div>
@@ -273,14 +275,14 @@
           </div>
           <div class="field">
             <label for="d-msg">Sua dúvida</label>
-            <textarea id="d-msg" name="mensagem" required placeholder="Pergunte o que quiser sobre o produto, o estágio atual ou como funciona."></textarea>
+            <textarea id="d-msg" name="mensagem" required placeholder="Pergunte o que quiser sobre fretes, prazos, regiões atendidas ou como trabalhamos."></textarea>
           </div>
           <div class="field-consent">
             <input type="checkbox" id="d-consent" name="consentimento" required>
             <label for="d-consent">Li e concordo com a <a href="privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>, e autorizo o uso dos meus dados para responder este contato.</label>
           </div>
           <div class="hp-field" aria-hidden="true"><label for="hp-2">Não preencha este campo</label><input type="text" id="hp-2" name="website" tabindex="-1" autocomplete="off"></div>
-          <p class="recaptcha-note">Protegido por reCAPTCHA — valem a <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Política de Privacidade</a> e os <a href="https://policies.google.com/terms" target="_blank" rel="noopener">Termos de Serviço</a> do Google.</p>
+          <p class="recaptcha-note">Protegido por reCAPTCHA. Valem a <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Política de Privacidade</a> e os <a href="https://policies.google.com/terms" target="_blank" rel="noopener">Termos de Serviço</a> do Google.</p>
           <button type="submit" class="btn btn-primary magnetic">Enviar pergunta →</button>
           <div class="form-toast" role="status" aria-live="polite"></div>
         </form>
@@ -319,20 +321,20 @@
         <div class="logo">
           <img src="assets/img/logo-eqr-log.webp" alt="EQR.log" class="logo-img" width="132" height="42">
         </div>
-        <p>Plataforma de gestão e rastreamento de cargas para transportadoras. Documento de apresentação — dados de produto sujeitos a evolução.</p>
+        <p>Transporte rodoviário de cargas, com matriz em Ribeirão Preto (SP) e filial em Uberaba (MG).</p>
         <div class="footer-social">
           <a href="https://wa.me/5511926145561?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20EQR.log%20e%20gostaria%20de%20falar%20sobre%20" target="_blank" rel="noopener" title="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.2-3.9A8.2 8.2 0 1 1 8 18.9z"/><path d="M9.2 8.6c.2 2.9 2.4 5.2 5.3 5.9l1.1-1.2-1.7-1-1 .7a5 5 0 0 1-2.2-2.2l.7-1-1-1.7z"/></svg></a>
           <a href="mailto:luiz.flavio@eqrlog.com.br" title="E-mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></a>
           <a href="carreiras.html" title="Carreiras"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7.5" width="18" height="12" rx="1.6"/><path d="M8.5 7.5V6a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v1.5"/><path d="M3 13h18"/></svg></a>
-          <a href="eqrlog-landing.html#produto" title="Produto">◆</a>
+          <a href="eqrlog-landing.html#produto" title="Soluções">◆</a>
         </div>
       </div>
       <div class="footer-col">
-        <h4>Produto</h4>
+        <h4>Soluções</h4>
         <ul>
-          <li><a href="eqrlog-landing.html#produto">Dashboard de operação</a></li>
+          <li><a href="eqrlog-landing.html#produto">Transporte de cargas</a></li>
           <li><a href="eqrlog-landing.html#como-funciona">Como funciona</a></li>
-          <li><a href="eqrlog-landing.html#estagio">Plataforma</a></li>
+          <li><a href="eqrlog-landing.html#estagio">Como trabalhamos</a></li>
           <li><a href="cargas.html">Tipos de carga</a></li>
           <li><a href="frota.html">Frota</a></li>
           <li><a href="glossario.html">Glossário</a></li>
@@ -342,14 +344,14 @@
         <h4>Empresa</h4>
         <ul>
           <li><a href="eqrlog-landing.html#valores">Valores</a></li>
-          <li><a href="eqrlog-landing.html#mercado">Mercado</a></li>
+          <li><a href="eqrlog-landing.html#mercado">O setor</a></li>
           <li><a href="carreiras.html">Trabalhe conosco</a></li>
         </ul>
       </div>
       <div class="footer-col">
         <h4>Contato</h4>
         <ul>
-          <li class="footer-location"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-7.2 7-12.2a7 7 0 1 0-14 0C5 13.8 12 21 12 21z"/><circle cx="12" cy="9" r="2.3"/></svg></span> Ribeirão Preto — SP, Brasil</li>
+          <li class="footer-location"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-7.2 7-12.2a7 7 0 1 0-14 0C5 13.8 12 21 12 21z"/><circle cx="12" cy="9" r="2.3"/></svg></span> Ribeirão Preto (SP) e Uberaba (MG)</li>
           <li><a href="https://wa.me/5511926145561?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20EQR.log%20e%20gostaria%20de%20falar%20sobre%20" target="_blank" rel="noopener">WhatsApp (11) 92614-5561</a></li>
           <li><a href="mailto:luiz.flavio@eqrlog.com.br">luiz.flavio@eqrlog.com.br</a></li>
           <li><a href="#painel-parceria">Falar sobre parceria</a></li>
@@ -359,16 +361,15 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <p>© 2026 EqrLog. Todos os direitos reservados.</p>
+      <p>© 2026 EqrLog · CNPJ 57.039.604/0001-69 · RNTRC 059365000</p>
       <div class="legal">
-        <p style="margin:0;">Material de apresentação institucional — não constitui oferta de investimento.</p>
         <a href="privacidade.html">Política de Privacidade</a>
       </div>
     </div>
   </div>
 </footer>
 
-<script src="assets/js/site.js?v=033c011194"></script>
+<script src="assets/js/site.js?v=09d020bc95"></script>
 <script src="assets/js/scramble-text.js?v=1cc246bbe0"></script>
 <script src="assets/js/cookie-consent.js?v=93c3efd302"></script>
 </body>

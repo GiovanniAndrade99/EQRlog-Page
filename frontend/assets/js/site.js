@@ -385,7 +385,7 @@
     toast.textContent = text;
     toast.classList.toggle('error', !!isError);
     if(isError){
-      var subject = form.getAttribute('data-subject') || 'EqrLog — Contato pelo site';
+      var subject = form.getAttribute('data-subject') || 'EqrLog: Contato pelo site';
       var link = document.createElement('a');
       link.href = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(buildMailBody(form));
       link.textContent = 'Enviar por e-mail';
@@ -424,7 +424,7 @@
         .then(function(response){
           if(response.status === 201){
             form.reset();
-            showToast(form, 'Mensagem enviada! Obrigado — respondo em breve no e-mail informado.', false);
+            showToast(form, 'Mensagem enviada! Obrigado, respondemos em breve no e-mail informado.', false);
           } else if(response.status === 429){
             showToast(form, 'Você já enviou algumas mensagens. Tente de novo mais tarde.', true);
           } else if(response.status === 403){
