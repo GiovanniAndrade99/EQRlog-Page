@@ -507,7 +507,7 @@
     spySections.forEach(function(el){ spyObs.observe(el); });
   }
 
-  /* .story-zone-img (frota, carreiras, privacidade) usa background-attachment:fixed
+  /* .story-zone-img (frota, carreiras) usa background-attachment:fixed
      — parallax em CSS puro, sem JS. */
 
   // --------------------------------------------------------------------

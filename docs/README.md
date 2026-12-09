@@ -15,7 +15,6 @@ Este repositório reúne o site institucional (frontend) e a API que recebe os f
 │   ├── contato.html          → contato (cotação, parceria, dúvidas)
 │   ├── carreiras.html        → carreiras
 │   ├── glossario.html        → glossário de logística
-│   ├── privacidade.html      → política de privacidade (LGPD)
 │   ├── 404.html               → página de erro customizada
 │   └── assets/                → CSS/JS/imagens compartilhados pelas páginas
 │

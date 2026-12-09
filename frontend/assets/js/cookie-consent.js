@@ -30,7 +30,7 @@
     banner.setAttribute('aria-label', 'Consentimento de cookies');
     banner.innerHTML =
       '<p>Usamos cookies de análise (Google Analytics) para entender como o site é usado. ' +
-      'Aceitar ou recusar não muda em nada sua navegação. <a href="privacidade.html">Saiba mais</a>.</p>' +
+      'Aceitar ou recusar não muda em nada sua navegação.</p>' +
       '<div class="cookie-consent-actions">' +
       '<button type="button" class="btn btn-ghost btn-sm" data-consent="reject">Recusar</button>' +
       '<button type="button" class="btn btn-primary btn-sm" data-consent="accept">Aceitar</button>' +
