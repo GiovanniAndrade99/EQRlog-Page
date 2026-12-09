@@ -96,10 +96,10 @@ services:
       - pg_certs:/pg-certs:ro
 
   # --- 4) API ----------------------------------------------------------------
-  # Segredos (JWT, chaves de criptografia, reCAPTCHA...) vem do arquivo
+  # Segredos (chave de criptografia, reCAPTCHA, SMTP...) vem do arquivo
   # backend/.env.production (nunca commitado). O que depende da topologia
-  # (banco, proxy, cookie, CORS) e fixado AQUI e vence o arquivo: assim uma
-  # linha esquecida no .env.production nao desliga TLS nem o cookie estrito.
+  # (banco, proxy, CORS) e fixado AQUI e vence o arquivo: assim uma
+  # linha esquecida no .env.production nao desliga o TLS.
   api:
     build:
       context: ../backend
@@ -118,8 +118,7 @@ services:
       DATABASE_URL: *database_url
       # um unico proxy (o Caddy) na frente: o IP real vem do X-Forwarded-For
       TRUST_PROXY_HOPS: "1"
-      COOKIE_SAME_SITE: strict
-      # mesma origem do site: o POST de login do navegador manda "Origin"
+      # mesma origem do site: o POST do formulario manda "Origin"
       CORS_ORIGINS: "https://${SITE_ADDRESS:-eqrlog.localhost}"
       LOG_FORMAT: json
     volumes:

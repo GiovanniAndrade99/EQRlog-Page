@@ -34,12 +34,12 @@ describe("reCAPTCHA middleware", () => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true, json: async () => ({
       success: true,
       score: 0.9,
-      action: "login",
+      action: "contact",
       hostname: "app.example.com",
     }) }));
     const next = vi.fn((_error?: unknown) => {});
 
-    await recaptchaMiddleware("login")(makeRequest(), {} as Response, next as NextFunction);
+    await recaptchaMiddleware("contact")(makeRequest(), {} as Response, next as NextFunction);
 
     expect(next).toHaveBeenCalledWith();
   });
@@ -48,12 +48,12 @@ describe("reCAPTCHA middleware", () => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true, json: async () => ({
       success: true,
       score: 0.9,
-      action: "register",
+      action: "login",
       hostname: "app.example.com",
     }) }));
     const next = vi.fn((_error?: unknown) => {});
 
-    await recaptchaMiddleware("login")(makeRequest(), {} as Response, next as NextFunction);
+    await recaptchaMiddleware("contact")(makeRequest(), {} as Response, next as NextFunction);
 
     expect(next.mock.calls[0][0]).toBeInstanceOf(ForbiddenError);
   });
@@ -65,12 +65,12 @@ describe("reCAPTCHA middleware", () => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true, json: async () => ({
       success: true,
       score,
-      action: "login",
+      action: "contact",
       hostname,
     }) }));
     const next = vi.fn((_error?: unknown) => {});
 
-    await recaptchaMiddleware("login")(makeRequest(), {} as Response, next as NextFunction);
+    await recaptchaMiddleware("contact")(makeRequest(), {} as Response, next as NextFunction);
 
     expect(next.mock.calls[0][0]).toBeInstanceOf(ForbiddenError);
   });
@@ -80,7 +80,7 @@ describe("reCAPTCHA middleware", () => {
     vi.stubGlobal("fetch", fetchMock);
     const next = vi.fn((_error?: unknown) => {});
 
-    await recaptchaMiddleware("login")(makeRequest(""), {} as Response, next as NextFunction);
+    await recaptchaMiddleware("contact")(makeRequest(""), {} as Response, next as NextFunction);
 
     expect(fetchMock).not.toHaveBeenCalled();
     expect(next.mock.calls[0][0]).toBeInstanceOf(ForbiddenError);
@@ -90,7 +90,7 @@ describe("reCAPTCHA middleware", () => {
     vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("network failure")));
     const next = vi.fn((_error?: unknown) => {});
 
-    await recaptchaMiddleware("login")(makeRequest(), {} as Response, next as NextFunction);
+    await recaptchaMiddleware("contact")(makeRequest(), {} as Response, next as NextFunction);
 
     expect(next.mock.calls[0][0]).toBeInstanceOf(ServiceUnavailableError);
   });

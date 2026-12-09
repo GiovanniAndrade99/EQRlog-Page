@@ -85,18 +85,18 @@ liberadas no firewall do servidor/provedor (a 80 é necessária para o Let's Enc
 
 Se hospedar em plataformas gerenciadas (Vercel, Netlify, GitHub Pages para o site; Render,
 Railway, Fly para a API), **elas já fazem o TLS sozinhas** e você não usa o Caddy. O que continua
-valendo no backend: `TRUST_PROXY_HOPS` conforme o proxy deles, `COOKIE_SAME_SITE=strict`,
+valendo no backend: `TRUST_PROXY_HOPS` conforme o proxy deles,
 `CORS_ORIGINS` só com origens `https://` e `sslmode=require` na `DATABASE_URL`.
 
 ## 3. O `backend/.env.production`
 
 Nunca vai para o git (o `.gitignore` já cobre `.env.*`). Aqui ficam só os **segredos**:
-`JWT_ACCESS_SECRET`, `JWT_REFRESH_SECRET`, `DATA_ENCRYPTION_KEY`, `BLIND_INDEX_KEY` e o que mais
+`DATA_ENCRYPTION_KEY`, `RECAPTCHA_SECRET_KEY`, `SMTP_PASS` e o que mais
 o backend exigir em produção (veja `backend/.env.example`). **Gere valores novos**, nunca reuse os
 de desenvolvimento.
 
 O que depende da topologia o `docker-compose.tls.yml` fixa por conta própria (e vence o arquivo):
-`NODE_ENV`, `DATABASE_URL` (com TLS estrito), `TRUST_PROXY_HOPS=1`, `COOKIE_SAME_SITE=strict` e
+`NODE_ENV`, `DATABASE_URL` (com TLS estrito), `TRUST_PROXY_HOPS=1` e
 `CORS_ORIGINS=https://<SITE_ADDRESS>`. Assim uma linha esquecida no arquivo não desliga o TLS.
 
 ## 4. HSTS: ligar com cuidado
@@ -213,6 +213,6 @@ Para uma avaliação pública e independente, rode o seu domínio em <https://ww
 |---|---|
 | Caddy não obtém certificado | DNS ainda não propagou, porta 80/443 fechada no firewall, ou `SITE_ADDRESS` com erro de digitação. Veja `docker logs eqrlog-caddy`. |
 | `too many certificates` / `rate limit` | Muitas tentativas no Let's Encrypt de produção. Use o staging (`ACME_CA`) para testar. |
-| Login do navegador dá erro 500 | `CORS_ORIGINS` sem o `https://<seu-dominio>`. O compose já preenche isso a partir de `SITE_ADDRESS`; se você sobrescreveu, confira. |
+| Envio do formulário dá erro no navegador (CORS) | `CORS_ORIGINS` sem o `https://<seu-dominio>`. O compose já preenche isso a partir de `SITE_ADDRESS`; se você sobrescreveu, confira. |
 | API não sobe: `DATABASE_URL deve definir sslmode` | Em produção o backend se recusa a subir sem `sslmode` explícito. |
 | Página do antivírus no lugar do site (local) | Veja a seção 1: o antivírus não conhece a CA local. |

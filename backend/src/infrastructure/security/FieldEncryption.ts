@@ -1,4 +1,4 @@
-import { createCipheriv, createDecipheriv, createHmac, randomBytes } from "node:crypto";
+import { createCipheriv, createDecipheriv, randomBytes } from "node:crypto";
 
 const ALGORITHM = "aes-256-gcm";
 const IV_BYTES = 12; // tamanho recomendado pro GCM
@@ -6,7 +6,7 @@ const TAG_BYTES = 16;
 const VERSION = "v1";
 
 /**
- * Criptografia de campo (nome, e-mail) na camada de infraestrutura — o
+ * Criptografia de campo (nome, e-mail, mensagem) na camada de infraestrutura — o
  * dominio continua lidando com texto puro em memoria; so o que vai pro
  * banco e cifrado. Protege contra dump do banco, backup vazado, SQL
  * injection e acesso direto ao Postgres. NAO protege contra quem controla
@@ -16,19 +16,17 @@ const VERSION = "v1";
  *  - AES-256-GCM: cifra E autentica — adulterar um byte no banco faz a
  *    decifragem falhar, em vez de devolver lixo.
  *  - AAD (associated data) amarra o valor cifrado a linha e coluna
- *    ("users.email:<id>"): mover o e-mail cifrado de um ADMIN pra outra
+ *    ("contact_messages.email:<id>"): mover o e-mail cifrado de uma mensagem pra outra
  *    linha nao decifra.
  *  - O prefixo de versao permite rotacionar a chave no futuro.
  */
 export class FieldEncryption {
   private readonly dataKey: Buffer;
-  private readonly indexKey: Buffer;
 
-  constructor(dataKeyBase64: string, indexKeyBase64: string) {
+  constructor(dataKeyBase64: string) {
     this.dataKey = Buffer.from(dataKeyBase64, "base64");
-    this.indexKey = Buffer.from(indexKeyBase64, "base64");
-    if (this.dataKey.length !== 32 || this.indexKey.length !== 32) {
-      throw new Error("FieldEncryption: as chaves devem ter 32 bytes");
+    if (this.dataKey.length !== 32) {
+      throw new Error("FieldEncryption: a chave deve ter 32 bytes");
     }
   }
 
@@ -54,14 +52,5 @@ export class FieldEncryption {
     decipher.setAAD(Buffer.from(context, "utf8"));
     decipher.setAuthTag(tag);
     return Buffer.concat([decipher.update(ciphertext), decipher.final()]).toString("utf8");
-  }
-
-  /**
-   * Indice cego: HMAC deterministico do valor ja normalizado, pra buscar
-   * por igualdade (login, e-mail duplicado) sem guardar o valor. Chave
-   * separada da de cifragem — vazar o indice nao ajuda a decifrar nada.
-   */
-  blindIndex(normalizedValue: string): string {
-    return createHmac("sha256", this.indexKey).update(normalizedValue, "utf8").digest("hex");
   }
 }

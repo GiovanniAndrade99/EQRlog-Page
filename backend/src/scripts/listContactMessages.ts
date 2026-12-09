@@ -15,7 +15,7 @@ const LABELS = { PARTNERSHIP: "Parceria/investimento", QUESTION: "Duvida", CAREE
 
 async function main(): Promise<void> {
   const limit = Math.min(Math.max(Number(process.argv[2]) || 50, 1), 1000);
-  const repository = new PrismaContactMessageRepository(prisma, new FieldEncryption(env.DATA_ENCRYPTION_KEY, env.BLIND_INDEX_KEY));
+  const repository = new PrismaContactMessageRepository(prisma, new FieldEncryption(env.DATA_ENCRYPTION_KEY));
   const messages = await repository.list(limit);
   if (!messages.length) console.log("Nenhuma mensagem.");
   for (const m of messages) {

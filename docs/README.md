@@ -19,7 +19,7 @@ Plataforma de gestão e rastreamento de cargas para transportadoras. Este reposi
 │   └── assets/                → CSS/JS/imagens compartilhados pelas páginas
 │
 ├── backend/                  → API (Node.js + TypeScript + Express + Prisma + PostgreSQL)
-│   │                             Clean Architecture, autenticação JWT, gestão de despesas,
+│   │                             Clean Architecture, API de contato/carreiras (formulários do site),
 │   │                             observabilidade (logs estruturados + Prometheus) e segurança
 │   └── prisma/                 → schema e migrations do banco (fica junto do backend de propósito —
 │                                  os comandos `npx prisma ...` dependem disso)
@@ -39,7 +39,7 @@ Plataforma de gestão e rastreamento de cargas para transportadoras. Este reposi
     └── README.md               → este arquivo
 ```
 
-Hoje o repositório reúne **duas partes independentes**: o site institucional (material de marketing estático, sem login) e o backend (API/arquitetura técnica usada como prova de conceito). Não há um painel/frontend autenticado publicado neste material de apresentação.
+Hoje o repositório reúne **duas partes independentes**: o site institucional (material de marketing estático, sem login) e o backend (API que recebe os formulários do site).
 
 ## Site institucional
 
@@ -49,14 +49,14 @@ Para publicar (Vercel/Netlify/GitHub Pages), aponte o **diretório raiz do deplo
 
 ## Backend
 
-Node.js + TypeScript + Express + Prisma + PostgreSQL, seguindo Clean Architecture — request ID único por requisição, logs estruturados, JWT com refresh token rotativo, RBAC, rate limiting, validação Zod em toda rota. Documentação completa: [backend/README.md](../backend/README.md).
+Node.js + TypeScript + Express + Prisma + PostgreSQL, seguindo Clean Architecture — request ID único por requisição, logs estruturados, dados dos formulários cifrados, reCAPTCHA v3, rate limiting, validação Zod em toda rota. Documentação completa: [backend/README.md](../backend/README.md).
 
 ## Como rodar localmente
 
 ```bash
 # Backend
 cd backend
-cp .env.example .env   # edite os segredos JWT e gere DATA_ENCRYPTION_KEY / BLIND_INDEX_KEY (comandos no proprio .env.example)
+cp .env.example .env   # gere DATA_ENCRYPTION_KEY (comando no proprio .env.example)
 cp ../docker/.env.example ../docker/.env   # gere POSTGRES_PASSWORD com openssl rand -hex 32
 # use a mesma senha no DATABASE_URL do backend/.env
 docker compose --env-file ../docker/.env -f ../docker/docker-compose.yml up -d postgres

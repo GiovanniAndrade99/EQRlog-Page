@@ -5,8 +5,8 @@ import { FieldEncryption } from "@infrastructure/security/FieldEncryption";
 const key = () => randomBytes(32).toString("base64");
 
 describe("FieldEncryption", () => {
-  const crypto = new FieldEncryption(key(), key());
-  const ctx = "users.email:user-1";
+  const crypto = new FieldEncryption(key());
+  const ctx = "contact_messages.email:user-1";
 
   it("cifra e decifra de volta o mesmo valor", () => {
     const payload = crypto.encrypt("maria@eqrlog.com", ctx);
@@ -27,24 +27,17 @@ describe("FieldEncryption", () => {
   });
 
   it("nao decifra se o valor for movido pra outra linha ou coluna (AAD)", () => {
-    const adminEmail = crypto.encrypt("admin@eqrlog.com", "users.email:admin-id");
-    expect(() => crypto.decrypt(adminEmail, "users.email:atacante-id")).toThrow();
-    expect(() => crypto.decrypt(adminEmail, "users.name:admin-id")).toThrow();
+    const adminEmail = crypto.encrypt("admin@eqrlog.com", "contact_messages.email:admin-id");
+    expect(() => crypto.decrypt(adminEmail, "contact_messages.email:atacante-id")).toThrow();
+    expect(() => crypto.decrypt(adminEmail, "contact_messages.name:admin-id")).toThrow();
   });
 
   it("nao decifra com outra chave", () => {
-    const other = new FieldEncryption(key(), key());
+    const other = new FieldEncryption(key());
     expect(() => other.decrypt(crypto.encrypt("x", ctx), ctx)).toThrow();
   });
 
-  it("indice cego e deterministico, depende da chave e nao contem o e-mail", () => {
-    const idx = crypto.blindIndex("maria@eqrlog.com");
-    expect(crypto.blindIndex("maria@eqrlog.com")).toBe(idx);
-    expect(new FieldEncryption(key(), key()).blindIndex("maria@eqrlog.com")).not.toBe(idx);
-    expect(idx).toMatch(/^[0-9a-f]{64}$/);
-  });
-
   it("rejeita chaves que nao tem 32 bytes", () => {
-    expect(() => new FieldEncryption(randomBytes(16).toString("base64"), key())).toThrow();
+    expect(() => new FieldEncryption(randomBytes(16).toString("base64"))).toThrow();
   });
 });

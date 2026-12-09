@@ -21,10 +21,3 @@ export const httpRequestsTotal = new client.Counter({
   labelNames: ["method", "route", "status_code"] as const,
   registers: [metricsRegistry],
 });
-
-export const authFailuresTotal = new client.Counter({
-  name: "eqrlog_auth_failures_total",
-  help: "Total de falhas de autenticacao (login invalido, token invalido, etc.)",
-  labelNames: ["reason"] as const,
-  registers: [metricsRegistry],
-});

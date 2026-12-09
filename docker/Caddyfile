@@ -5,8 +5,7 @@
 #     https://SEU-DOMINIO/            -> frontend/ (HTML/CSS/JS)
 #     https://SEU-DOMINIO/api/v1/...  -> backend (API)
 #     https://SEU-DOMINIO/health/...  -> backend (health checks)
-# Mesma origem = o cookie SameSite=strict do refresh token funciona e nao
-# precisa de CORS.
+# Mesma origem = nao precisa de CORS.
 #
 # O Caddy cuida sozinho do certificado:
 #   - dominio publico  -> pede o certificado ao Let's Encrypt, valida o dominio

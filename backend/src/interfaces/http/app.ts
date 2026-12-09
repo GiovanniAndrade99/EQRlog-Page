@@ -2,7 +2,6 @@ import express, { Express } from "express";
 import helmet from "helmet";
 import cors from "cors";
 import hpp from "hpp";
-import cookieParser from "cookie-parser";
 import { env } from "@shared/config/env";
 import { logger } from "@shared/logging/logger";
 import { Container } from "@shared/container";
@@ -49,17 +48,15 @@ export function createApp(container: Container): Express {
         logger.warn("cors.blocked", { origin });
         return callback(new Error("Origem nao permitida por CORS"));
       },
-      credentials: true, // necessario para o cookie httpOnly de refresh token
-      methods: ["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
-      allowedHeaders: ["Content-Type", "Authorization", "X-Request-Id", "X-Requested-With"],
+      methods: ["GET", "POST", "OPTIONS"],
+      allowedHeaders: ["Content-Type", "X-Request-Id", "X-Requested-With"],
       exposedHeaders: ["X-Request-Id"],
     }),
   );
   app.use(globalRateLimiter);
   app.use(requestFirewallMiddleware);
-  app.use(hpp()); // protege contra HTTP Parameter Pollution (?role=USER&role=ADMIN)
+  app.use(hpp()); // protege contra HTTP Parameter Pollution (?kind=QUOTE&kind=CAREER)
   app.use(express.json({ limit: "1mb" })); // limite evita payloads gigantes (DoS simples)
-  app.use(cookieParser());
 
   // --- rotas ---
   const { api, health } = buildRouter(container);
