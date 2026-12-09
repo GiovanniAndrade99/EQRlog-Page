@@ -12,7 +12,7 @@ describe("HTTP routes and access control", () => {
   beforeEach(async () => {
     const emptyHandler = async (_req: Request, res: Response) => res.status(200).json({ data: [] });
     const container = {
-      healthController: { live: emptyHandler, ready: emptyHandler, metrics: emptyHandler },
+      healthController: { live: emptyHandler, ready: emptyHandler },
       contactController: { submit: emptyHandler },
     } as unknown as Container;
     const app = createApp(container);
@@ -55,14 +55,20 @@ describe("HTTP routes and access control", () => {
     expect((await response.json()).error.code).toBe("METHOD_NOT_ALLOWED");
   });
 
-  it("rejects bodies above the 1mb limit with 413", async () => {
+  it("rejects bodies above the 32kb limit with 413", async () => {
     const response = await fetch(`${baseUrl}/api/v1/contact`, {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ email: "a".repeat(1_100_000) }),
+      body: JSON.stringify({ email: "a".repeat(40_000) }),
     });
     expect(response.status).toBe(413);
     expect((await response.json()).error.code).toBe("PAYLOAD_TOO_LARGE");
+  });
+
+  it("answers 403, not 500, to browser origins outside the CORS allowlist", async () => {
+    const response = await fetch(`${baseUrl}/health/live`, { headers: { origin: "https://evil.example" } });
+    expect(response.status).toBe(403);
+    expect((await response.json()).error.code).toBe("FORBIDDEN");
   });
 
   it("returns a request id and a consistent JSON 404 for unknown routes", async () => {

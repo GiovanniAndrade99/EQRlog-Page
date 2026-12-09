@@ -3,7 +3,7 @@ import { logger } from "@shared/logging/logger";
 
 /**
  * Log estruturado de UMA linha por requisicao (inicio implicito + fim),
- * com metodo, rota, status, duracao e requestId/userId (injetados
+ * com metodo, rota, status, duracao e requestId (injetado
  * automaticamente pelo logger via AsyncLocalStorage). E o log que se usa
  * pra reconstruir "o que aconteceu" olhando so pelo requestId.
  */
@@ -19,8 +19,7 @@ export function httpLoggerMiddleware(req: Request, res: Response, next: NextFunc
       path: req.path,
       statusCode: res.statusCode,
       durationMs: Math.round(durationMs * 100) / 100,
-      ip: req.ip,
-      userAgent: req.get("user-agent"),
+      ip: req.ip, // anonimizado pelo logger
     });
   });
 

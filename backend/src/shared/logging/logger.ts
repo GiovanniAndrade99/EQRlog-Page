@@ -1,6 +1,7 @@
 import pino from "pino";
 import { env } from "@shared/config/env";
 import { requestContext } from "@shared/logging/requestContext";
+import { anonymizeIp } from "@shared/logging/anonymizeIp";
 
 /**
  * Campos que jamais devem aparecer em texto puro nos logs, em nenhum nivel
@@ -18,8 +19,6 @@ const REDACT_PATHS = [
   "*.token",
   "accessToken",
   "*.accessToken",
-  "refreshToken",
-  "*.refreshToken",
   "authorization",
   "*.authorization",
   "req.headers.authorization",
@@ -52,17 +51,20 @@ const base = pino({
 });
 
 /**
- * Injeta automaticamente requestId/userId (vindos do AsyncLocalStorage) em
+ * Injeta automaticamente requestId (vindo do AsyncLocalStorage) em
  * toda linha de log, sem que cada chamada precise passar esses campos.
  * Use este logger em toda a aplicacao — nunca console.log diretamente.
+ *
+ * Campo "ip": e SEMPRE anonimizado aqui (ver anonymizeIp), num ponto so,
+ * para que nenhum log — atual ou futuro — grave o IP completo do visitante.
  */
 function withContext(extra?: Record<string, unknown>) {
   const ctx = requestContext.get();
   return {
     ...(ctx?.requestId ? { requestId: ctx.requestId } : {}),
-    ...(ctx?.userId ? { userId: ctx.userId } : {}),
     ...(ctx?.route ? { route: ctx.route } : {}),
     ...extra,
+    ...(extra && "ip" in extra ? { ip: anonymizeIp(extra.ip) } : {}),
   };
 }
 
@@ -79,7 +81,7 @@ export const logger = {
   error(message: string, extra?: Record<string, unknown>) {
     base.error(withContext(extra), message);
   },
-  /** Eventos de seguranca/auditoria (login, logout, reuso de token, RBAC negado, etc). */
+  /** Eventos de seguranca/auditoria (contato recebido, honeypot, rate limit, etc). */
   audit(event: string, extra?: Record<string, unknown>) {
     base.info(withContext({ ...extra, audit: true, event }), `audit: ${event}`);
   },

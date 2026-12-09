@@ -62,6 +62,9 @@ export class SmtpContactNotifier implements IContactNotifier {
       host: config.host,
       port: config.port,
       secure: config.secure,
+      // Na porta 587 (secure=false) exige STARTTLS: sem isso, um servidor ou
+      // intermediario que nao ofereca TLS receberia a senha SMTP em texto puro.
+      requireTLS: !config.secure,
       auth: config.user ? { user: config.user, pass: config.pass } : undefined,
       connectionTimeout: 10_000,
       greetingTimeout: 10_000,

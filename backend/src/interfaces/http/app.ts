@@ -5,9 +5,9 @@ import hpp from "hpp";
 import { env } from "@shared/config/env";
 import { logger } from "@shared/logging/logger";
 import { Container } from "@shared/container";
+import { ForbiddenError } from "@shared/errors/AppError";
 import { requestIdMiddleware } from "@interfaces/http/middlewares/requestId.middleware";
 import { httpLoggerMiddleware } from "@interfaces/http/middlewares/httpLogger.middleware";
-import { metricsMiddleware } from "@interfaces/http/middlewares/metrics.middleware";
 import { globalRateLimiter } from "@interfaces/http/middlewares/rateLimiter.middleware";
 import { requestFirewallMiddleware } from "@interfaces/http/middlewares/requestFirewall.middleware";
 import { errorHandlerMiddleware, notFoundMiddleware } from "@interfaces/http/middlewares/errorHandler.middleware";
@@ -27,7 +27,6 @@ export function createApp(container: Container): Express {
   // middlewares) ja tenha requestId disponivel. ---
   app.use(requestIdMiddleware);
   app.use(httpLoggerMiddleware);
-  app.use(metricsMiddleware);
 
   // --- seguranca de camada HTTP ---
   app.use(
@@ -46,7 +45,7 @@ export function createApp(container: Container): Express {
         // requests de browser com Origin fora da allowlist sao bloqueadas.
         if (!origin || env.corsOrigins.includes(origin)) return callback(null, true);
         logger.warn("cors.blocked", { origin });
-        return callback(new Error("Origem nao permitida por CORS"));
+        return callback(new ForbiddenError("Origem nao permitida"));
       },
       methods: ["GET", "POST", "OPTIONS"],
       allowedHeaders: ["Content-Type", "X-Request-Id", "X-Requested-With"],
@@ -56,7 +55,9 @@ export function createApp(container: Container): Express {
   app.use(globalRateLimiter);
   app.use(requestFirewallMiddleware);
   app.use(hpp()); // protege contra HTTP Parameter Pollution (?kind=QUOTE&kind=CAREER)
-  app.use(express.json({ limit: "1mb" })); // limite evita payloads gigantes (DoS simples)
+  // O maior formulario cabe em ~10 KB (+ token do reCAPTCHA): 32 KB sobra e
+  // corta payloads grandes antes de chegarem ao parser/validacao.
+  app.use(express.json({ limit: "32kb" }));
 
   // --- rotas ---
   const { api, health } = buildRouter(container);
