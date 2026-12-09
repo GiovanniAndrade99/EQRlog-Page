@@ -1,10 +1,10 @@
 # Publicar na Vercel (site + API) com banco no Supabase
 
 ```
-visitante ──▶ Vercel, projeto "eqrlog-site"  (frontend/, HTML estático)
+visitante ──▶ eqrlog.com.br      Vercel, projeto "eqrlog-site"  (frontend/, HTML estático)
                     │  formulário (fetch + reCAPTCHA)
                     ▼
-              Vercel, projeto "eqrlog-api"   (backend/, função serverless Express)
+              api.eqrlog.com.br  Vercel, projeto "eqrlog-api"   (backend/, função serverless Express)
                     │
                     ▼
               Supabase (Postgres), projeto xjqgxmzarztiaktngylr
@@ -40,30 +40,30 @@ Precisamos da string de conexão do Postgres:
 
 1. `git push` do repositório para o GitHub.
 2. vercel.com → **Add New → Project** → importe o repositório.
-3. **Project Name:** `eqrlog-api` (a URL fica `https://eqrlog-api.vercel.app`; se o nome estiver
+3. **Project Name:** `eqrlog-api` (depois vincule o domínio `api.eqrlog.com.br` em Settings → Domains; se o nome estiver
    ocupado, a Vercel sugere outro, e você ajusta `API_PRODUCTION` em `frontend/assets/js/site.js`).
 4. **Root Directory:** `backend`. O resto (build, install, rewrites) já vem do `backend/vercel.json`.
 5. **Environment Variables:** cole as de `backend/.env.production`, **exceto** `MIGRATE_DATABASE_URL`.
-6. Deploy. Teste `https://eqrlog-api.vercel.app/health/ready` → `{"status":"ok","database":"up"}`.
+6. Deploy. Teste `https://api.eqrlog.com.br/health/ready` (apos criar o DNS) → `{"status":"ok","database":"up"}`.
 
 ## 3. Site (projeto "eqrlog-site")
 
 1. **Add New → Project** → o mesmo repositório.
-2. **Project Name:** o que quiser (a URL será `https://<nome>.vercel.app`).
+2. **Project Name:** o que quiser (a Vercel dá um endereço provisório; o definitivo é `eqrlog.com.br`, passo 7).
 3. **Root Directory:** `frontend`. **Framework Preset:** Other. Build Command e Output Directory: vazios.
-4. Deploy. Anote a URL.
-5. Volte no projeto da API → Settings → Environment Variables e corrija, **usando a URL do site**:
-   - `CORS_ORIGINS` = `https://<nome>.vercel.app`
-   - `RECAPTCHA_ALLOWED_HOSTNAMES` = `<nome>.vercel.app`
+4. Deploy.
+5. Volte no projeto da API → Settings → Environment Variables e defina, **com o domínio do site**:
+   - `CORS_ORIGINS` = `https://eqrlog.com.br,https://www.eqrlog.com.br`
+   - `RECAPTCHA_ALLOWED_HOSTNAMES` = `eqrlog.com.br,www.eqrlog.com.br`
+   - `TRUST_PROXY_HOPS` = `1`
    Depois **Redeploy** (variável nova só vale em deploy novo).
-6. **reCAPTCHA:** console do reCAPTCHA v3 → sua chave → **Domínios** → adicione `<nome>.vercel.app`
-   (e seu domínio próprio, se houver). Sem isso o formulário falha.
-7. Domínio próprio (opcional): Settings → Domains no projeto do site; depois inclua-o em
-   `CORS_ORIGINS` (separado por vírgula) e `RECAPTCHA_ALLOWED_HOSTNAMES`.
+6. **reCAPTCHA:** console do reCAPTCHA v3 → sua chave → **Domínios** → adicione `eqrlog.com.br` e `www.eqrlog.com.br`. Sem isso o formulário falha.
+7. Domínios: no projeto do site (Settings → Domains) adicione `eqrlog.com.br` e `www.eqrlog.com.br`; no
+   projeto da API adicione `api.eqrlog.com.br`. Crie no DNS do domínio os registros que a Vercel indicar.
 
 ## 4. Conferir
 
-- Envie um formulário em `https://<nome>.vercel.app/contato.html`.
+- Envie um formulário em `https://eqrlog.com.br/contato.html`.
 - Veja chegar o e-mail e a linha em Supabase → Table Editor → `contact_messages` (campos cifrados,
   é o esperado).
 - Ler decifrado: em `backend`, com `DATABASE_URL` (use a Session pooler) e `DATA_ENCRYPTION_KEY` de
@@ -79,7 +79,8 @@ Precisamos da string de conexão do Postgres:
   continuam protegendo o formulário. Para limite global rígido, a Vercel tem Firewall/WAF no painel.
 - **Transaction pooler:** o `connection_limit=1&pgbouncer=true` na `DATABASE_URL` é obrigatório; sem
   ele cada instância abre conexões demais e o Supabase recusa.
-- **Canonical/sitemap** apontam para `https://eqrlog.app`. Se esse não for o domínio de produção,
-  troque nos HTML, `sitemap.xml` e `robots.txt` e rode `npm run assets:version` em `frontend/`.
+- **Canonical/sitemap/robots** já apontam para `https://eqrlog.com.br`. O site chama a API em
+  `https://api.eqrlog.com.br` (`API_PRODUCTION` em `site.js` e `connect-src` em `frontend/vercel.json`).
+- **E-mail:** os avisos do formulário vão para `luiz.flavio@eqrlog.com.br` (`CONTACT_NOTIFY_TO`).
 - **Mudou o schema?** Rode `prisma migrate deploy` (Session pooler) do seu computador antes do deploy.
 - O Supabase grátis pausa o projeto após ~1 semana sem atividade.
