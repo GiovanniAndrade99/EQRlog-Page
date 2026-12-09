@@ -1,6 +1,6 @@
 /**
  * Erro base de toda a aplicacao. Erros que estendem AppError sao "esperados"
- * (validacao, regra de negocio, autenticacao) e o errorHandler sabe convertê-los
+ * (regra de negocio, verificacao de seguranca, servico indisponivel) e o errorHandler sabe convertê-los
  * na resposta HTTP correta sem vazar detalhes internos. Qualquer erro que NAO
  * estenda AppError e tratado como falha inesperada (500, sem detalhes ao cliente).
  */
@@ -18,19 +18,6 @@ export abstract class AppError extends Error {
   }
 }
 
-export class ValidationError extends AppError {
-  readonly statusCode = 400;
-  readonly code = "VALIDATION_ERROR";
-}
-
-export class UnauthorizedError extends AppError {
-  readonly statusCode = 401;
-  readonly code = "UNAUTHORIZED";
-  constructor(message = "Credenciais invalidas ou ausentes") {
-    super(message);
-  }
-}
-
 export class ForbiddenError extends AppError {
   readonly statusCode = 403;
   readonly code = "FORBIDDEN";
@@ -45,17 +32,4 @@ export class ServiceUnavailableError extends AppError {
   constructor(message = "Servico temporariamente indisponivel") {
     super(message);
   }
-}
-
-export class NotFoundError extends AppError {
-  readonly statusCode = 404;
-  readonly code = "NOT_FOUND";
-  constructor(resource = "Recurso") {
-    super(`${resource} nao encontrado`);
-  }
-}
-
-export class ConflictError extends AppError {
-  readonly statusCode = 409;
-  readonly code = "CONFLICT";
 }

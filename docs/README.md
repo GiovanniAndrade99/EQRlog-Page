@@ -20,23 +20,17 @@ Plataforma de gestão e rastreamento de cargas para transportadoras. Este reposi
 │
 ├── backend/                  → API (Node.js + TypeScript + Express + Prisma + PostgreSQL)
 │   │                             Clean Architecture, API de contato/carreiras (formulários do site),
-│   │                             observabilidade (logs estruturados + Prometheus) e segurança
+│   │                             logs estruturados e segurança
 │   └── prisma/                 → schema e migrations do banco (fica junto do backend de propósito —
 │                                  os comandos `npx prisma ...` dependem disso)
 │
-├── docker/
-│   ├── docker-compose.yml    → sobe o Postgres local usado pelo backend (dia a dia)
-│   ├── docker-compose.tls.yml → pilha HTTPS: Caddy + API + Postgres com TLS (ver docker/README.md)
-│   ├── Caddyfile             → configuração do Caddy (certificado, redirect, cabeçalhos, proxy)
-│   └── pg_hba.tls.conf       → faz o Postgres recusar conexão sem TLS
-│
 ├── .github/workflows/        → CI do backend (typecheck + testes + build a cada push)
 │
-├── backups/                  → dumps do banco (so na sua maquina — ignorado pelo git e fora do
-│                                contexto de build do Docker; contem dados pessoais)
+├── backups/                  → dumps do banco (so na sua maquina — ignorado pelo git; contem dados pessoais)
 │
 └── docs/
-    └── README.md               → este arquivo
+    ├── README.md               → este arquivo
+    └── DEPLOY-VERCEL.md        → publicação do site e da API na Vercel
 ```
 
 Hoje o repositório reúne **duas partes independentes**: o site institucional (material de marketing estático, sem login) e o backend (API que recebe os formulários do site).
@@ -57,15 +51,12 @@ Node.js + TypeScript + Express + Prisma + PostgreSQL, seguindo Clean Architectur
 # Backend
 cd backend
 cp .env.example .env   # gere DATA_ENCRYPTION_KEY (comando no proprio .env.example)
-cp ../docker/.env.example ../docker/.env   # gere POSTGRES_PASSWORD com openssl rand -hex 32
-# use a mesma senha no DATABASE_URL do backend/.env
-docker compose --env-file ../docker/.env -f ../docker/docker-compose.yml up -d postgres
+# preencha DATABASE_URL no backend/.env (Postgres local ou projeto Supabase)
 npm install && npx prisma generate && npx prisma migrate dev
-npm run dev             # http://localhost:3010 (ou a PORT definida no .env)
+npm run dev             # http://localhost:3000 (ou a PORT definida no .env)
 
 # Site institucional
 cd frontend
-npm install              # so o GSAP, vendorizado localmente em assets/js/vendor
 # abra eqrlog-landing.html com a extensão "Live Server" do VS Code, ou:
 npx serve -l 5000 .
 ```

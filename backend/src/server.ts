@@ -16,7 +16,7 @@ async function main(): Promise<void> {
 
   // --- desligamento gracioso: para de aceitar novas conexoes, deixa as
   // requisicoes em andamento terminarem, depois fecha o banco. Essencial
-  // em deploys (Docker/Kubernetes mandam SIGTERM antes de matar o processo). ---
+  // em deploys (plataformas de container mandam SIGTERM antes de matar o processo). ---
   let shuttingDown = false;
   async function shutdown(signal: string): Promise<void> {
     if (shuttingDown) return;
@@ -49,7 +49,7 @@ async function main(): Promise<void> {
   process.on("uncaughtException", (err) => {
     logger.error("process.uncaught_exception", { message: err.message, stack: err.stack });
     // erro nao tratado deixa o processo em estado desconhecido — melhor reiniciar
-    // (o orquestrador/PM2/Docker deve ter uma politica de restart) do que seguir rodando.
+    // (o orquestrador/PM2 deve ter uma politica de restart) do que seguir rodando.
     void shutdown("uncaughtException");
   });
 }

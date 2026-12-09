@@ -1,6 +1,5 @@
 import { Request, Response } from "express";
 import { PrismaClient } from "@prisma/client";
-import { metricsRegistry } from "@infrastructure/metrics/metrics";
 import { logger } from "@shared/logging/logger";
 
 export class HealthController {
@@ -20,10 +19,5 @@ export class HealthController {
       logger.error("health.ready.failed", { message: err instanceof Error ? err.message : String(err) });
       res.status(503).json({ status: "unavailable", database: "down" });
     }
-  };
-
-  metrics = async (_req: Request, res: Response): Promise<void> => {
-    res.setHeader("Content-Type", metricsRegistry.contentType);
-    res.send(await metricsRegistry.metrics());
   };
 }

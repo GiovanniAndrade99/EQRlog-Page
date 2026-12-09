@@ -9,7 +9,6 @@ import { AsyncLocalStorage } from "node:async_hooks";
  */
 export interface RequestContext {
   requestId: string;
-  userId?: string;
   route?: string;
 }
 
@@ -24,11 +23,5 @@ export const requestContext = {
   /** Contexto da requisicao atual, se houver (undefined fora de uma requisicao HTTP). */
   get(): RequestContext | undefined {
     return storage.getStore();
-  },
-
-  /** Associa o usuario autenticado ao contexto corrente (chamado pelo middleware de auth). */
-  setUserId(userId: string): void {
-    const store = storage.getStore();
-    if (store) store.userId = userId;
   },
 };

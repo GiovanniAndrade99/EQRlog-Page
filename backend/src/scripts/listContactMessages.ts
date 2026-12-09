@@ -4,7 +4,7 @@
  *
  *   dev:    npm run contact:list            (ultimas 50)
  *           npm run contact:list -- 200     (ultimas 200)
- *   Docker: node dist/scripts/listContactMessages.js
+ *   Producao: node dist/scripts/listContactMessages.js
  */
 import { env } from "@shared/config/env";
 import { prisma } from "@infrastructure/database/prismaClient";

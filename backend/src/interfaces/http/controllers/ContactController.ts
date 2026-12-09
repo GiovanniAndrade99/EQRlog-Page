@@ -10,7 +10,7 @@ export class ContactController {
     const input = req.body as ContactInput;
 
     // Honeypot: responde como se tivesse dado certo, sem gravar nada, pra
-    // nao dar dica ao bot (mesmo padrao de AuthController.register).
+    // nao dar dica ao bot.
     if (input.website) {
       logger.audit("contact.honeypot_triggered", { ip: req.ip });
       res.status(201).json({ data: null, requestId: req.requestId });

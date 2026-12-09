@@ -1,7 +1,7 @@
 import { NextFunction, Request, Response } from "express";
 import { logger } from "@shared/logging/logger";
 
-const ALLOWED_METHODS = ["GET", "HEAD", "POST", "PATCH", "DELETE", "OPTIONS"];
+const ALLOWED_METHODS = ["GET", "HEAD", "POST", "OPTIONS"];
 const allowedMethods = new Set(ALLOWED_METHODS);
 
 export function requestFirewallMiddleware(req: Request, res: Response, next: NextFunction): void {

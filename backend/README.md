@@ -1,6 +1,6 @@
 # EqrLog Backend
 
-API que recebe os formulários do site (contato, parceria, cotação e carreiras), com observabilidade e segurança — construída em **Node.js + TypeScript + Express + Prisma + PostgreSQL**, seguindo **Clean Architecture**.
+API que recebe os formulários do site (contato, parceria, cotação e carreiras), com logs estruturados e segurança — construída em **Node.js + TypeScript + Express + Prisma + PostgreSQL**, seguindo **Clean Architecture**.
 
 ## 1. Arquitetura
 
@@ -17,7 +17,6 @@ src/
     database/           Repositório Prisma
     notifications/       Aviso por e-mail (SMTP)
     security/             FieldEncryption (AES-256-GCM)
-    metrics/               Métricas Prometheus
 
   interfaces/http/      → Express: a única camada que sabe o que é uma requisição HTTP.
     controllers/, routes/, middlewares/, validators/
@@ -40,7 +39,7 @@ Toda requisição recebe um **UUID único** (`req.requestId`):
 Via [pino](https://getpino.io/), em JSON em produção (`LOG_FORMAT=json`).
 
 - **Redação automática**: `password`, `token`, `authorization`, `cookie` nunca aparecem em texto puro nos logs (`shared/logging/logger.ts`).
-- **Log de auditoria** (`logger.audit(...)`): eventos de segurança (rate limit excedido, reCAPTCHA recusado, métricas sem token).
+- **Log de auditoria** (`logger.audit(...)`): eventos de segurança (rate limit excedido, reCAPTCHA recusado, honeypot acionado).
 - Em desenvolvimento (`LOG_FORMAT=pretty`), os logs saem legíveis via `pino-pretty`.
 
 ## 4. Segurança
@@ -62,25 +61,20 @@ Via [pino](https://getpino.io/), em JSON em produção (`LOG_FORMAT=json`).
 
 - `GET /health/live` — liveness (processo de pé).
 - `GET /health/ready` — readiness (testa conexão com o Postgres).
-- `GET /health/metrics` — exige `Authorization: Bearer <METRICS_TOKEN>` (sem `METRICS_TOKEN` configurado a rota responde 404). Métricas Prometheus (`prom-client`): duração de requisições por rota/status e métricas padrão do processo Node.
 
 ## 6. Como rodar localmente
 
-Pré-requisitos: Node.js 18+, Docker (para o Postgres) — ou um Postgres já rodando.
+Pré-requisitos: Node.js 18+ e um PostgreSQL acessível (um projeto Supabase gratuito serve; ou um Postgres local). Coloque a connection string em `DATABASE_URL`.
 
 ```bash
 cp .env.example .env
 # gere a DATA_ENCRYPTION_KEY (comando no próprio .env.example)
-cp ../docker/.env.example ../docker/.env
-# gere uma senha do Postgres com `openssl rand -hex 32` e coloque-a em
-# ../docker/.env e no DATABASE_URL deste .env (a senha hex não precisa de URL encoding)
-
-docker compose --env-file ../docker/.env -f ../docker/docker-compose.yml up -d postgres   # sobe só o banco
+# preencha DATABASE_URL com a connection string do seu Postgres
 npm install
 npx prisma generate
 npx prisma migrate dev
 
-npm run dev                        # http://localhost:3010 (ver PORT no .env)
+npm run dev                        # http://localhost:3000 (ver PORT no .env)
 ```
 
 Outros comandos úteis:
@@ -99,7 +93,7 @@ npx prisma studio        # navega o banco visualmente
 
 ```
 POST   /api/v1/contact        recebe uma mensagem (kind: PARTNERSHIP | QUESTION | CAREER | QUOTE)
-GET    /health/live | /health/ready | /health/metrics
+GET    /health/live | /health/ready
 ```
 
 Todo erro tem o formato `{ error: { code, message, requestId, details? } }`. O corpo do `POST /api/v1/contact` exige `consent: true` e, com reCAPTCHA habilitado, `captchaToken` gerado com a action `contact`. O segredo do reCAPTCHA nunca deve sair do backend. Em desenvolvimento, sem segredo configurado, a verificação é ignorada. Em produção, o backend não inicia sem `RECAPTCHA_SECRET_KEY` e `RECAPTCHA_ALLOWED_HOSTNAMES`.
@@ -108,27 +102,9 @@ Todo erro tem o formato `{ error: { code, message, requestId, details? } }`. O c
 
 O workflow `.github/workflows/backend-ci.yml` executa `npm ci`, gera o cliente Prisma e roda `npm run check` em pushes e pull requests que alterem o backend.
 
-### Imagem Docker
+### Vercel
 
-O `Dockerfile` produz uma imagem final sem dependências de desenvolvimento e executa como usuário sem privilégios. O alvo `runtime` é a API; o alvo `migrate` executa as migrações como tarefa de release. Em produção, configure no mínimo `NODE_ENV=production`, `DATABASE_URL` (com `sslmode`), `DATA_ENCRYPTION_KEY`, `TRUST_PROXY_HOPS` de acordo com a topologia e `CORS_ORIGINS` com as origens reais.
-
-Para publicar com HTTPS na própria máquina/VPS, use a pilha pronta em [`../docker/README.md`](../docker/README.md) (Caddy + API + Postgres com TLS).
-
-Publicação manual da API em host com Docker e PostgreSQL gerenciado:
-
-```bash
-# Na raiz do repositório
-docker build -t eqrlog-backend:release ./backend
-
-# Antes de iniciar/atualizar a API, executar a migração
-docker build --target migrate -t eqrlog-backend-migrate ./backend
-docker run --rm --env-file backend/.env.production eqrlog-backend-migrate
-
-# Subir a API; o proxy TLS deve encaminhar para a porta 3000
-docker run -d --name eqrlog-backend --restart unless-stopped --env-file backend/.env.production -p 3000:3000 eqrlog-backend:release
-```
-
-Armazene os segredos fora da imagem, configure o health check para `GET /health/ready` e execute o alvo `migrate` como etapa de release antes de trocar o tráfego. O firewall HTTP da API não substitui regras de rede/WAF de borda. Use PostgreSQL com backup automático e teste de restauração. Não adicione `backend/.env.production` ao repositório.
+A API roda como função serverless (`api/index.js` + `vercel.json`) e o passo a passo está em [`../docs/DEPLOY-VERCEL.md`](../docs/DEPLOY-VERCEL.md). Em produção, configure no mínimo `NODE_ENV=production`, `DATABASE_URL` (com `sslmode`), `DATA_ENCRYPTION_KEY`, `TRUST_PROXY_HOPS`, `CORS_ORIGINS`, `RECAPTCHA_SECRET_KEY` e `RECAPTCHA_ALLOWED_HOSTNAMES`. Rode `npm run prisma:deploy` como etapa de release antes de trocar o tráfego, use um PostgreSQL com backup automático e não adicione arquivos `.env` ao repositório.
 
 ## 9. Criptografia dos dados do formulário
 
